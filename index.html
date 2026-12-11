@@ -501,6 +501,29 @@ input{font:inherit}
 .mtbl .dup,.mtbl .pinx{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:700;border-radius:6px;padding:1px 5px;background:#fde2e1;color:#9c2f2f}
 .mbtn{padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
 .elabel{font-size:.8rem;font-weight:800;color:var(--muted);margin:10px 0 4px}
+
+/* ===== v5.1 · 회원 명단 요약 통계 ===== */
+.asum{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:6px 0 12px}
+.asum-h{font-weight:900;font-size:1.1rem;color:var(--navy);margin-bottom:8px}
+.asum-h small{font-weight:600;font-size:.78rem;color:var(--muted);margin-left:6px}
+.asum-race{background:var(--forest-l);color:var(--navy);border-radius:12px;padding:9px 12px;font-size:.9rem;margin-bottom:10px}
+.asum-race small{color:var(--muted);font-size:.74rem}
+.asum-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.asum-g div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.asum-g small{display:block;font-size:.76rem;color:var(--muted);font-weight:700}
+.asum-g b{display:block;font-size:1.25rem;color:var(--navy);margin-top:2px}
+.asum-g em{font-style:normal;font-size:.76rem;color:var(--kin-d);font-weight:700}
+.asum-jb{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:10px;font-size:.86rem}
+.asum-jb small{width:100%;font-size:.76rem;color:var(--muted);font-weight:700}
+.asum-jb span{background:var(--bg);border-radius:999px;padding:3px 10px}
+.asum-jb b{color:var(--navy)}
+
+/* ===== v5.2 · 상단 이름 한 줄로 ===== */
+.hdr .who{flex:1 1 auto;min-width:0}
+.hdr .ident{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .grp-link{white-space:nowrap}
+.hdr .logo-img{height:30px;flex:none;margin-left:10px}
+@media (max-width:380px){.hdr .logo-img{height:26px}.hdr .ident{font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -1370,8 +1393,47 @@ function viewAdminMembers(){
     <div class="chips">${['전체',...g].map(x=>`<button class="chip ${S.adminFilter===x?'on':''}" data-a="adminFilter" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <div class="mfilter"><input class="field" id="adminQ" placeholder="이름 검색" value="${esc(S.adminQ)}">
       <select id="adminSort" class="field select">${[['group','소속순'],['name','이름순'],['active','최근 접속순'],['cumul','총 읽은 장수순'],['created','가입일순']].map(([v,l])=>`<option value="${v}" ${(S.adminSort||'group')===v?'selected':''}>${l}</option>`).join('')}</select></div>
+    ${adminSummaryHTML()}
     <div class="tool"><button data-a="adminRefresh">↻ 새로고침</button><button data-a="adminCsv">⬇ 엑셀(CSV) 받기</button></div>
     <div id="adminList">${adminListHTML()}</div></div>`;
+}
+/* 소속(또는 전체)을 누르면 보이는 요약 통계 */
+function adminSummaryHTML(){
+  const A = S.admin, f = S.adminFilter || '전체', all = f==='전체';
+  const L = A.users.filter(u=>all || u.group===f);
+  const n = L.length;
+  if(!n) return `<div class="asum"><div class="asum-h">${esc(f)} 요약</div><p class="muted" style="margin:0">아직 등록한 사람이 없어요.</p></div>`;
+  const d7 = nowStr7();
+  const act = L.filter(u=>String(u.active).slice(0,10) >= d7).length;
+  const wkOn = L.filter(u=>u.week>0).length;
+  const wkSum = L.reduce((a,u)=>a+u.week,0);
+  const cum = L.reduce((a,u)=>a+u.cumul,0);
+  const fin = L.filter(u=>u.rounds>0).length;
+  const reset = L.filter(u=>!u.hasPin).length;
+  const r1 = x => Math.round(x*10)/10;
+  const pct = x => Math.round(x/n*100);
+  const jbs = {}; L.forEach(u=>{ const k=u.jb||'미정'; jbs[k]=(jbs[k]||0)+1; });
+  const order = [...TITLES_MEMBER, ...TITLES_PASTOR, '미정'];
+  const jbTxt = order.filter(k=>jbs[k]).map(k=>`<span>${esc(k)} <b>${jbs[k]}</b></span>`).join('');
+  const topW = L.filter(u=>u.week>0).sort((a,b)=>b.week-a.week).slice(0,3);
+  let race = '';
+  if(!all && !isPastorA(f) && S.board){
+    try{ const st = groupStats('w'), me = st.find(x=>x.g===f);
+      if(me) race = `<div class="asum-race">팀전 이번 주 <b>${me.tie?'공동 ':''}${me.rank}위</b> · 1인 평균 <b>${r1(me.avg)}장</b> <small>(중간 합류를 반영한 공정 평균)</small></div>`; }catch(e){}
+  }
+  return `<div class="asum"><div class="asum-h">${esc(f)} 요약 <small>${all?'교회 전체':esc(typeOf(f))}</small></div>
+    ${race}
+    <div class="asum-g">
+      <div><small>등록 인원</small><b>${n}명</b></div>
+      <div><small>최근 7일 접속</small><b>${act}명</b><em>${pct(act)}%</em></div>
+      <div><small>이번 주 읽은 사람</small><b>${wkOn}명</b><em>${pct(wkOn)}%</em></div>
+      <div><small>이번 주 읽은 장수</small><b>${wkSum.toLocaleString()}장</b><em>1인 ${r1(wkSum/n)}장</em></div>
+      <div><small>총 읽은 장수</small><b>${cum.toLocaleString()}장</b><em>1인 ${Math.round(cum/n).toLocaleString()}장</em></div>
+      <div><small>1독 이상 완독</small><b>${fin}명</b>${reset?`<em>비번 초기화 ${reset}명</em>`:''}</div>
+    </div>
+    <div class="asum-jb"><small>직분</small>${jbTxt}</div>
+    ${topW.length?`<div class="asum-jb"><small>이번 주 많이 읽은 분</small>${topW.map(u=>`<span>${esc(dn(u.name,u.jb))} <b>${u.week}장</b></span>`).join('')}</div>`:''}
+  </div>`;
 }
 function adminCreateHTML(g){
   const pg = g.filter(isPastor); if(!pg.length) return '';
