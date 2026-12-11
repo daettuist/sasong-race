@@ -554,7 +554,14 @@ input{font:inherit}
 .tm{gap:8px;padding:12px 10px}
 .tm .av{width:34px;height:34px;font-size:.9rem}
 .tm .heart{padding:5px 8px}
-.tm-v b{font-size:1.1rem}
+.tm-v{text-align:right;line-height:1.2;flex:none}
+.tm-v .tv-w{display:flex;align-items:baseline;justify-content:flex-end;gap:3px;white-space:nowrap}
+.tm-v .tv-l{display:block;font-size:.68rem;font-weight:700;color:var(--navy);margin:0 0 1px}
+.tm-v .tv-w b{font-size:1.3rem;font-weight:900;color:var(--navy);line-height:1}
+.tm-v .tv-w em{font-style:normal;font-size:.75rem;font-weight:700;color:var(--navy)}
+.tm-v .tv-t{margin-top:4px;font-size:.72rem;color:var(--muted);white-space:nowrap}
+.tm .heart,.tm .hspace{width:58px;min-width:58px;box-sizing:border-box;text-align:center;flex:none}
+@media (max-width:370px){.tm .heart,.tm .hspace{width:52px;min-width:52px;padding-left:4px;padding-right:4px}}
 @media (max-width:370px){.tm-n{font-size:.9rem}.tm .hspace{width:44px}}
 .anav{margin:14px 0}
 .anav-b{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:18px;background:var(--navy);color:#fff;border:0;font:inherit;cursor:pointer;position:relative}
@@ -1344,7 +1351,7 @@ function viewHome(){
 }
 function viewFeed(){
   const fl = feedList().slice(0,10);
-  return `<div class="sheet"><div class="pk-top tm-top"><span class="tm-tt">최근 통독 기록</span><button class="pk-back tm-x" data-a="feedClose">닫기 <b>✕</b></button></div><div class="wrap">
+  return `<div class="sheet"><div class="pk-top tm-top"><span></span><button class="pk-back tm-x" data-a="feedClose">닫기 <b>✕</b></button></div><div class="wrap">
     <div class="pk-h">최근 통독 기록</div><p class="pk-s">가장 최근에 읽은 10명이에요. ♥로 응원해 주세요.</p>
     <div class="feed" style="margin-top:12px">${fl.map(feedRow).join('') || '<p class="muted">아직 기록이 없어요.</p>'}</div></div></div>`;
 }
@@ -1419,7 +1426,7 @@ function viewCase(){
   const nt = S.caseNT, rows = nt ? SHELVES.nt : SHELVES.ot;
   const shelves = rows.map(([a,z])=>{ let sp=''; for(let i=a;i<z;i++) sp += spineHTML(i, 62, 108, 'pickBook'); return `<div class="spines" style="height:108px">${sp}</div><div class="plank"></div>`; }).join('');
   const c = myCounts();
-  return `<div class="sheet"><div class="pk-top tm-top"><span class="tm-tt">나의 책장</span><button class="pk-back tm-x" data-a="caseClose">닫기 <b>✕</b></button></div><div class="wrap">
+  return `<div class="sheet"><div class="pk-top tm-top"><span></span><button class="pk-back tm-x" data-a="caseClose">닫기 <b>✕</b></button></div><div class="wrap">
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><div class="pk-h" style="margin:0">나의 책장</div><div class="muted" style="font-size:.85rem">66권 중 <b style="color:var(--gold)">${booksDoneCount()}권 완독</b> · ${S.user.rounds+1}독 ${Math.floor(c.total/TOTAL*100)}%</div></div>
     ${seg('caseNT', nt?'1':'0', [['0','구약 39권'],['1','신약 27권']])}
     <p class="pk-s">책을 누르면 장을 고를 수 있어요.<br>읽은 만큼 책이 차올라요.</p>
@@ -1457,7 +1464,7 @@ function viewRace(){
     h += top5.map(row).join('');
     if(mine && mine.rank>5) h += `<div class="sep">· · · 우리 ${unitOf(mine.g)} · · ·</div>` + row(mine);
     if(S.board.lw && (S.board.lw.team.length||S.board.lw.people.length)) h += `<button class="lwlink sm" style="margin-top:14px" data-a="showLw">지난주 결과 다시 보기</button>`;
-    h += `<p class="note fine">${ranked.sunday ? '' : '어제까지 읽은 기록으로 매긴 순위예요.<br>매일 0시에 새로 바뀌어요.<br>'}인원이 달라도 공평하도록 <b>1인 평균</b>으로 순위를 매겨요.${S.raceRange==='w'?'<br>이번 주 중간에 합류한 분이 있어도 평균이 떨어지지 않게 계산해요.':''}${ranked.some(x=>x.delta!==undefined) ? '<br>▲▼는 그 전날 순위와 비교한 변화예요.' : ''}</p>`;
+    h += `<p class="note fine"><b>1인 평균</b>이라 인원이 달라도, 중간에 합류해도 공평해요.${ranked.sunday ? '' : `<br>매일 0시에 어제까지 기록으로 바뀌어요.${ranked.some(x=>x.delta!==undefined) ? ' ▲▼는 전날 대비예요.' : ''}`}</p>`;
   }
   return h + boardNote(true);
 }
@@ -1478,10 +1485,10 @@ function viewTeam(){
     const where = e ? (()=>{ const w=whereOf(e.c); return `${esc(BOOKS[w.b][0])} ${w.c}${unitCh(w.b)}<br>${timeAgo(e.t)}`; })() : '최근 7일 기록이 없어요';
     return `<div class="tm ${u.id===S.user.id?'me':''}"><span class="av">${esc(u.n[0])}</span>
       <div class="tm-i"><div class="tm-n">${nmHTML(u.n, u.jb)}</div><div class="tm-s">${where}</div></div>
-      <div class="tm-v"><b>${u.w}</b><small>이번 주</small><span>누적 ${u.t.toLocaleString()}장</span></div>${u.id===S.user.id?'<span class="hspace"></span>':heartBtn(u)}</div>`;
+      <div class="tm-v"><small class="tv-l">이번 주</small><div class="tv-w"><b>${u.w}</b><em>장</em></div><div class="tv-t">누적 ${u.t.toLocaleString()}장</div></div>${u.id===S.user.id?'<span class="hspace"></span>':heartBtn(u)}</div>`;
   };
-  return `<div class="sheet"><div class="pk-top tm-top"><span class="tm-tt">${esc(g)} 식구</span><button class="pk-back tm-x" data-a="closeTeam">닫기 <b>✕</b></button></div>
-    <div class="wrap"><div class="page-h">${esc(g)} 식구</div>
+  return `<div class="sheet"><div class="pk-top tm-top"><span></span><button class="pk-back tm-x" data-a="closeTeam">닫기 <b>✕</b></button></div>
+    <div class="wrap"><div class="page-h">우리 ${esc(g)} 식구</div>
     <p class="page-s">서로 어디까지 읽었는지 보고<br>♥로 응원해 주세요. (한 사람에게 하루 한 번)</p>
     <div class="tm-sum"><div><b>${list.length}명</b>함께해요</div><div><b>${on}명</b>읽은 사람</div><div><b>${sum}장</b>이번 주 합계</div></div>
     ${list.map(row).join('') || '<div class="empty">아직 등록한 사람이 없어요.</div>'}
@@ -1510,7 +1517,7 @@ function viewTop(){
       h += `<div class="mine"><div><span>나의 순위</span><div class="mine-s">${sub}</div></div><b style="font-size:1.3rem;white-space:nowrap">${me[key]>0?(me.tie?'공동 ':'')+me.rank+'위':'-'} · ${me[key].toLocaleString()}장 ${me[key]>0?chg(me.delta):''}</b></div>`;
     }
     if(S.board.lw && (S.board.lw.team.length||S.board.lw.people.length)) h += `<button class="lwlink sm" style="margin-top:14px" data-a="showLw">지난주 결과 다시 보기</button>`;
-    h += `<p class="note fine">같은 장수면 순위 숫자는 같고 (공동),<br>그 장수에 먼저 도달한 분이 위에 보여요.<br>순위와 ▲▼는 실시간이에요.<br>▲▼는 지난번에 개인전을 봤을 때보다 오르거나 내린 칸 수예요.</p>`;
+    h += `<p class="note fine">같은 장수면 공동 순위, 먼저 도달한 분이 위에 보여요.<br>순위는 실시간이에요. ▲▼는 지난번 볼 때보다 바뀐 등수예요.</p>`;
   }
   return h + boardNote();
 }
