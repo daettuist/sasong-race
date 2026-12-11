@@ -44,7 +44,7 @@ input{font:inherit}
 .field:focus{border-color:var(--gold)}
 .select{appearance:none;-webkit-appearance:none;color:var(--ink);cursor:pointer;padding-right:56px;
   background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 20 20'><path d='M4 7l6 6 6-6' fill='none' stroke='%231c2a4a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 18px center}
-.err{color:#b91c1c;font-weight:600;text-align:center;min-height:1.6em;margin:10px 0}
+.err{color:#b91c1c;font-weight:600;text-align:center;min-height:1.6em;margin:10px 0;white-space:pre-line}
 .foot-link{display:block;margin:34px auto 0;color:var(--muted);font-size:.9rem;text-decoration:underline}
 
 /* 비밀번호 키패드 */
@@ -207,8 +207,8 @@ input{font:inherit}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .badge{border-radius:16px;padding:10px 6px;text-align:center;border:2px dashed #d6cfbf;background:#fbfaf6;color:var(--muted)}
 .badge .bm{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;border:2px dashed #cfc7b4;font-weight:900;font-size:.8rem}
-.badge .bl{font-size:.8rem;font-weight:800;color:var(--ink)}
-.badge .bh{font-size:.68rem;margin-top:2px}
+.badge .bl{font-size:.8rem;font-weight:800;color:var(--ink);white-space:pre-line}
+.badge .bh{font-size:.68rem;margin-top:2px;white-space:pre-line}
 .badge.got{border:2px solid var(--gold);background:var(--gold-l)}
 .badge.got .bm{background:var(--navy);border:2px solid var(--navy);color:var(--gold-l)}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
@@ -448,6 +448,32 @@ input{font:inherit}
 /* ===== v4.17 · 비밀번호 동그라미 가운데 정렬 ===== */
 .pin-dots{display:flex;justify-content:center;gap:18px;margin:18px auto 6px}
 
+/* ===== v5.7 · 식구 화면 닫기 · 지난주 결과 · 받은 응원 ===== */
+.teamlink span{text-align:left;min-width:0}
+.teamlink span small{display:block;margin-top:3px;font-size:.84rem}
+.teamlink .tl-go{font-size:1.5rem;line-height:1;color:var(--muted);font-weight:600;padding-left:10px}
+.tm-top{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 14px 8px;border-bottom:1px solid var(--line);max-width:640px;margin:0 auto}
+.tm-top .steps{padding-left:2px}
+.tm-tt{font-weight:800;color:var(--muted);font-size:.92rem;padding-left:4px}
+.tm-x{padding:0 12px 0 14px;border:1.5px solid var(--line)}
+.tm-x b{font-size:1.05rem;margin-left:2px}
+.pop{text-align:center}
+.pop .pop-k{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--gold-soft,#f6ecd2);color:#7a5c14;font-size:.8rem;font-weight:800;letter-spacing:.02em}
+.pop .page-h{margin:10px 0 4px}
+.pop .pop-d{color:var(--muted);font-size:.86rem;margin:0 0 14px!important}
+.pop-sec{text-align:left;margin:0 0 14px}
+.pop-sec h4{margin:0 0 6px;font-size:.92rem;color:var(--navy)}
+.pop-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#faf7f1;margin-bottom:6px}
+.pop-row.me{background:#f6ecd2;box-shadow:inset 0 0 0 1.5px #c9a24a}
+.pop-row .rk{width:30px;height:30px;font-size:.9rem;flex:none}
+.pop-row .nm{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop-row .nm small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+.pop-row .v{font-weight:900;color:var(--navy);white-space:nowrap}
+.pop-row .v small{font-weight:600;color:var(--muted);font-size:.75rem}
+.pop-mine{margin:0 0 14px!important;font-size:.98rem!important;font-weight:800;color:#7a5c14}
+.pop .em{font-size:2.8rem;line-height:1;color:#a3242f}
+.pop .who{font-size:1rem!important;color:var(--ink);margin:6px 0 18px!important}
+.lwlink{display:block;margin:6px auto 0;background:none;border:0;color:var(--walnut,#7c5538);font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* ===== v5.0 · 직분 · 우리 소속 식구 · 기다림 화면 · 회원 명단 ===== */
 .grp-link{background:none;border:0;padding:0;font:inherit;color:var(--navy);font-weight:800;text-decoration:underline;text-decoration-color:var(--kin);text-underline-offset:3px;cursor:pointer}
 .jbn{font-weight:600;font-size:.82em;color:var(--muted)}
@@ -462,6 +488,7 @@ input{font:inherit}
 @keyframes run{0%{left:-40%}100%{left:100%}}
 .bm{font-size:1.05rem;font-weight:700;color:var(--navy);min-height:1.6em}
 .bm.in{animation:bmIn .45s ease}
+.busy .bm{white-space:pre-line}
 @keyframes bmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .teamlink{display:flex;justify-content:space-between;align-items:center;width:100%;margin:12px 0 0;padding:14px 16px;border-radius:18px;background:#fff;border:1.5px solid var(--line);font:inherit;cursor:pointer;color:var(--ink)}
 .teamlink span{font-weight:800;color:var(--navy)}
@@ -473,13 +500,57 @@ input{font:inherit}
 .tm.me{outline:2px solid var(--kin)}
 .tm .av{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .tm-i{flex:1;min-width:0}
-.tm-n{font-size:1rem}
-.tm-s{font-size:.78rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-n{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-n b{font-size:1.05em}
+.tm-s{font-size:.78rem;color:var(--muted);margin-top:2px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tm-v{text-align:right;line-height:1.15;flex:none}
 .tm-v b{font-size:1.2rem;color:var(--navy)}
 .tm-v small{font-size:.7rem;color:var(--muted);margin-left:2px}
 .tm-v span{display:block;font-size:.72rem;color:var(--muted)}
 .hspace{width:52px;flex:none}
+.lg-form{margin-top:18px}
+/* 로그인 첫 화면 (B안 · 숲빛 머리) */
+.lgb{min-height:100vh;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column}
+.lgb-top{position:relative;height:290px;background:#26392d;overflow:hidden;text-align:center;padding-top:40px;box-sizing:border-box;flex:none}
+.lgb-lanes{position:absolute;left:0;right:0;bottom:28px;width:100%;height:76px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 75%);mask-image:linear-gradient(180deg,transparent 0%,#000 75%)}
+.lgb-lanes path{fill:none;stroke:rgba(214,178,92,.38);stroke-width:1;vector-effect:non-scaling-stroke}
+@media (min-width:600px){.lgb-lanes{left:50%;right:auto;width:600px;margin-left:-300px;-webkit-mask-image:radial-gradient(60% 130% at 50% 100%,#000 30%,transparent 75%);mask-image:radial-gradient(60% 130% at 50% 100%,#000 30%,transparent 75%)}}
+.lgb-in{position:relative}
+.lgb-tag{display:inline-block;margin-bottom:12px;padding:4px 12px;border:1px solid rgba(214,178,92,.6);border-radius:999px;color:#d6b25c;font-size:.7rem;letter-spacing:.22em;font-weight:700}
+.lgb-yr{font-family:'Song Myung',serif;color:#d6b25c;font-size:1.5rem;letter-spacing:.5em;padding-left:.5em;line-height:1;margin:-2px 0 6px}
+.lgb-top .brand{color:#f4eee1;font-size:2.7rem;letter-spacing:4px;margin:0}
+.lgb-top p{margin:12px 0 0;color:#bccabe;font-size:.88rem;letter-spacing:.06em}
+.lgb-sheet{position:relative;width:calc(100% - 32px);max-width:440px;margin:-46px auto 0;background:var(--bg);border-radius:28px 28px 24px 24px;padding:22px 18px 22px;box-sizing:border-box;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+.lgb-sheet .lg-l{font-size:.86rem;margin:14px 4px 7px}
+.lgb-sheet .lg-l:first-child{margin-top:2px}
+.lgb-sheet .lg-l small{font-size:.76rem}
+.lgb-sheet .field{font-size:1.1rem;padding:14px 16px;border-width:1.5px;border-radius:15px}
+.lgb-sheet .field:focus{border-color:var(--navy)}
+.lgb-sheet .err{margin:10px 0 0;min-height:0}
+.lgb-go{margin-top:16px;min-height:56px;border-radius:16px;font-size:1.12rem;font-weight:800;box-shadow:0 6px 16px rgba(38,56,44,.25)!important}
+.lgb-or{display:flex;align-items:center;gap:10px;margin:22px 4px 12px;color:var(--muted);font-size:.88rem}
+.lgb-or::before,.lgb-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.lgb-join{min-height:52px;border-radius:16px;background:transparent;border:1.5px solid var(--walnut,#7c5538);color:var(--walnut,#7c5538);font-size:1.05rem;font-weight:800;box-shadow:none}
+.lgb-foot{margin-top:auto;padding:26px 0 26px;display:grid;gap:16px;justify-items:center}
+.lgb-foot .foot-link{margin:0}
+.lgb-foot img{height:28px;width:auto}
+.lg-l{display:block;font-weight:800;color:var(--navy);font-size:1rem;margin:16px 0 8px}
+.lg-l small{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:8px}
+.lg-form .field{font-size:1.2rem;padding:14px 16px}
+.lg-pin{letter-spacing:.5em}
+.lg-pin::placeholder{letter-spacing:0}
+.lg-miss{text-align:center;color:var(--walnut2,#9c7452);font-weight:700;font-size:.92rem;margin:12px 0 0}
+.lg-join{margin-top:26px;padding-top:20px;border-top:1px dashed var(--line);text-align:center}
+.lg-join span{display:block;color:var(--muted);font-size:.92rem;margin-bottom:10px}
+.lg-joinbtn{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none;min-height:52px;font-size:1.05rem}
+.kb-tip{display:none;text-align:center;color:var(--muted);font-size:.82rem;margin:14px 0 0}
+@media (hover:hover) and (pointer:fine){.kb-tip{display:block}}
+.key.kb{transform:scale(.94);background:var(--forest-l)}
+.tm{gap:8px;padding:12px 10px}
+.tm .av{width:34px;height:34px;font-size:.9rem}
+.tm .heart{padding:5px 8px}
+.tm-v b{font-size:1.1rem}
+@media (max-width:370px){.tm-n{font-size:.9rem}.tm .hspace{width:44px}}
 .anav{margin:14px 0}
 .anav-b{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:18px;background:var(--navy);color:#fff;border:0;font:inherit;cursor:pointer;position:relative}
 .anav-b b{font-size:1.15rem;display:block}
@@ -527,7 +598,13 @@ input{font:inherit}
 
 /* ===== v5.3 · 직분 바꾸기 버튼 한 줄 ===== */
 .jb-open{margin:0 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jb-open span{font-weight:600;color:var(--muted);font-size:.9em;margin-left:.35em}
+.jb-open{padding-left:12px;padding-right:12px}
+.jb-open span{font-weight:600;color:var(--muted);font-size:.82em;margin-left:.3em}
+
+/* ===== v5.5 · 저장 중 팝업 ===== */
+.busy:not(.full){background:rgba(34,40,31,.45)}
+.busy:not(.full)>div{background:#fff;border-radius:22px;padding:24px 28px 20px;min-width:230px;max-width:82vw;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.busy:not(.full) .bm{font-size:1rem}
 </style>
 </head>
 <body>
@@ -538,6 +615,7 @@ input{font:inherit}
    ▼ 설치할 때 여기만 바꿔요
    ================================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbxVCHEjTQmhpLLGI7PqHsXK7Abef_hMBcTawXe9uqzCU7MHHfQ2ovMB9o_En0tn8T0/exec';          // Apps Script 웹앱 주소(https://script.google.com/macros/s/.../exec)를 따옴표 안에 붙여 넣기
+const RACE_YEAR = '2027';    // 로그인 화면 제목 위에 보이는 연도 (해가 바뀌면 여기만 고치기)
 const WEEKLY_GOAL = 23;      // 한 주 목표 장 수 (1189장 ÷ 52주 ≈ 23장)
 const DEFAULT_GROUPS = ['A사랑방','B사랑방','C사랑방','D사랑방','초등부','중고등부','청년부','교역자'];
 const ADMIN_NAME = '관리자 (신대희 형제)';   // 화면에 보이는 관리자 이름
@@ -667,6 +745,7 @@ async function flush(){
     toast(res.msg); logout(); return;
   } else {
     S.saving='retry'; scheduleFlush(6000);
+    if(Date.now() - (S.retryToldAt||0) > 120000){ S.retryToldAt = Date.now(); toast('인터넷이 불안정해서 기록을 폰에 보관해 두었어요. 연결되면 자동으로 보내요.'); }
   }
   renderStatus();
 }
@@ -702,8 +781,9 @@ async function loadBoard2(){
     if(r.groups){ SAVED_GROUPS = r.groups; try{ localStorage.setItem('mq_groups', JSON.stringify(r.groups)); }catch(e){} }
     if(r.gtype){ GT = r.gtype; try{ localStorage.setItem('mq_gtype', JSON.stringify(r.gtype)); }catch(e){} }
     if(!S.pick && !S.pw) render();
-    if(S.user){ const m=myMetrics(); checkLevelUp(m); if(newBadges(m).length) scheduleFlush(1500); }
-  }
+    if(S.user){ const m=myMetrics(); checkLevelUp(m); if(newBadges(m).length) scheduleFlush(1500); maybePopups(); }
+    if(S.boardErr){ S.boardErr = false; if(!S.pick && !S.pw) render(); }
+  } else if(!S.board){ S.boardErr = true; if(!S.pick && !S.pw) render(); }
 }
 function boardUsers(){
   const list = ((S.board && S.board.users) || []).map(u=>Object.assign({d:[0,0,0,0,0,0,0], j:0},u, {at: u.le ? u.le.t : 0, jb: jbFix(u.g, u.jb)}));
@@ -763,7 +843,6 @@ function hasPrev(range, who){
 function baseLabel(){ return '어제와'; }
 function chgNote(range, who){
   if(hasPrev(range, who)) return `<br>▲▼는 ${baseLabel()} 비교한 순위 변화예요.`;
-  if(range==='w' && S.board && !S.board.pg) return '<br>이번 주 순위 변화는 월요일부터 보여요.';
   return '';
 }
 function chg(d){
@@ -838,25 +917,26 @@ const BGROUPS = [['모세오경','오경',0,4],['역사서','역사',5,16],['시
 const groupHint = (m,a,b) => { const left=[]; for(let i=a;i<=b;i++) if(!m.stamps.has(i)) left.push(SHORT[i]); return left.length<=2 ? left.join('·')+' 남음' : left.length+'권 남음'; };
 const BADGES = [];
 const addB = (sec,label,mark,test,hint) => BADGES.push({id:sec+':'+label, sec, label, mark, test, hint});
-addB('시작','첫 장','1장', m=>m.total>=1, ()=>'한 장만 읽으면 돼요');
+addB('시작','첫 장','1장', m=>m.total>=1, ()=>'한 장만\n읽으면 돼요');
 addB('시작','첫 책 완독','1권', m=>m.stamps.size>=1, ()=>'짧은 책부터 도전!');
 BGROUPS.forEach(([label,mark,a,b])=>addB('묶음 완독',label,mark, m=>{ for(let i=a;i<=b;i++) if(!m.stamps.has(i)) return false; return true; }, m=>groupHint(m,a,b)));
 [50,100,300,500,700,1000].forEach(n=>addB('읽은 분량', n.toLocaleString()+'장', String(n), m=>m.total>=n, m=>(n-m.total).toLocaleString()+'장 남음'));
 addB('읽은 분량','1독 완주','1189', m=>m.done>=1, m=>(TOTAL-m.cur).toLocaleString()+'장 남음');
 [3,7,14,30,50,100,200,365].forEach(n=>addB('연속 기록', n+'일 연속', n===365?'365':n+'일', m=>m.best>=n, m=>(n-m.streak)+'일 남음'));
-addB('함께하기','첫 응원','응원', m=>m.sent>=1, ()=>'친구에게 하트 하나!');
+addB('함께하기','첫 응원','응원', m=>m.sent>=1, ()=>'친구에게\n하트 하나!');
 addB('함께하기','응원 10번 보내기','10', m=>m.sent>=10, m=>(10-m.sent)+'번 남음');
 addB('함께하기','응원 50번 받기','50', m=>m.recv>=50, m=>(50-m.recv)+'번 남음');
-addB('함께하기','팀 퀘스트 달성','팀', m=>m.quests>=1, ()=>'우리 사랑방 한 주 목표!');
+addB('함께하기','팀 퀘스트 달성','팀', m=>m.quests>=1, ()=>'우리 팀\n한 주 목표!');
 addB('함께하기','팀 퀘스트 5회','팀×5', m=>m.quests>=5, m=>(5-m.quests)+'회 남음');
 addB('도전','하루 10장','10장', m=>m.maxDay>=10, ()=>'하루에 10장');
 addB('도전','하루 30장','30장', m=>m.maxDay>=30, ()=>'하루에 30장');
-addB('도전','한 주 개근','주', m=>m.weekFull, ()=>'월~토, 쉼표 1번 OK');
-addB('도전','한 달 개근','달', m=>m.monthFull, ()=>'주일 빼고, 쉼표 4번 OK');
+addB('도전','한 주 개근','주', m=>m.weekFull, ()=>'월~토\n쉼표 1번 OK');
+addB('도전','한 달 개근','달', m=>m.monthFull, ()=>'주일 빼고\n쉼표 4번 OK');
 addB('도전','구약·신약 같은 날','구신', m=>m.otnt, ()=>'하루에 둘 다');
-addB('도전','짧은 책 하루에','하루', m=>m.shortDay, ()=>'5장 이하 책 하루에');
+addB('도전','짧은 책 하루에','하루', m=>m.shortDay, ()=>'5장 이하 책을\n하루에 다 읽기');
 addB('도전','가장 짧은 장','117', m=>m.has117, ()=>'시편 117편');
 addB('도전','가장 긴 장','119', m=>m.has119, ()=>'시편 119편');
+const BLABEL = {'구약·신약 같은 날':'구약·신약\n같은 날', '응원 10번 보내기':'응원 10번\n보내기', '응원 50번 받기':'응원 50번\n받기'};   // 화면에서만 줄을 바꿔요 (배지 이름은 그대로)
 const SECTIONS = ['시작','묶음 완독','읽은 분량','연속 기록','함께하기','도전'];
 const BADGE_IDS = new Set(BADGES.map(b=>b.id));
 
@@ -946,7 +1026,7 @@ function checkLevelUp(m){
     store.set(key, m.rank);
     const R = RANKS[m.rank];
     showModal(`<div class="lvup"><div class="em">🎉</div><div class="page-h">${R[0]} 등급으로 올라갔어요!</div>
-      <p class="muted">배지와 도장을 ${m.count}개 모았어요. 다음 등급까지 계속 함께 읽어요.</p>
+      <p class="muted">배지와 도장을 ${m.count}개 모았어요.<br>다음 등급까지 계속 함께 읽어요.</p>
       <button class="big navy full" data-a="closeModal">계속 읽기</button></div>`);
   } else if(m.rank<prev) store.set(key, m.rank);
 }
@@ -968,56 +1048,121 @@ function render(){
   // 같은 시트를 다시 그릴 때는 스크롤 위치를 지켜요
   const sh1 = app.querySelectorAll('.sheet'); S.sheetKey = sheetKey();
   if(sh1.length) sh1[sh1.length-1].scrollTop = (sk===S.sheetKey) ? sy : 0;
+  syncHist();
   const f = app.querySelector('[data-focus]'); if(f){ f.focus(); if(f.setSelectionRange && f.value){ try{ f.setSelectionRange(f.value.length, f.value.length); }catch(e){} } }
 }
 function go(fn){ fn(); render(); window.scrollTo(0,0); }
+/* ---------- 휴대폰의 '뒤로' (안드로이드 뒤로 버튼, 아이폰 밀어서 뒤로) ----------
+   덮인 화면이나 로그인 단계에 있을 때 누르면 사이트를 나가지 않고 한 칸 뒤로 가요. */
+let histIn = false, histIgnore = 0, histT = null;
+function canGoBack(){
+  if(document.querySelector('.modal.custom')) return true;
+  if(S.view==='admin') return true;
+  if(S.view==='login') return S.step!=='group';
+  return !!(S.pick || S.caseOpen || S.feedOpen || S.team || S.pw);
+}
+function syncHist(){
+  clearTimeout(histT);
+  histT = setTimeout(()=>{
+    const want = canGoBack();
+    try{
+      if(want && !histIn){ history.pushState({mq:1}, ''); histIn = true; }
+      else if(!want && histIn){ histIn = false; histIgnore++; history.back(); }
+    }catch(e){}
+  }, 0);
+}
+window.addEventListener('popstate', ()=>{
+  if(histIgnore){ histIgnore--; return; }
+  if(!histIn) return;
+  histIn = false;
+  if(S.busy){ syncHist(); return; }
+  if(document.querySelector('.modal.custom')) closeModal();
+  else if(S.view==='admin'){ if(S.adminPage==='members') A.adminPage('home'); else A.adminClose(); }
+  else if(S.view==='login'){
+    if(S.step==='adminlogin') A.adminBack();
+    else if(S.step==='sgroup' || S.step==='newpin' || S.step==='pin') A.toLogin();
+    else A.toStep(S.step==='name' ? 'sgroup' : 'name');
+  }
+  else if(S.pw) A.pwClose();
+  else if(S.pick){ if(S.pick.step==='ch') A.pickBack(); else A.pickClose(); }
+  else if(S.team) A.closeTeam();
+  else if(S.feedOpen) A.feedClose();
+  else if(S.caseOpen) A.caseClose();
+  syncHist();
+});
+
 
 const demoBox = () => '';
 
 /* ---------- 로그인 화면 ---------- */
 function viewLogin(){
   const st = S.step;
-  const foot = ['group','name','title','pin','regpin','newpin'].includes(st);   // 이 화면들은 맨 아래에 교회 로고
+  const foot = ['sgroup','name','title','pin','regpin','newpin'].includes(st);   // 이 화면들은 맨 아래에 교회 로고
   let h = `<div class="wrap${foot?' login-wrap':''}">${demoBox()}`;
-  if(st==='group'){
-    const g = groups(), cur = S.group || store.get('lastGroup') || '';
-    const opt = x=>`<option value="${esc(x)}" ${x===cur?'selected':''}>${esc(x)}</option>`;
-    const sr = g.filter(x=>typeOf(x)==='사랑방'), bs = g.filter(x=>typeOf(x)==='부서'), pt = g.filter(x=>typeOf(x)==='교역자');
-    h += `<div class="hero"><h1 class="brand">말씀 레이스<svg class="track" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 60 2, 150 2, 218 7"/></svg></h1><p>함께 읽고 서로 응원하는 성경 통독</p></div>
-      <div class="sec-title">내 사랑방이나 부서를 골라 주세요.<small class="sec-sub">(교사는 부서가 아닌 사랑방을 선택해 주시면 됩니다.)</small></div>
-      <select id="grp" class="field select">
+  const g = groups(), cur = S.group || store.get('lastGroup') || '';
+  const opt = x=>`<option value="${esc(x)}" ${x===cur?'selected':''}>${esc(x)}</option>`;
+  const groupSelect = (onlyJoin) => { const sr = g.filter(x=>typeOf(x)==='사랑방'), bs = g.filter(x=>typeOf(x)==='부서'), pt = onlyJoin ? [] : g.filter(x=>typeOf(x)==='교역자');
+    return `<select id="grp" class="field select">
         <option value="" ${cur?'':'selected'} disabled>눌러서 골라 주세요</option>
         ${sr.length?`<optgroup label="사랑방">${sr.map(opt).join('')}</optgroup>`:''}
         ${bs.length?`<optgroup label="부서">${bs.map(opt).join('')}</optgroup>`:''}
         ${pt.length?`<optgroup label="교역자">${pt.map(opt).join('')}</optgroup>`:''}
-      </select>
+      </select>`; };
+  if(st==='group'){   // 첫 화면: 로그인 (B안 · 숲빛 머리)
+    const nm = S.name!=null ? S.name : (store.get('lastName') || '');
+    const lanes = '<svg class="lgb-lanes" viewBox="0 0 390 110" preserveAspectRatio="none" aria-hidden="true">' + [0,1,2,3,4,5,6].map(i=>`<path d="M${195+(i-3)*10} 0 L ${195+(i-3)*120} 110"/>`).join('') + '</svg>';
+    return `<div class="lgb">
+      <div class="lgb-top">${lanes}<div class="lgb-in"><div class="lgb-tag">사송주님의교회</div>${RACE_YEAR?`<div class="lgb-yr">${esc(RACE_YEAR)}</div>`:''}<h1 class="brand">말씀 레이스</h1><p>함께 읽고 서로 응원하는 성경 통독</p></div></div>
+      <div class="lgb-sheet">
+        <label class="lg-l" for="grp">소속<small>교사는 사랑방을 골라 주세요</small></label>
+        ${groupSelect(false)}
+        <label class="lg-l" for="lgName">이름</label>
+        <input id="lgName" class="field" maxlength="12" placeholder="예: 홍길동" autocomplete="off" value="${esc(nm)}">
+        <label class="lg-l" for="lgPin">비밀번호</label>
+        <input id="lgPin" class="field lg-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" placeholder="숫자 4자리">
+        <div class="err">${esc(S.err)}</div>
+        <button class="big navy full lgb-go" data-a="login">로그인</button>
+        ${S.loginMiss ? '<p class="lg-miss">처음이시면 아래 <b>회원가입</b>을 눌러 주세요.</p>' : ''}
+        <div class="lgb-or">처음 시작하시나요?</div>
+        <button class="big full lgb-join" data-a="toJoin">회원가입</button>
+      </div>
+      <div class="lgb-foot"><button class="foot-link" data-a="toAdminLogin">관리자 페이지</button><img src="${CHURCH_LOGO}" alt="사송주님의교회"></div>
+    </div>`;
+  }
+  else if(st==='sgroup'){   // 회원가입 1단계: 소속
+    h += `<button class="back" data-a="toLogin">← 로그인 화면으로</button>
+      <div class="page-h">회원가입</div>
+      <p class="page-s">처음 한 번만 하면 돼요.</p>
+      <div class="sec-title">내 사랑방이나 부서를 골라 주세요.<small class="sec-sub">(교사는 부서가 아닌 사랑방을 선택해 주시면 됩니다.)</small></div>
+      ${groupSelect(true)}
+      <p class="note fine" style="margin:8px 0 0">교역자 계정은 관리자가 만들어 드려요.</p>
       <div class="err">${esc(S.err)}</div>
-      <button class="big navy full" data-a="groupNext">다음</button>
-      <button class="foot-link" data-a="toAdminLogin">관리자 페이지</button>`;
+      <button class="big navy full" data-a="groupNext">다음</button>`;
   }
   else if(st==='name'){
-    h += `<button class="back" data-a="toStep" data-v="group">← 소속 다시 고르기</button>
+    h += `<button class="back" data-a="toStep" data-v="sgroup">← 소속 다시 고르기</button>
       <div class="page-h">${esc(S.group)}</div>
-      <p class="page-s">${isPastor(S.group) ? '관리자에게 받은 이름을 적어 주세요.<br><span style="font-size:.9rem">교역자 계정은 관리자가 만들어 드려요.</span>' : '내 이름을 적어 주세요.<br><span style="font-size:.9rem">처음이면 새로 등록되고, 전에 등록했다면 바로 로그인돼요.</span>'}</p>
+      <p class="page-s">내 이름을 적어 주세요.<br><span style="font-size:.9rem">다음에 로그인할 때 이 이름을 그대로 써요.</span></p>
       <input id="regName" class="field" maxlength="12" placeholder="예: 홍길동" autocomplete="off" data-focus value="${esc(S.name||'')}">
       <div class="err">${esc(S.err)}</div>
-      <button class="big navy full" data-a="regNext">다음</button>`;
+      <button class="big navy full" data-a="regNext">다음</button>
+      ${S.dupName ? '<button class="big full lg-joinbtn" style="margin-top:10px" data-a="toLogin">로그인하러 가기</button>' : ''}`;
   }
   else if(st==='title'){
     h += `<button class="back" data-a="toStep" data-v="name">← 이름 다시 쓰기</button>
-      <div class="page-h">${esc(S.name)}님의 직분을 골라 주세요</div>
-      <p class="page-s">화면에는 '${esc(S.name)} 집사님'처럼 보여요. 나중에 설정에서 바꿀 수 있어요.</p>
+      <div class="page-h">${esc(S.name)}님의<br>직분을 골라 주세요</div>
+      <p class="page-s">화면에는 '${esc(S.name)} 집사님'처럼 보여요.<br>나중에 설정에서 바꿀 수 있어요.</p>
       <div class="jbgrid">${TITLES_MEMBER.map(t=>`<button class="jbbtn" data-a="pickTitle" data-v="${t}">${t}</button>`).join('')}</div>`;
   }
   else if(st==='pin'){
     h += `<button class="back" data-a="toStep" data-v="name">← 이름 다시 쓰기</button>` +
-      padHTML(`${esc(S.name)}님, 다시 오셨군요!`, '비밀번호 숫자 4자리를 눌러 주세요');
+      padHTML(`${esc(S.name)}님, 어서 오세요`, '비밀번호 숫자 4자리를 눌러 주세요');
   }
   else if(st==='regpin' || st==='newpin'){
     const again = !!S.pin1;
     const title = st==='regpin' ? `${esc(S.name)}님, 반가워요!` : '비밀번호를 새로 정해 주세요';
-    const sub = again ? '확인을 위해 한 번 더 눌러 주세요' : '앞으로 쓸 비밀번호(숫자 4자리)를 정해 주세요<br><small class="muted">생일·폰번호 뒷자리처럼 잊지 않을 숫자로요</small>';
-    h += `<button class="back" data-a="toStep" data-v="name">← 이름 다시 쓰기</button>` + padHTML(title, sub);
+    const sub = again ? '확인을 위해 한 번 더 눌러 주세요' : '앞으로 쓸 비밀번호(숫자 4자리)를<br>정해 주세요<br><small class="muted">생일·폰번호 뒷자리처럼 잊지 않을 숫자로요</small>';
+    h += (st==='newpin' ? `<button class="back" data-a="toLogin">← 로그인 화면으로</button>` : `<button class="back" data-a="toStep" data-v="name">← 이름 다시 쓰기</button>`) + padHTML(title, sub);
   }
   else if(st==='adminlogin'){
     h += `<button class="back" data-a="adminBack">← 돌아가기</button>
@@ -1034,7 +1179,8 @@ function padHTML(title, sub){
   const k = v => `<button class="key" data-a="key" data-v="${v}">${v}</button>`;
   return `<div style="text-align:center;margin-top:10px"><div class="page-h">${title}</div><p class="page-s" style="margin:0">${sub}</p></div>
     <div class="pin-dots">${dots}</div><div class="err">${esc(S.err)}</div>
-    <div class="pad">${[1,2,3,4,5,6,7,8,9].map(k).join('')}<span></span>${k(0)}<button class="key ghost" data-a="key" data-v="del">⌫</button></div>`;
+    <div class="pad">${[1,2,3,4,5,6,7,8,9].map(k).join('')}<span></span>${k(0)}<button class="key ghost" data-a="key" data-v="del">⌫</button></div>
+    <p class="kb-tip">키보드 숫자로도 누를 수 있어요</p>`;
 }
 
 /* ---------- 메인 ---------- */
@@ -1108,8 +1254,8 @@ function feedList(){
 }
 function feedRow(u){
   const e = u.le, w = whereOf(e.c), bk = BOOKS[w.b][0];
-  const what = e.b>=0 ? `<b>${esc(bk)}</b> 완독! 책 한 권을 다 읽었어요` : (e.n>1 ? `오늘 ${e.n}장 · ${esc(bk)} ${w.c}${unitCh(w.b)}까지 읽었어요` : `${esc(bk)} ${w.c}${unitCh(w.b)} 읽었어요`);
-  return `<div class="fd"><span class="av">${esc(u.n[0])}</span><div class="tx">${nmHTML(u.n, u.jb)}이 ${what}<small>${esc(u.g)} · ${timeAgo(e.t)}</small></div>${heartBtn(u)}</div>`;
+  const what = e.b>=0 ? `<br><b>${esc(bk)}</b> 완독! 책 한 권을 다 읽었어요` : (e.n>1 ? ` 오늘 ${e.n}장<br>${esc(bk)} ${w.c}${unitCh(w.b)}까지 읽었어요` : `<br>${esc(bk)} ${w.c}${unitCh(w.b)} 읽었어요`);
+  return `<div class="fd"><span class="av">${esc(u.n[0])}</span><div class="tx">${nmHTML(u.n, u.jb)}이${what}<small>${esc(u.g)} · ${timeAgo(e.t)}</small></div>${heartBtn(u)}</div>`;
 }
 
 const FLAME = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-6 .5-9z"/></svg>';
@@ -1141,14 +1287,14 @@ function viewHome(){
     ${weekBar(c.wc, m.streak)}</section>`;
   // ②-1 우리 소속 식구 보기
   { const n = boardUsers().filter(u=>u.g===S.user.group).length;
-    h += `<button class="teamlink" data-a="openTeam"><span>우리 ${esc(S.user.group)} 식구 보기</span><small>${n}명이 함께 읽어요 ›</small></button>`; }
+    h += `<button class="teamlink" data-a="openTeam"><span>우리 ${esc(S.user.group)} 식구 보러 가기<small>${n}명이 함께 읽어요</small></span><b class="tl-go">›</b></button>`; }
   // ② 말씀 레이스 띠 (선의의 경쟁) — 교역자는 띠를 보여 주지 않아요
   if(S.board && !isPastor(S.user.group)){
     const st = groupStats('w'), me = st.find(x=>x.g===S.user.group), unit = unitOf(S.user.group);
     if(me){
       let sub;
       if(me.rank===1){ const sec = st.find(x=>x.rank===2); sub = sec ? `2위 ${esc(sec.g)}보다 1인 <b>${r1(me.avg-sec.avg)}장</b> 앞서 있어요` : '1위를 지키고 있어요'; }
-      else { const top = st.find(x=>x.rank===1); sub = `1위 ${esc(top.g)}까지 1인 <b>${r1(top.avg-me.avg)}장</b> 더 읽으면 따라잡아요`; }
+      else { const top = st.find(x=>x.rank===1); sub = `1위 ${esc(top.g)}까지<br>1인 <b>${r1(top.avg-me.avg)}장</b> 더 읽으면 따라잡아요`; }
       h += `<button class="race-strip" data-a="tab" data-v="race"><span class="rs-r m${me.rank<=3?me.rank:0}">${me.rank}<small>위</small></span><div class="rs-t">팀전 · 우리 ${esc(S.user.group)} ${me.delta?chg(me.delta):''}<div class="rs-s">${sub}</div></div>${svg(ICON.next,20,2.4)}</button>`;
     }
   }
@@ -1166,7 +1312,7 @@ function viewHome(){
 }
 function viewFeed(){
   const fl = feedList().slice(0,10);
-  return `<div class="sheet"><div class="wrap"><div class="pk-top"><button class="pk-back" data-a="feedClose">${svg(ICON.back,22,2.4)}내 통독</button></div>
+  return `<div class="sheet"><div class="pk-top tm-top"><span class="tm-tt">최근 통독 기록</span><button class="pk-back tm-x" data-a="feedClose">닫기 <b>✕</b></button></div><div class="wrap">
     <div class="pk-h">최근 통독 기록</div><p class="pk-s">가장 최근에 읽은 10명이에요. ♥로 응원해 주세요.</p>
     <div class="feed" style="margin-top:12px">${fl.map(feedRow).join('') || '<p class="muted">아직 기록이 없어요.</p>'}</div></div></div>`;
 }
@@ -1214,9 +1360,9 @@ function viewPick(){
     const q = P.q || '', qOn = !!q.replace(/\s/g,'');
     let rows=''; for(let i=a;i<z;i++) rows += bookRow(i);
     const cont = cb!=null ? `<button class="contcard" data-a="pickBook" data-v="${cb}"><span class="chip-spine" style="width:28px;height:46px"><i style="height:${Math.round(bookDone(cb)/BOOKS[cb][1]*100)}%;background:#d9c3a5"></i></span><span style="flex:1"><small>이어서 읽던 책</small><b>${BOOKS[cb][0]} <span>${bookDone(cb)} / ${BOOKS[cb][1]}${unitCh(cb)}</span></b></span>${svg(ICON.next,22,2.4)}</button>` : '';
-    return `<div class="sheet"><div class="wrap"><div class="pk-top"><button class="pk-back" data-a="pickClose">${svg(ICON.back,22,2.4)}내 통독</button><div class="steps"><span class="on">① 책</span><span>② 장</span></div></div>
+    return `<div class="sheet"><div class="pk-top tm-top"><div class="steps"><span class="on">① 책</span><span>② 장</span></div><button class="pk-back tm-x" data-a="pickClose">닫기 <b>✕</b></button></div><div class="wrap">
       <div class="pk-h">어느 책을 읽으셨어요?</div><p class="pk-s">책 이름을 누르면 장을 고를 수 있어요.</p>
-      <div class="bsearch">${svg(ICON.search,20,2.4)}<input id="bookQ" type="search" inputmode="search" autocomplete="off" placeholder="책 이름이나 초성으로 찾기 (예: 출애, ㅊㅇㄱ)" value="${esc(q)}" ${P.qFocus?'data-focus':''}><button id="bookQx" class="bq-x" data-a="bookQClear" aria-label="지우기" ${q?'':'hidden'}>✕</button></div>
+      <div class="bsearch">${svg(ICON.search,20,2.4)}<input id="bookQ" type="search" inputmode="search" autocomplete="off" placeholder="책 이름·초성 (예: 출애, ㅊㅇㄱ)" value="${esc(q)}" ${P.qFocus?'data-focus':''}><button id="bookQx" class="bq-x" data-a="bookQClear" aria-label="지우기" ${q?'':'hidden'}>✕</button></div>
       <div id="pkMain" ${qOn?'hidden':''}>${seg('pickNT', P.nt?'1':'0', [['0','구약 39권'],['1','신약 27권']])}
       ${cont}<div class="blist">${rows}</div></div><div id="pkRes" ${qOn?'':'hidden'}>${qOn?bookResHTML(q):''}</div></div></div>`;
   }
@@ -1225,7 +1371,7 @@ function viewPick(){
     cells += `<button class="cb ${read?'read':''} ${on?'pick':''}" data-a="pickCh" data-v="${idx}" aria-label="${c}${unitCh(bi)}${read?' 읽음':''}">${c}</button>`; }
   const k = sel.length, nums = sel.map(i=>i-OFF[bi]+1);
   const label = !k ? '읽은 장을 골라 주세요' : k===1 ? `${nums[0]}${unitCh(bi)} 읽었어요` : (k<=4 ? `${nums.join(', ')}${unitCh(bi)} 읽었어요` : `${k}${unitCh(bi)} 읽었어요`);
-  return `<div class="sheet"><div class="wrap" style="padding-bottom:130px"><div class="pk-top"><button class="pk-back" data-a="pickBack">${svg(ICON.back,22,2.4)}책 다시 고르기</button><div class="steps"><span class="done">① 책</span><span class="on">② 장</span></div></div>
+  return `<div class="sheet"><div class="pk-top tm-top"><button class="pk-back" data-a="pickBack">${svg(ICON.back,22,2.4)}책 고르기</button><button class="pk-back tm-x" data-a="pickClose">닫기 <b>✕</b></button></div><div class="wrap" style="padding-bottom:130px">
     <div style="display:flex;align-items:center;gap:14px;margin-top:16px"><span class="chip-spine" style="width:30px;height:50px"><i style="height:${Math.round(n/b[1]*100)}%;background:${SPINE_C[bi%5]}"></i></span>
       <div><div class="pk-h" style="margin:0">${b[0]}</div><div class="pk-s">${b[1]}${unitCh(bi)} 중 ${n}${unitCh(bi)} 읽음</div></div></div>
     <p style="margin:12px 0 0;font-weight:700">오늘 읽은 장을 눌러 주세요. <span class="muted" style="font-weight:500">여러 장도 돼요.</span></p>
@@ -1241,15 +1387,17 @@ function viewCase(){
   const nt = S.caseNT, rows = nt ? SHELVES.nt : SHELVES.ot;
   const shelves = rows.map(([a,z])=>{ let sp=''; for(let i=a;i<z;i++) sp += spineHTML(i, 62, 108, 'pickBook'); return `<div class="spines" style="height:108px">${sp}</div><div class="plank"></div>`; }).join('');
   const c = myCounts();
-  return `<div class="sheet"><div class="wrap"><div class="pk-top"><button class="pk-back" data-a="caseClose">${svg(ICON.back,22,2.4)}내 통독</button></div>
-    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px"><div class="pk-h" style="margin:0">나의 책장</div><div class="muted" style="font-size:.85rem">66권 중 <b style="color:var(--gold)">${booksDoneCount()}권 완독</b> · ${S.user.rounds+1}독 ${Math.floor(c.total/TOTAL*100)}%</div></div>
+  return `<div class="sheet"><div class="pk-top tm-top"><span class="tm-tt">나의 책장</span><button class="pk-back tm-x" data-a="caseClose">닫기 <b>✕</b></button></div><div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><div class="pk-h" style="margin:0">나의 책장</div><div class="muted" style="font-size:.85rem">66권 중 <b style="color:var(--gold)">${booksDoneCount()}권 완독</b> · ${S.user.rounds+1}독 ${Math.floor(c.total/TOTAL*100)}%</div></div>
     ${seg('caseNT', nt?'1':'0', [['0','구약 39권'],['1','신약 27권']])}
-    <p class="pk-s">책을 누르면 장을 고를 수 있어요. 읽은 만큼 책이 차올라요.</p>
+    <p class="pk-s">책을 누르면 장을 고를 수 있어요.<br>읽은 만큼 책이 차올라요.</p>
     <div class="case">${shelves}</div></div></div>`;
 }
 
 function seg(name, cur, opts){ return `<div class="seg">${opts.map(o=>`<button class="${cur===o[0]?'on':''}" data-a="${name}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`; }
-function boardNote(fine){ return S.board ? `<p class="note${fine?' fine':''}">순위는 1분마다 새로 계산돼요 · ${esc((S.board.at||'').slice(11))} 기준</p>` : `<div class="empty"><div class="spin"></div>순위를 불러오는 중이에요</div>`; }
+function boardNote(fine){ return S.board ? '' : (S.boardErr
+    ? `<div class="empty">순위를 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.<br><button class="big navy" style="margin:12px auto 0;padding:0 22px" data-a="boardRetry">다시 불러오기</button></div>`
+    : `<div class="empty"><div class="spin"></div>순위를 불러오는 중이에요</div>`); }
 
 function viewRace(){
   const ranked = groupStats(S.raceRange);
@@ -1260,12 +1408,13 @@ function viewRace(){
   let h = `<div class="page-h">팀전</div><p class="page-s">사랑방과 부서가 1인 평균으로 겨뤄요.<br>함께 읽어 우리 팀을 올려 주세요.</p>
     ${seg('raceRange', S.raceRange, [['w','이번 주'],['t','누적']])}`;
   if(isPastor(S.user.group)) h += PASTOR_NOTE;
+  if(S.board && S.board.lw && (S.board.lw.team.length||S.board.lw.people.length)) h += `<button class="lwlink" data-a="showLw">지난주 결과 다시 보기</button>`;
   if(S.board && S.raceRange==='w' && !isPastor(S.user.group)){
     // 내가 보탠 힘: 이번 주 우리 사랑방이 읽은 장 중 내 몫
     const us = boardUsers().filter(u=>u.g===S.user.group), sum = us.reduce((a,u)=>a+u.w,0), me = us.find(u=>u.id===S.user.id), mw = me?me.w:0;
     const pct = sum ? Math.round(mw/sum*100) : 0;
     h += `<div class="mycontrib"><div class="ring" style="background:conic-gradient(var(--navy) ${pct}%, #e8e1d3 0)"><b>${pct}%</b></div>
-      <p>${sum ? `이번 주 ${esc(S.user.group)} 전체 <b>${sum}장</b> 중<br><b>${mw}장</b>을 ${esc(dn(S.user.name, S.user.jb))}이 채웠어요.` : `이번 주 첫 장을 읽고<br>우리 ${unitOf(S.user.group)} 순위를 올려 주세요!`}</p></div>`;
+      <p>${sum ? `이번 주 ${esc(S.user.group)} 전체 <b>${sum}장</b> 중<br>${esc(dn(S.user.name, S.user.jb))}이<br><b>${mw}장</b>을 채웠어요.` : `이번 주 첫 장을 읽고<br>우리 ${unitOf(S.user.group)} 순위를 올려 주세요!`}</p></div>`;
   }
   if(S.board){
     const row = x=>`<div class="rank ${x.g===S.user.group?'me':''}"><div class="r">${medal(x.rank)}${chg(x.delta)}</div>
@@ -1275,7 +1424,7 @@ function viewRace(){
       <div class="val">${x.avg}<small> 장/1인</small></div></div>`;
     h += top5.map(row).join('');
     if(mine && mine.rank>5) h += `<div class="sep">· · · 우리 ${unitOf(mine.g)} · · ·</div>` + row(mine);
-    h += `<p class="note fine">인원이 달라도 공평하도록 <b>1인 평균</b>으로 순위를 매겨요.${S.raceRange==='w'?'<br>이번 주 중간에 합류한 분이 있어도 평균이 떨어지지 않게 계산해요.':`<br>누적은 ${S.board&&S.board.start!=null?md(S.board.start)+'(주일)부터 ':''}매주 마감한 1인 평균을 더해 가요. 중간에 합류해도 손해가 없어요.`}${chgNote(S.raceRange)}</p>`;
+    h += `<p class="note fine">인원이 달라도 공평하도록 <b>1인 평균</b>으로 순위를 매겨요.${S.raceRange==='w'?'<br>이번 주 중간에 합류한 분이 있어도 평균이 떨어지지 않게 계산해요.':''}${chgNote(S.raceRange)}</p>`;
   }
   return h + boardNote(true);
 }
@@ -1293,15 +1442,15 @@ function viewTeam(){
   const sum = list.reduce((a,u)=>a+u.w,0), on = list.filter(u=>u.w>0).length;
   const row = u => {
     const e = u.id===S.user.id && S.myLe ? S.myLe : u.le;
-    const where = e ? (()=>{ const w=whereOf(e.c); return `${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)} · ${timeAgo(e.t)}`; })() : '최근 7일 기록이 없어요';
+    const where = e ? (()=>{ const w=whereOf(e.c); return `${esc(BOOKS[w.b][0])} ${w.c}${unitCh(w.b)}<br>${timeAgo(e.t)}`; })() : '최근 7일 기록이 없어요';
     return `<div class="tm ${u.id===S.user.id?'me':''}"><span class="av">${esc(u.n[0])}</span>
-      <div class="tm-i"><div class="tm-n">${nmHTML(u.n, u.jb)}</div><div class="tm-s">${esc(where)}</div></div>
+      <div class="tm-i"><div class="tm-n">${nmHTML(u.n, u.jb)}</div><div class="tm-s">${where}</div></div>
       <div class="tm-v"><b>${u.w}</b><small>이번 주</small><span>누적 ${u.t.toLocaleString()}장</span></div>${u.id===S.user.id?'<span class="hspace"></span>':heartBtn(u)}</div>`;
   };
-  return `<div class="sheet"><div class="pk-top"><button class="pk-back" data-a="closeTeam">← 닫기</button></div>
+  return `<div class="sheet"><div class="pk-top tm-top"><span class="tm-tt">${esc(g)} 식구</span><button class="pk-back tm-x" data-a="closeTeam">닫기 <b>✕</b></button></div>
     <div class="wrap"><div class="page-h">${esc(g)} 식구</div>
-    <p class="page-s">서로 어디까지 읽었는지 보고 ♥로 응원해 주세요. (한 사람에게 하루 한 번)</p>
-    <div class="tm-sum"><div><b>${list.length}명</b>함께해요</div><div><b>${on}명</b>이번 주 읽었어요</div><div><b>${sum}장</b>이번 주 합계</div></div>
+    <p class="page-s">서로 어디까지 읽었는지 보고<br>♥로 응원해 주세요. (한 사람에게 하루 한 번)</p>
+    <div class="tm-sum"><div><b>${list.length}명</b>함께해요</div><div><b>${on}명</b>읽은 사람</div><div><b>${sum}장</b>이번 주 합계</div></div>
     ${list.map(row).join('') || '<div class="empty">아직 등록한 사람이 없어요.</div>'}
     <p class="note" style="margin-top:12px">이번 주 읽은 장수 순서예요. 순위는 매기지 않아요.</p></div></div>`;
 }
@@ -1327,7 +1476,7 @@ function viewTop(){
       const sub = me[key]>0 ? `TOP 10까지 <b>${need}장</b>` : (S.topRange==='w' ? '이번 주 첫 장을 읽으면 순위에 들어가요' : '첫 장을 읽으면 순위에 들어가요');
       h += `<div class="mine"><div><span>나의 순위</span><div class="mine-s">${sub}</div></div><b style="font-size:1.3rem;white-space:nowrap">${me[key]>0?(me.tie?'공동 ':'')+me.rank+'위':'-'} · ${me[key].toLocaleString()}장 ${me[key]>0?chg(me.delta):''}</b></div>`;
     }
-    h += `<p class="note">같은 장수면 순위 숫자는 같고(공동), 그 장수에 먼저 도달한 분이 위에 보여요.</p>`;
+    h += `<p class="note">같은 장수면 순위 숫자는 같고 (공동),<br>그 장수에 먼저 도달한 분이 위에 보여요.</p>`;
     const cn = chgNote(S.topRange, 'user'); if(cn) h += `<p class="note">${cn.slice(4)}</p>`;
   }
   return h + boardNote();
@@ -1337,7 +1486,7 @@ function viewPw(){
   const st = S.pw.step;
   const title = st==='old' ? '지금 비밀번호' : '새 비밀번호';
   const sub = st==='old' ? '지금 쓰는 비밀번호 숫자 4자리를 눌러 주세요' : st==='new1' ? '새로 쓸 비밀번호 숫자 4자리를 눌러 주세요' : '확인을 위해 새 비밀번호를 한 번 더 눌러 주세요';
-  return `<div class="sheet"><div class="wrap"><button class="back" data-a="pwClose">← 닫기</button>${padHTML(title, sub)}</div></div>`;
+  return `<div class="sheet"><div class="pk-top tm-top"><span class="tm-tt">비밀번호 바꾸기</span><button class="pk-back tm-x" data-a="pwClose">닫기 <b>✕</b></button></div><div class="wrap">${padHTML(title, sub)}</div></div>`;
 }
 
 /* ---------- 배지 화면 ---------- */
@@ -1350,12 +1499,12 @@ function viewBadges(){
       <div class="big-r">${R?R[0]:'새싹'}${stars(S.user.rounds)} · ${m.count}개</div>
       ${next?`<div style="margin:10px 0 6px;font-size:.85rem">${next[0]}까지 ${next[1]-m.count}개 남았어요</div><div class="bar"><i style="width:${Math.min(100,(m.count-(R?R[1]:0))/(next[1]-(R?R[1]:0))*100)}%"></i></div>`:'<div style="margin-top:8px">가장 높은 등급이에요! 🎉</div>'}
       <div class="ladder">${RANKS.map((x,i)=>`<div class="${i===ri?'on':''}"><i style="background:${x[2]};border-color:${x[3]};color:${x[4]}">${RSHORT[i]}</i>${x[0]}<br>${RANK_RANGE[i]}</div>`).join('')}</div>
-      <div style="font-size:.75rem;opacity:.75;text-align:center">2독부터는 등급 옆에 ★가 하나씩 붙어요 · 연속 기록은 주일과 월~토 중 하루를 쉬어도 이어져요</div></div>`;
+      <div style="font-size:.75rem;opacity:.75;text-align:center">2독부터는 등급 옆에 ★가 하나씩 붙어요.<br>연속 기록은 주일과 월~토 중 하루를 쉬어도 이어져요.</div></div>`;
   SECTIONS.forEach(sec=>{
     const list = BADGES.filter(b=>b.sec===sec);
     h += `<div class="bsec">${sec} <span class="muted" style="font-weight:500;font-size:.85rem">${list.filter(b=>m.earned.has(b.id)).length}/${list.length}</span></div><div class="bgrid">`;
     h += list.map(b=>{ const got = m.earned.has(b.id);
-      return `<div class="badge ${got?'got':''}"><div class="bm">${esc(b.mark)}</div><div class="bl">${esc(b.label)}</div><div class="bh">${got?'획득!':esc(b.hint(m))}</div></div>`; }).join('');
+      return `<div class="badge ${got?'got':''}"><div class="bm">${esc(b.mark)}</div><div class="bl">${esc(BLABEL[b.label]||b.label)}</div><div class="bh">${got?'획득!':esc(b.hint(m))}</div></div>`; }).join('');
     h += `</div>`;
   });
   h += `<div class="bsec">책 완독 도장 <span class="muted" style="font-weight:500;font-size:.85rem">${m.stamps.size}/66</span></div><div class="stamps">${SHORT.map((x,i)=>`<span class="${m.stamps.has(i)?'got':''}" title="${BOOKS[i][0]}">${x}</span>`).join('')}</div>
@@ -1366,10 +1515,10 @@ function viewBadges(){
 function viewSet(){
   const u = S.user;
   return `<div class="page-h">설정</div>
-    <div class="card"><h3>내 정보</h3><p style="margin:0">${esc(u.group)} · ${nmHTML(u.name, u.jb)}<br><span class="muted">다른 폰에서도 소속, 이름, 비밀번호로 들어오면 기록이 그대로 이어져요.</span></p></div>
+    <div class="card"><h3>내 정보</h3><p style="margin:0">${esc(u.group)} · ${nmHTML(u.name, u.jb)}<br><span class="muted">소속, 이름, 비밀번호로 들어오면<br>다른 폰에서도 기록이 그대로 이어져요.</span></p></div>
     ${typeOf(u.group)!=='사랑방' ? '' : `<button class="big full jb-open" data-a="jbOpen">직분 바꾸기 <span>(지금은 ${esc(u.jb||'성도')}입니다)</span></button>`}
     <button class="big full" data-a="pwOpen" style="margin:0 0 14px">비밀번호 바꾸기</button>
-    <div class="card"><h3>비밀번호를 잊었다면</h3><p style="margin:0" class="muted">${ADMIN_NAME}에게 말해 주세요. 초기화하면 다음 로그인 때 새 비밀번호를 정할 수 있어요. 기록은 지워지지 않아요.</p></div>
+    <div class="card"><h3>비밀번호를 잊었다면</h3><p style="margin:0" class="muted">${ADMIN_NAME}에게 말해 주세요.<br>초기화하면 다음 로그인 때<br>새 비밀번호를 정할 수 있어요.<br>기록은 지워지지 않아요.</p></div>
     <button class="big full" data-a="logout">로그아웃</button>
     <p class="note" style="margin-top:10px">여러 사람이 함께 쓰는 폰이라면 꼭 로그아웃해 주세요.</p>
     <button class="foot-link" data-a="toAdminLogin">관리자 페이지</button>`;
@@ -1383,11 +1532,11 @@ function viewAdmin(){
   let h = `<div class="top"><div class="top-in"><div class="who">관리자 페이지<small>관리자만 볼 수 있어요</small></div><button class="status" data-a="adminClose">닫기 ✕</button></div></div><div class="wrap">${demoBox()}
     <div class="sum"><div>전체<b>${A.users.length}명</b></div><div>최근 7일 접속<b>${act7}명</b></div>${g.map(x=>`<div>${esc(x)}<b>${A.users.filter(u=>u.group===x).length}명</b></div>`).join('')}</div>
     <div class="anav">
-      <button class="anav-b" data-a="adminPage" data-v="members"><b>회원 명단</b><small>이름 · 소속 · 직분 · 가입일 · 최근 접속 · 현재 진도 · 총 읽은 장수</small><span>›</span></button>
+      <button class="anav-b" data-a="adminPage" data-v="members"><b>회원 명단</b><small>이름 · 소속 · 직분 · 가입일<br>최근 접속 · 현재 진도 · 총 읽은 장수</small><span>›</span></button>
     </div>
     ${adminCreateHTML(g)}
     <div class="tool"><button data-a="adminRefresh">↻ 새로고침</button><button data-a="adminCsv">⬇ 엑셀(CSV) 받기</button></div>
-    <div class="acreate" style="margin-top:22px"><h3>관리자 비밀번호 바꾸기</h3><p>필요할 때 바꿀 수 있어요. 띄어쓰기 없이 4~30자로 정해 주세요.</p>
+    <div class="acreate" style="margin-top:22px"><h3>관리자 비밀번호 바꾸기</h3><p>필요할 때 바꿀 수 있어요.<br>띄어쓰기 없이 4~30자로 정해 주세요.</p>
       <input id="apOld" class="field" type="password" placeholder="지금 비밀번호" autocomplete="off" style="font-size:1rem;padding:12px 14px;margin-bottom:8px">
       <input id="apNew1" class="field" type="password" placeholder="새 비밀번호" autocomplete="new-password" style="font-size:1rem;padding:12px 14px;margin-bottom:8px">
       <input id="apNew2" class="field" type="password" placeholder="새 비밀번호 한 번 더" autocomplete="new-password" style="font-size:1rem;padding:12px 14px;margin-bottom:10px">
@@ -1398,7 +1547,7 @@ const nowStr7 = () => { const d = new Date(Date.now() + 9*3600e3 - 6*864e5); ret
 function curLabel(u){ if(u.cur==null || u.cur<0) return '-'; const w = whereOf(u.cur); return `${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)}`; }
 function viewAdminMembers(){
   const A = S.admin; const g = A.groups;
-  return `<div class="top"><div class="top-in" style="max-width:1100px"><div class="who">회원 명단<small>관리자 페이지</small></div><button class="status" data-a="adminPage" data-v="home">← 관리자 홈</button></div></div><div class="wrap wide">
+  return `<div class="top"><div class="top-in" style="max-width:1100px;justify-content:flex-start;gap:14px"><button class="status" data-a="adminPage" data-v="home">← 관리자 홈</button><div class="who">회원 명단<small>관리자 페이지</small></div></div></div><div class="wrap wide">
     <div class="chips">${['전체',...g].map(x=>`<button class="chip ${S.adminFilter===x?'on':''}" data-a="adminFilter" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <div class="mfilter"><input class="field" id="adminQ" placeholder="이름 검색" value="${esc(S.adminQ)}">
       <select id="adminSort" class="field select">${[['group','소속순'],['name','이름순'],['active','최근 접속순'],['cumul','총 읽은 장수순'],['created','가입일순']].map(([v,l])=>`<option value="${v}" ${(S.adminSort||'group')===v?'selected':''}>${l}</option>`).join('')}</select></div>
@@ -1428,7 +1577,7 @@ function adminSummaryHTML(){
   let race = '';
   if(!all && !isPastorA(f) && S.board){
     try{ const st = groupStats('w'), me = st.find(x=>x.g===f);
-      if(me) race = `<div class="asum-race">팀전 이번 주 <b>${me.tie?'공동 ':''}${me.rank}위</b> · 1인 평균 <b>${r1(me.avg)}장</b> <small>(중간 합류를 반영한 공정 평균)</small></div>`; }catch(e){}
+      if(me) race = `<div class="asum-race">팀전 이번 주 <b>${me.tie?'공동 ':''}${me.rank}위</b> · 1인 평균 <b>${r1(me.avg)}장</b><br><small>(중간 합류를 반영한 공정 평균)</small></div>`; }catch(e){}
   }
   return `<div class="asum"><div class="asum-h">${esc(f)} 요약 <small>${all?'교회 전체':esc(typeOf(f))}</small></div>
     ${race}
@@ -1446,7 +1595,7 @@ function adminSummaryHTML(){
 }
 function adminCreateHTML(g){
   const pg = g.filter(isPastor); if(!pg.length) return '';
-  return `<div class="acreate"><h3>교역자 계정 만들기</h3><p>교역자는 스스로 가입하지 않아요. 이름과 처음 비밀번호(숫자 4자리)를 정해서 전해 주세요. 비밀번호는 받은 분이 설정에서 바꿀 수 있어요.</p>
+  return `<div class="acreate"><h3>교역자 계정 만들기</h3><p>교역자는 스스로 가입하지 않아요.<br>이름과 처음 비밀번호(숫자 4자리)를 정해서<br>전해 주세요.<br>비밀번호는 받은 분이 설정에서 바꿀 수 있어요.</p>
     ${pg.length>1?`<select id="acG" class="field select" style="font-size:1rem;padding:12px 14px;margin-bottom:8px">${pg.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:`<input type="hidden" id="acG" value="${esc(pg[0])}">`}
     <select id="acJb" class="field select" style="font-size:1rem;padding:12px 14px;margin-bottom:8px"><option value="">직분을 골라 주세요</option>${TITLES_PASTOR.map(t=>`<option>${t}</option>`).join('')}</select>
     <div class="ac-row"><input id="acName" class="field" maxlength="12" placeholder="이름 (예: 홍길동)" autocomplete="off"><input id="acPin" class="field" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" autocomplete="off"></div>
@@ -1491,13 +1640,59 @@ function showModal(html){
   const el=document.createElement('div'); el.className='modal custom';
   el.innerHTML=`<div class="box">${html}</div>`;
   el.addEventListener('click',e=>{ if(e.target===el) closeModal(); });
-  document.body.appendChild(el);
+  document.body.appendChild(el); syncHist();
 }
-function closeModal(){ document.querySelectorAll('.modal.custom').forEach(e=>e.remove()); }
+function closeModal(){ const m = document.querySelectorAll('.modal.custom'); m.forEach(e=>e.remove()); if(m.length){ syncHist(); if(S.user) maybePopups(450); } }
+/* ---------- 로그인하면 한 번씩 보여 주는 알림: ① 지난주 결과 ② 받은 응원 ---------- */
+const iGa = w => { const c = String(w).charCodeAt(String(w).length-1); return (c>=0xAC00 && c<=0xD7A3 && (c-0xAC00)%28) ? '이' : '가'; };
+const lwDate = w => { const f = d=>{ const t=new Date(d*864e5); return `${t.getUTCMonth()+1}월 ${t.getUTCDate()}일`; }; return `${f(w)}(주일) ~ ${f(w+6)}(토)`; };
+const rankNum = r => parseInt(String(r).replace(/[^0-9]/g,''),10) || 9;
+function lwHTML(lw){
+  const me = S.user, us = (S.board && S.board.users) || [];
+  const jbOf = (n,g) => { const u = us.find(x=>x.n===n && x.g===g); return jbFix(g, u ? u.jb : ''); };
+  const row = (r, main, sub, v, unit, mine) => `<div class="pop-row ${mine?'me':''}">${rankBadge(rankNum(r))}
+    <div class="nm">${main}${sub?`<small>${sub}</small>`:''}</div><div class="v">${v}<small> ${unit}</small></div></div>`;
+  const myT = lw.team.find(x=>x.g===me.group), myP = lw.people.find(x=>x.n===me.name && x.g===me.group);
+  let line = '';
+  if(myP) line = `${esc(dn(me.name, me.jb))}, 개인전 ${esc(myP.r)}를 했어요! 축하해요.`;
+  else if(myT) line = `우리 ${esc(me.group)}${iGa(me.group)} 팀전 ${esc(myT.r)}를 했어요! 축하해요.`;
+  return `<div class="pop"><span class="pop-k">지난주 결과 발표</span>
+    <div class="page-h">지난주 말씀 레이스</div><p class="pop-d">${lwDate(lw.w)}</p>
+    ${line?`<p class="pop-mine">${line}</p>`:''}
+    ${lw.team.length?`<div class="pop-sec"><h4>팀전</h4>${lw.team.map(x=>row(x.r, esc(x.g), '', x.v, '장/1인', x.g===me.group)).join('')}</div>`:''}
+    ${lw.people.length?`<div class="pop-sec"><h4>개인전</h4>${lw.people.map(x=>row(x.r, esc(dn(x.n, jbOf(x.n,x.g))), esc(x.g), x.v, '장', x.n===me.name&&x.g===me.group)).join('')}</div>`:''}
+    <button class="big navy full" data-a="closeModal">이번 주도 힘내요</button></div>`;
+}
+function cheerHTML(list){
+  const seen = new Set(), who = [];
+  list.slice().reverse().forEach(x=>{ const k = x.g+'|'+x.n; if(!seen.has(k)){ seen.add(k); who.push(dn(x.n, jbFix(x.g, x.jb))); } });
+  const names = who.slice(0,2).map(esc).join(',<br>') + (who.length>2 ? ` 외 ${who.length-2}명` : '');
+  return `<div class="pop"><div class="em">♥</div><div class="page-h">응원이 도착했어요</div>
+    <p class="muted" style="margin:0">지난번 이후 <b style="color:#a3242f">♥ ${list.length}개</b>를 받았어요.</p>
+    <p class="who">${names}</p>
+    <button class="big navy full" data-a="closeModal">고마워요</button></div>`;
+}
+let popT = null;
+function maybePopups(delay){
+  clearTimeout(popT);
+  popT = setTimeout(()=>{
+    if(!S.user || S.view!=='main' || S.pick || S.pw || document.querySelector('.modal.custom')) return;
+    if(document.querySelector('.busy')){ maybePopups(900); return; }
+    const id = S.user.id, lw = S.board && S.board.lw;
+    if(lw && lw.w && (lw.team.length || lw.people.length) && store.get('lwSeen_'+id)!==lw.w){
+      store.set('lwSeen_'+id, lw.w); showModal(lwHTML(lw)); return;
+    }
+    const key = 'cheerSeen_'+id; let seen = store.get(key);
+    if(seen==null){ seen = Date.now()-7*864e5; store.set(key, seen); }   // 이 폰에서 처음이면 최근 7일 것만
+    const fresh = (S.user.inbox||[]).filter(x=>x && x.t>seen);
+    if(fresh.length){ store.set(key, Math.max(...fresh.map(x=>x.t))); showModal(cheerHTML(fresh)); }
+  }, delay==null ? 700 : delay);
+}
+
 /* 기다리는 동안 멘트가 바뀌어요. 준비가 끝나면 멘트가 남아 있어도 바로 넘어가요. */
 const LOGIN_MSGS = ['말씀 레이스 준비 중이에요', '오늘 읽을 말씀을 펼치고 있어요', '잠시만 기다려 주세요'];
 const REG_MSGS   = ['말씀 레이스에 자리를 만드는 중이에요', '이름표를 붙이고 있어요', '거의 다 됐어요'];
-const DATA_MSGS  = ['정확한 레이스를 위해 기록을 맞추는 중이에요', '우리 사랑방 순위를 계산하고 있어요', '함께 읽은 기록을 모으고 있어요', '거의 다 됐어요'];
+const DATA_MSGS  = ['정확한 레이스를 위해\n기록을 맞추는 중이에요', '우리 사랑방 순위를 계산하고 있어요', '함께 읽은 기록을 모으고 있어요', '거의 다 됐어요'];
 let busyTimer = null;
 async function busy(fn, msgs, full){
   S.busy = true; S.busyMsgs = msgs || ['잠시만요…']; S.busyI = 0; S.busyFull = !!full; render();
@@ -1527,9 +1722,30 @@ const A = {
   groupNext(){
     const v = document.getElementById('grp').value;
     if(!v){ S.err='사랑방이나 부서를 먼저 골라 주세요.'; return render(); }
-    store.set('lastGroup', v);
-    go(()=>{ S.group=v; S.step='name'; S.err=''; S.name=null; });
+    S.group = v; store.set('lastGroup', v);
+    go(()=>{ S.step='name'; S.err=''; S.name=null; S.dupName=false; });
     loadBoard(true);
+  },
+  toJoin(){ const g = document.getElementById('grp'); if(g && g.value && !isPastor(g.value)) S.group = g.value; go(()=>{ S.step='sgroup'; S.err=''; S.loginMiss=false; S.dupName=false; }); },
+  toLogin(){ go(()=>{ S.step='group'; S.err=''; S.pinBuf=''; S.pin1=null; S.dupName=false; S.loginMiss=false; }); },
+  async login(){
+    const g = document.getElementById('grp').value, pinEl = document.getElementById('lgPin');
+    const n = (document.getElementById('lgName').value||'').replace(/\s+/g,' ').trim(), pin = (pinEl.value||'').trim();
+    S.name = n; if(g) S.group = g; S.loginMiss = false;
+    const fail = (m, el) => { S.err = m; render(); const f = document.getElementById(el); if(f) f.focus(); };
+    if(!g) return fail('소속을 골라 주세요.', 'grp');
+    if(!n) return fail('이름을 적어 주세요.', 'lgName');
+    if(!/^\d{4}$/.test(pin)) return fail('비밀번호는 숫자 4자리예요.', 'lgPin');
+    store.set('lastGroup', g);
+    const r = await busy(()=>api('login',{group:g, name:n, pin}), LOGIN_MSGS, true);
+    if(r.ok && r.needPin){ return go(()=>{ S.needId=r.id; S.step='newpin'; S.pinBuf=''; S.pin1=null; S.err='비밀번호가 초기화되어 있어요.\n새 비밀번호를 정해 주세요.'; }); }
+    if(!r.ok){
+      if(r.badPin || r.locked || r.offline || r.retry) return fail(r.msg, 'lgPin');
+      S.loginMiss = !isPastor(g);
+      return fail(isPastor(g) ? `${g}에서 '${n}' 이름을\n찾지 못했어요.\n관리자에게 받은 이름을 그대로 적어 주세요.` : `${g}에서 '${n}' 이름을\n찾지 못했어요.\n소속과 이름을 다시 확인해 주세요.`, 'lgName');
+    }
+    store.set('lastName', n);
+    return startSession(r.user, pin);
   },
   async regNext(){
     const v = (document.getElementById('regName').value||'').replace(/\s+/g,' ').trim();
@@ -1538,9 +1754,11 @@ const A = {
     if(v.length>12){ S.err='이름은 12자까지 쓸 수 있어요.'; return render(); }
     if(/[<>"'&]/.test(v) || /^[=+\-@]/.test(v)){ S.err='특수문자는 빼고 적어 주세요.'; return render(); }
     if(!S.board) await busy(()=>loadBoard(true), DATA_MSGS, true);
+    if(!S.board){ S.err='인터넷 연결이 불안정해요. 잠시 뒤 다시 [다음]을 눌러 주세요.'; return render(); }
     const exists = ((S.board&&S.board.users)||[]).some(u=>u.g===S.group && u.n===v);
-    if(exists) return go(()=>{ S.step='pin'; S.pinBuf=''; S.err=''; });       // 전에 등록한 사람 → 로그인
-    if(isPastor(S.group)){ S.err='등록된 이름이 없어요. 교역자 계정은 관리자에게 이름과 처음 비밀번호를 받아 주세요.'; return render(); }
+    S.dupName = exists;
+    if(exists){ S.err=`${S.group}에 '${v}' 이름이\n이미 가입되어 있어요.\n전에 가입하셨다면 로그인해 주세요.`; return render(); }
+    if(isPastor(S.group)){ S.err='교역자 계정은 관리자에게 이름과 처음 비밀번호를 받아 주세요.'; return render(); }
     if(!await ask(`${S.group}에 '${v}' 이름으로 처음 등록할까요?\n이름이 맞는지 한 번 더 봐 주세요.`, '네, 등록할게요', '다시 쓸게요')) return;
     if(!hasTitle(S.group) || isPastor(S.group)) return go(()=>{ S.jb=''; S.step='regpin'; S.pinBuf=''; S.pin1=null; S.err=''; });   // 부서는 직분 없이 바로 비밀번호
     go(()=>{ S.step='title'; S.jb=''; S.err=''; });       // 사랑방 → 직분 고르기 → 비밀번호
@@ -1553,7 +1771,7 @@ const A = {
   },
   async adminLogin(){
     const pw = document.getElementById('adminPw').value;
-    const r = await busy(()=>api('admin',{pw}));
+    const r = await busy(()=>api('admin',{pw}), ['관리자 페이지를 여는 중이에요', '회원 명단을 불러오고 있어요']);
     if(!r.ok){ S.err=r.msg; return render(); }
     go(()=>{ S.adminPw=pw; S.admin=fixAdmin(r); S.view='admin'; S.err=''; S.adminFilter='전체'; S.adminQ=''; });
   },
@@ -1568,7 +1786,7 @@ const A = {
     if(!name) return toast('이름을 적어 주세요.');
     if(name.length>12 || /[<>"'&]/.test(name) || /^[=+\-@]/.test(name)) return toast('이름은 12자 안에서 특수문자 없이 적어 주세요.');
     if(!/^\d{4}$/.test(pin)) return toast('비밀번호는 숫자 4자리로 정해 주세요.');
-    const r = await busy(()=>api('adminCreate',{pw:S.adminPw, group, name, pin, jb}));
+    const r = await busy(()=>api('adminCreate',{pw:S.adminPw, group, name, pin, jb}), ['계정을 만들고 있어요', '거의 다 됐어요']);
     if(!r.ok) return toast(r.msg);
     const a = await api('admin',{pw:S.adminPw}); if(a.ok) S.admin=fixAdmin(a);
     render();
@@ -1579,22 +1797,22 @@ const A = {
     if(!o||!n1) return toast('비밀번호를 모두 넣어 주세요.');
     if(n1!==n2) return toast('새 비밀번호 두 개가 서로 달라요.');
     if(n1.length<4||n1.length>30||/\s/.test(n1)) return toast('새 비밀번호는 띄어쓰기 없이 4~30자로 정해 주세요.');
-    const r = await busy(()=>api('adminChangePw',{pw:o, newPw:n1}));
+    const r = await busy(()=>api('adminChangePw',{pw:o, newPw:n1}), ['관리자 비밀번호를 바꾸고 있어요']);
     if(!r.ok) return toast(r.msg);
     S.adminPw = n1; ['apOld','apNew1','apNew2'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
     toast('관리자 비밀번호를 바꿨어요.');
   },
-  async adminRefresh(){ const r=await busy(()=>api('admin',{pw:S.adminPw})); if(r.ok){ S.admin=fixAdmin(r); render(); toast('새로 불러왔어요'); } else toast(r.msg); },
+  async adminRefresh(){ const r=await busy(()=>api('admin',{pw:S.adminPw}), ['회원 명단을 새로 불러오고 있어요']); if(r.ok){ S.admin=fixAdmin(r); render(); toast('새로 불러왔어요'); } else toast(r.msg); },
   async adminReset(id){
     closeModal(); const u = S.admin.users.find(x=>x.id===id);
     if(!await ask(`${u.group} ${u.name}님의 비밀번호를 초기화할까요?\n기록은 그대로 남고, 다음 로그인 때 새 비밀번호를 정하게 돼요.`,'초기화')) return;
-    const r = await busy(()=>api('adminReset',{pw:S.adminPw,id}));
+    const r = await busy(()=>api('adminReset',{pw:S.adminPw,id}), ['비밀번호를 초기화하고 있어요']);
     if(r.ok){ u.hasPin=false; render(); toast('비밀번호를 초기화했어요'); } else toast(r.msg);
   },
   async adminDelete(id){
     closeModal(); const u = S.admin.users.find(x=>x.id===id);
     if(!await ask(`${u.group} ${u.name}님을 삭제할까요?\n읽은 기록까지 모두 지워지고 되돌릴 수 없어요.`,'삭제')) return;
-    const r = await busy(()=>api('adminDelete',{pw:S.adminPw,id}));
+    const r = await busy(()=>api('adminDelete',{pw:S.adminPw,id}), ['회원을 삭제하고 있어요']);
     if(r.ok){ S.admin.users = S.admin.users.filter(x=>x.id!==id); S.board=null; render(); toast('삭제했어요'); loadBoard(true); } else toast(r.msg);
   },
   adminCsv(){
@@ -1609,18 +1827,26 @@ const A = {
   openTeam(){ S.team = S.user.group; render(); window.scrollTo(0,0); const sh=app.querySelector('.sheet'); if(sh) sh.scrollTop=0; },   // 내 소속 식구만 볼 수 있어요
   closeTeam(){ S.team=null; render(); },
   closeModal(){ closeModal(); },
+  showLw(){ if(S.board && S.board.lw) showModal(lwHTML(S.board.lw)); },
+  async boardRetry(){ S.boardErr = false; render(); await busy(()=>loadBoard(true), DATA_MSGS); },
   async cheer(id){
     if(S.user.cheerDay!==todayNum()){ S.user.cheered=[]; S.user.cheerDay=todayNum(); }
     if((S.user.cheered||[]).includes(id)) return toast('오늘은 이미 응원했어요. 내일 또 보내 주세요!');
+    if(S.cheering && S.cheering[id]) return;
+    S.cheering = S.cheering || {}; S.cheering[id] = 1;
     const sh = app.querySelector('.sheet'), top = sh ? sh.scrollTop : 0;
+    // 누르자마자 ♥가 채워지고 숫자가 올라가요 (보내지 못하면 되돌려요)
+    S.user.cheered = [...(S.user.cheered||[]), id]; S.heartAdd = S.heartAdd || {}; S.heartAdd[id] = (S.heartAdd[id]||0)+1;
+    render(); { const s1 = app.querySelector('.sheet'); if(s1) s1.scrollTop = top; }
     const r = await api('cheer', {id:S.user.id, pin:S.pin, to:id});
+    delete S.cheering[id];
+    if(!r.ok && !r.already){ S.user.cheered = (S.user.cheered||[]).filter(x=>x!==id); S.heartAdd[id] = Math.max(0,(S.heartAdd[id]||1)-1); }
     if(r.ok){
-      S.user.cheered = [...(S.user.cheered||[]), id]; S.user.sent = r.sent; S.user.cheerDay = todayNum();
-      S.heartAdd = S.heartAdd || {}; S.heartAdd[id] = (S.heartAdd[id]||0)+1;
+      S.user.sent = r.sent; S.user.cheerDay = todayNum();
       persistSession(); toast('♥ 응원을 보냈어요!');
       const m = myMetrics(); S.m = m; checkLevelUp(m); if(newBadges(m).length) scheduleFlush(500);
     } else {
-      if(r.already){ S.user.cheered = [...(S.user.cheered||[]), id]; persistSession(); }
+      if(r.already){ S.heartAdd[id] = Math.max(0,(S.heartAdd[id]||1)-1); persistSession(); }
       toast(r.msg || '응원을 보내지 못했어요.');
     }
     render(); const sh2 = app.querySelector('.sheet'); if(sh2) sh2.scrollTop = top;
@@ -1632,7 +1858,7 @@ const A = {
   },
   async jbSave(v){
     closeModal();
-    const r = await busy(()=>api('setTitle',{id:S.user.id, pin:S.pin, jb:v}));
+    const r = await busy(()=>api('setTitle',{id:S.user.id, pin:S.pin, jb:v}), ['직분을 바꾸고 있어요']);
     if(!r.ok) return toast(r.msg);
     S.user.jb = v; persistSession(); loadBoard(true); render(); toast(`${dn(S.user.name, v)}으로 바꿨어요.`);
   },
@@ -1641,7 +1867,7 @@ const A = {
   adminPage(v){ S.adminPage = v; render(); window.scrollTo(0,0); },
   adminMember(id){ const u = S.admin.users.find(x=>x.id===id); if(!u) return;
     showModal(`<div class="page-h" style="font-size:1.2rem">${esc(dn(u.name, u.jb))}</div>
-      <p class="muted" style="margin:0 0 12px;font-size:.9rem">${esc(u.group)} · 가입 ${esc(String(u.created).slice(0,10))} · 최근 ${esc(u.active)}<br>현재 진도 ${esc(curLabel(u))} · 총 ${u.cumul.toLocaleString()}장</p>
+      <p class="muted" style="margin:0 0 12px;font-size:.9rem">${esc(u.group)} · 가입 ${esc(String(u.created).slice(0,10))}<br>최근 접속 ${esc(u.active)}<br>현재 진도 ${esc(curLabel(u))} · 총 ${u.cumul.toLocaleString()}장</p>
       <button class="big navy full" data-a="adminEdit" data-v="${esc(id)}" style="margin-bottom:8px">소속 · 이름 · 직분 고치기</button>
       <button class="big full" data-a="adminReset" data-v="${esc(id)}" style="margin-bottom:8px">비밀번호 초기화</button>
       <button class="big full" data-a="adminDelete" data-v="${esc(id)}" style="margin-bottom:8px;color:#9c2f2f">삭제</button>
@@ -1652,10 +1878,11 @@ const A = {
   async adminEditSave(){
     const name = (document.getElementById('editName').value||'').replace(/\s+/g,' ').trim();
     if(isPastorA(S.edit.group) && !S.edit.jb){ S.edit.name = name; showModal(editHTML('직분을 골라 주세요.')); return; }
-    const r = await api('adminEdit', {pw:S.adminPw, id:S.edit.id, group:S.edit.group, name, jb:S.edit.jb});
+    closeModal();
+    const r = await busy(()=>api('adminEdit', {pw:S.adminPw, id:S.edit.id, group:S.edit.group, name, jb:S.edit.jb}), ['변경 내용을 저장하고 있어요', '거의 다 됐어요']);
     if(!r.ok){ S.edit.name = name; showModal(editHTML(r.msg)); return; }
     const u = S.admin.users.find(x=>x.id===S.edit.id); u.group = S.edit.group; u.name = name; u.jb = S.edit.jb;
-    closeModal(); S.board=null; loadBoard(true); render(); toast('고쳤어요. 기록은 그대로예요.');
+    closeModal(); S.board=null; loadBoard(true); render(); toast('저장했어요. 읽은 기록은 그대로예요.');
   },
   async shot(){
     toast('이미지를 만드는 중이에요…');
@@ -1671,14 +1898,14 @@ const A = {
   raceType(v){ S.raceType=v; render(); },
   raceRange(v){ S.raceRange=v; render(); },
   topRange(v){ S.topRange=v; render(); },
-  readNext(v){ setChapter(+v, true); S.plus={t:Date.now(),n:1}; const w=whereOf(+v); toast(`${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)} 읽음 ✓`); render(); },
+  readNext(v){ if(Date.now() - (S.lastRead||0) < 800) return; S.lastRead = Date.now(); setChapter(+v, true); S.plus={t:Date.now(),n:1}; const w=whereOf(+v); toast(`${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)} 읽음 ✓`); render(); },
   // 다른 장 고르기: ① 책 → ② 장
   pickOpen(){ const nx=nextUp(); S.pick={step:'book', nt: nx!=null && whereOf(nx).b>=39, b:null, sel:[]}; render(); },
   pickClose(){ S.pick=null; render(); },
   pickNT(v){ S.pick.nt = v==='1'; render(); },
   bookQClear(){ S.pick.q=''; S.pick.qFocus=true; render(); },
   pickBook(v){ const from = S.pick ? S.pick.step : (S.caseOpen?'case':'home'); S.pick={step:'ch', nt:+v>=39, b:+v, sel:[], from, q:(S.pick&&S.pick.q)||''}; render(); },
-  pickBack(){ if(S.pick.from==='case'||S.pick.from==='home'){ S.pick=null; } else { S.pick.step='book'; S.pick.sel=[]; } render(); },
+  pickBack(){ S.pick.step='book'; S.pick.sel=[]; S.pick.nt = S.pick.b>=39; render(); },
   async pickCh(v){
     const idx=+v, P=S.pick;
     if(S.user.data[idx]!=null){
@@ -1712,10 +1939,15 @@ const A = {
   async newRound(){
     if(!await ask(`${S.user.rounds+2}독을 시작할까요?\n지금까지 읽은 기록은 누적 순위에 그대로 남아요.`,'시작하기')) return;
     await flush();
-    const r = await busy(()=>api('newRound',{id:S.user.id,pin:S.pin}));
+    const r = await busy(()=>api('newRound',{id:S.user.id,pin:S.pin}), ['다음 회독을 준비하고 있어요', '거의 다 됐어요']);
     if(r.ok){ S.user=r.user; fixMe(); persistSession(); render(); toast(`${S.user.rounds+1}독을 시작해요. 힘내세요!`); } else toast(r.msg);
   },
-  async logout(){ if(Object.keys(pending).length) await flush(); logout(); },
+  async logout(){
+    if(Object.keys(pending).length) await busy(()=>flush(), ['읽은 기록을 마저 저장하고 있어요']);
+    const left = Object.keys(pending).length;
+    if(left && !await ask(`인터넷이 불안정해서 아직 보내지 못한 기록이 ${left}개 있어요.\n이 폰에 보관해 두었다가 다음에 이 폰으로 로그인하면 자동으로 보내요.\n로그아웃할까요?`, '로그아웃', '조금 뒤에')) return;
+    logout();
+  },
   async demoReset(){ if(!await ask('체험 데이터를 처음 상태로 되돌릴까요?')) return; store.del('demo_db'); for(const k in pending) delete pending[k]; if(S.user) store.del('pending_'+S.user.id); logout(); S.board=null; loadBoard(true); }
 };
 
@@ -1726,7 +1958,7 @@ const titlesOfA = g => typeA(g)==='교역자' ? TITLES_PASTOR : typeA(g)==='사�
 function editHTML(err){
   const E = S.edit;
   return `<div class="page-h" style="font-size:1.2rem">소속 · 이름 · 직분 고치기</div>
-    <p class="muted" style="margin:0 0 10px;font-size:.9rem">읽은 기록은 그대로 남아요. 이름에는 직분을 빼고 적어 주세요.</p>
+    <p class="muted" style="margin:0 0 10px;font-size:.9rem">읽은 기록은 그대로 남아요.<br>이름에는 직분을 빼고 적어 주세요.</p>
     <div class="elabel">소속</div><div class="chips">${S.admin.groups.map(g=>`<button class="chip ${E.group===g?'on':''}" data-a="editGroup" data-v="${esc(g)}">${esc(g)}</button>`).join('')}</div>
     <div class="elabel">이름</div><input id="editName" class="field" maxlength="12" value="${esc(E.name)}" style="font-size:1.1rem;padding:12px 14px">
     <div class="elabel">직분</div>${titlesOfA(E.group).length ? '' : '<p class="muted" style="margin:0;font-size:.9rem">부서는 직분 없이 이름에 \'님\'만 붙어요.</p>'}<div class="chips">${titlesOfA(E.group).map(t=>`<button class="chip ${E.jb===t?'on':''}" data-a="editJb" data-v="${t}">${t}</button>`).join('')}</div>
@@ -1741,7 +1973,7 @@ async function pwDone(){
   if(S.pw.step==='new1'){ S.pw.n1=v; S.pw.step='new2'; return render(); }
   if(v!==S.pw.n1){ S.pw.step='new1'; S.pw.n1=null; S.err='두 번 입력한 비밀번호가 달라요. 첫 번째 비밀번호부터 다시 입력해 주세요.'; return render(); }
   if(Object.keys(pending).length) await flush();
-  const r = await busy(()=>api('changePin', {id:S.user.id, pin:S.pw.old, newPin:v}));
+  const r = await busy(()=>api('changePin', {id:S.user.id, pin:S.pw.old, newPin:v}), ['비밀번호를 바꾸고 있어요']);
   if(!r.ok){ S.pw = {step:'old'}; S.err = r.msg; return render(); }
   S.pin = v; persistSession(); S.pw = null; S.err=''; render(); toast('비밀번호를 바꿨어요.');
 }
@@ -1801,7 +2033,7 @@ async function pinDone(){
   const pin = S.pinBuf;
   if(S.step==='pin'){
     const r = await busy(()=>api('login',{group:S.group, name:S.name, pin}), LOGIN_MSGS, true);
-    if(r.ok && r.needPin){ return go(()=>{ S.needId=r.id; S.step='newpin'; S.pinBuf=''; S.pin1=null; S.err='비밀번호가 초기화되어 있어요. 새로 정해 주세요.'; }); }
+    if(r.ok && r.needPin){ return go(()=>{ S.needId=r.id; S.step='newpin'; S.pinBuf=''; S.pin1=null; S.err='비밀번호가 초기화되어 있어요.\n새 비밀번호를 정해 주세요.'; }); }
     if(!r.ok){ S.pinBuf=''; S.err=r.msg; if(!r.badPin && !r.locked && !r.offline){ S.step='name'; } return render(); }
     return startSession(r.user, pin);
   }
@@ -1811,8 +2043,8 @@ async function pinDone(){
     const r = S.step==='regpin'
       ? await busy(()=>api('register',{group:S.group, name:S.name, pin, jb: typeOf(S.group)==='사랑방' ? (S.jb||'성도') : ''}), REG_MSGS, true)
       : await busy(()=>api('setPin',{id:S.needId, pin}), LOGIN_MSGS, true);
-    if(!r.ok){ S.pin1=null; S.pinBuf=''; S.err=r.msg; if(r.dup){ S.step='pin'; S.err='이미 등록된 이름이에요. 비밀번호를 눌러 주세요.'; loadBoard(true);} return render(); }
-    if(S.step==='regpin'){ S.board=null; loadBoard(true); }
+    if(!r.ok){ S.pin1=null; S.pinBuf=''; S.err=r.msg; if(r.dup){ S.step='group'; S.err='이미 가입된 이름이에요. 비밀번호를 넣어 로그인해 주세요.'; loadBoard(true);} return render(); }
+    if(S.step==='regpin'){ S.board=null; loadBoard(true); store.set('lastName', S.name); }
     return startSession(r.user, pin, S.step==='regpin');
   }
 }
@@ -1825,16 +2057,17 @@ function startSession(user, pin, isNew){
   if(!S.board) busy(()=>Promise.race([loadBoard(), new Promise(r=>setTimeout(r, 9000))]), DATA_MSGS, true);   // 폰에 저장된 순위표가 없을 때만 기다려요
   toast(isNew ? `환영해요, ${dn(user.name, user.jb)}! 함께 읽어요` : `${dn(user.name, user.jb)}, 반가워요!`);
   if(Object.keys(pending).length) flush();
+  if(S.board) maybePopups(1200);
 }
 function logout(){
-  clearTimeout(flushTimer);
+  clearTimeout(flushTimer); clearTimeout(popT);
   store.del('session');
   S.user=null; S.pin=null; S.pick=null; S.caseOpen=false; S.feedOpen=false; S.team=null; S.pw=null; closeModal();
-  go(()=>{ S.view='login'; S.step='group'; S.pinBuf=''; S.pin1=null; S.err=''; });
+  go(()=>{ S.view='login'; S.step='group'; S.pinBuf=''; S.pin1=null; S.err=''; S.name=null; S.loginMiss=false; });
 }
 async function syncMe(){
   const r = await api('login',{group:S.user.group, name:S.user.name, pin:S.pin});
-  if(r.ok && r.user){ r.user.cheerDay=todayNum(); S.user=r.user; fixMe(); applyPending(); persistSession(); if(!S.pick) render(); flush(); }
+  if(r.ok && r.user){ r.user.cheerDay=todayNum(); S.user=r.user; fixMe(); applyPending(); persistSession(); if(!S.pick) render(); flush(); maybePopups(); }
   else if((r.ok && r.needPin) || r.badPin || (r.ok===false && !r.offline && !r.locked && !r.retry)){ toast('다시 로그인해 주세요.'); logout(); }
 }
 
@@ -1844,9 +2077,27 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('change', e=>{ if(e.target.id==='adminSort'){ S.adminSort=e.target.value; const box=document.getElementById('adminList'); if(box) box.innerHTML=adminListHTML(); } });
 document.addEventListener('input', e=>{ if(e.target.id==='bookQ' && S.pick){ S.pick.qFocus=true; applyBookQ(e.target.value); return; } if(e.target.id==='adminQ'){ S.adminQ=e.target.value; const box=document.getElementById('adminList'); if(box) box.innerHTML=adminListHTML(); } });
+/* PC: 비밀번호 숫자판이 보일 때는 키보드 숫자(위쪽 숫자·오른쪽 숫자 패드 모두)로도 눌러요 */
+document.addEventListener('keydown', e=>{
+  const pad = app.querySelector('.pad');
+  if(!pad || S.busy || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(document.querySelector('.modal')) return;
+  const t = e.target; if(t && (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || t.tagName==='SELECT')) return;
+  let v = null;
+  if(/^[0-9]$/.test(e.key)) v = e.key;
+  else if(/^Numpad[0-9]$/.test(e.code)) v = e.code.slice(-1);   // 숫자 패드 (Num Lock이 꺼져 있어도)
+  else if(e.key==='Backspace' || e.key==='Delete') v = 'del';
+  else if(e.key==='Escape' && S.pw){ e.preventDefault(); A.pwClose(); return; }
+  if(v===null) return;
+  e.preventDefault(); if(e.repeat && v!=='del') return;
+  const b = pad.querySelector(`[data-v="${v}"]`); if(b){ b.classList.add('kb'); setTimeout(()=>b.classList.remove('kb'), 140); }
+  A.key(v);
+});
 document.addEventListener('keydown', e=>{
   if(e.key!=='Enter') return;
   if(e.target.id==='regName') A.regNext();
+  if(e.target.id==='lgName'){ const p=document.getElementById('lgPin'); if(p) p.focus(); }
+  if(e.target.id==='lgPin') A.login();
   if(e.target.id==='adminPw') A.adminLogin();
 });
 
@@ -1885,7 +2136,7 @@ async function mock(action, q){
   const T=todayNum(), ws=weekStart(T);
   const cnt = d=>{ let total=0,wc=0; for(const k in d){ if(k[0]==='_')continue; total++; if(d[k]>=ws)wc++; } if(d._carry&&d._carry.w===ws) wc+=d._carry.n; return {total,wc}; };
   const pub = u=>({id:u.id, group:u.group, name:u.name, jb:u.jb||'', rounds:u.rounds, data:JSON.parse(JSON.stringify(u.data)),
-    sent:u.sent||0, recv:u.recv||0, cheered:(u.cheer&&u.cheer.d===T)?u.cheer.to.slice():[], badges:(u.badges||[]).slice()});
+    sent:u.sent||0, recv:u.recv||0, cheered:(u.cheer&&u.cheer.d===T)?u.cheer.to.slice():[], badges:(u.badges||[]).slice(), inbox:(u.inbox||[]).slice()});
   const byId = id=>db.users.find(u=>u.id===id);
   const done = r=>{ store.set('demo_db', db); return r; };
   const adminOk = pw=>String(pw)===(db.adminPw||'1234');
@@ -1914,7 +2165,17 @@ async function mock(action, q){
       }
       DEFAULT_GROUPS.forEach(g=>lock[g]=r1(lock[g]));
       const pgt = {}; DEFAULT_GROUPS.forEach(g=>pgt[g]=r1(lock[g] + (same&&pg?pg[g]||0:0)));
-      return {ok:true, groups:DEFAULT_GROUPS, at:nowStr(), users, base:b, pg, lock, pgt, start, hist};
+      // 지난주 결과 (서버는 '주간결과' 시트에서 읽어요)
+      let lw = null; {
+        const w = ws-7, rg = DEFAULT_GROUPS.filter(g=>typeOf(g)!=='교역자'), ru = db.users.filter(u=>typeOf(u.group)!=='교역자');
+        const r = weekResult(ru.map(u=>({g:u.group, j:dayNumOf(u.created), d:weekDays(u.data,w)})), rg, w);
+        const rk = arr=>{ arr.sort((a,b)=>b.v-a.v); return arr.map(x=>Object.assign(x,{k:1+arr.filter(y=>y.v>x.v).length})).map(x=>Object.assign(x,{r:(arr.filter(y=>y.k===x.k).length>1?'공동 ':'')+x.k+'위'})).filter(x=>x.k<=3&&x.v>0); };
+        const team = rk(rg.filter(g=>r.g[g]!=null).map(g=>({g, v:r.g[g]}))).map(x=>({r:x.r,g:x.g,v:x.v}));
+        const people = rk(ru.map(u=>({n:u.name, g:u.group, v:weekDays(u.data,w).reduce((a,b)=>a+b,0)}))).map(x=>({r:x.r,n:x.n,g:x.g,v:x.v}));
+        const f = d=>new Date(d*864e5).toISOString().slice(0,10);
+        if(team.length||people.length) lw = {w, label:f(w)+'(주일) ~ '+f(w+6)+'(토)', team, people};
+      }
+      return {ok:true, groups:DEFAULT_GROUPS, at:nowStr(), users, base:b, pg, lock, pgt, start, hist, lw};
     }
     case 'adminCreate': if(!adminOk(q.pw)) return {ok:false,msg:'관리자 비밀번호가 맞지 않아요.'}; q = Object.assign({}, q, {byAdmin:1}); // 아래 register로 이어서 만들어요
     // falls through
@@ -1950,7 +2211,7 @@ async function mock(action, q){
       if(!v) return {ok:false,msg:'응원할 사람을 찾지 못했어요.'}; if(u.id===v.id) return {ok:false,msg:'나에게는 응원을 보낼 수 없어요.'};
       if(!u.cheer||u.cheer.d!==T) u.cheer={d:T,to:[]};
       if(u.cheer.to.includes(v.id)) return {ok:false,already:true,msg:'오늘은 이미 응원했어요.'};
-      u.cheer.to.push(v.id); u.sent=(u.sent||0)+1; v.recv=(v.recv||0)+1; return done({ok:true,sent:u.sent});
+      u.cheer.to.push(v.id); u.sent=(u.sent||0)+1; v.recv=(v.recv||0)+1; v.inbox=(v.inbox||[]).concat({n:u.name, jb:u.jb||'', g:u.group, t:Date.now()}).slice(-30); return done({ok:true,sent:u.sent});
     }
     case 'changePin': { const u=byId(q.id); if(!u||u.pin!==String(q.pin)) return {ok:false,badPin:true,msg:'지금 비밀번호가 맞지 않아요.'}; u.pin=String(q.newPin); return done({ok:true}); }
     case 'adminEdit': { if(!adminOk(q.pw)) return {ok:false,msg:'권한이 없어요.'}; const u=byId(q.id); const name=String(q.name||'').trim();
