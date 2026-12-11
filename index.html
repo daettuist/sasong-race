@@ -524,6 +524,10 @@ input{font:inherit}
 .hdr .grp-link{white-space:nowrap}
 .hdr .logo-img{height:30px;flex:none;margin-left:10px}
 @media (max-width:380px){.hdr .logo-img{height:26px}.hdr .ident{font-size:.82rem}}
+
+/* ===== v5.3 · 직분 바꾸기 버튼 한 줄 ===== */
+.jb-open{margin:0 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jb-open span{font-weight:600;color:var(--muted);font-size:.9em;margin-left:.35em}
 </style>
 </head>
 <body>
@@ -702,7 +706,7 @@ async function loadBoard2(){
   }
 }
 function boardUsers(){
-  const list = ((S.board && S.board.users) || []).map(u=>Object.assign({d:[0,0,0,0,0,0,0], j:0},u, {at: u.le ? u.le.t : 0}));
+  const list = ((S.board && S.board.users) || []).map(u=>Object.assign({d:[0,0,0,0,0,0,0], j:0},u, {at: u.le ? u.le.t : 0, jb: jbFix(u.g, u.jb)}));
   if(S.user){
     const c = myCounts(); const t = S.user.rounds*TOTAL + c.total; const d = weekDays(S.user.data, weekStart(todayNum()));
     let me = list.find(u=>u.id===S.user.id);
@@ -803,6 +807,11 @@ const raceUsers = () => boardUsers().filter(u=>!isPastor(u.g));
 const TITLES_MEMBER = ['성도','집사','안수집사','권사','장로'];
 const TITLES_PASTOR = ['간사','사모','교육전도사','전도사','강도사','부목사','담임목사'];
 const titlesOf = g => isPastor(g) ? TITLES_PASTOR : TITLES_MEMBER;
+/* 직분: 사랑방은 성도 직분을 고르고, 교역자는 관리자가 정하고, 부서(초등부·중고등부·청년부 등)는 직분 없이 '이름님' */
+const hasTitle = g => typeOf(g)!=='부서';
+const jbFix = (g, jb) => typeOf(g)==='부서' ? '' : (jb || (isPastor(g) ? '' : '성도'));
+function fixMe(){ if(S.user) S.user.jb = jbFix(S.user.group, S.user.jb); }
+function fixAdmin(r){ const t = r.gtype || {}; (r.users||[]).forEach(u=>{ const ty = t[u.group] || typeOf(u.group); if(ty==='부서') u.jb=''; else if(!u.jb) u.jb = ty==='교역자' ? '' : '성도'; }); return r; }
 const dn = (n, jb) => jb ? `${n} ${jb}님` : `${n}님`;                       // 글자로: 홍길동 집사님
 const nmHTML = (n, jb) => `<b>${esc(n)}</b>${jb ? ' '+esc(jb) : ''}님`;      // 화면용: 이름만 굵게
 const PASTOR_NOTE = '<p class="pastor-note">교역자는 팀전과 개인전 순위에 들어가지 않아요.<br>함께 읽으며 성도들을 응원해 주세요.</p>';
@@ -1089,7 +1098,7 @@ function booksDoneCount(){ let n=0; for(let i=0;i<66;i++) if(bookDone(i)===BOOKS
 
 /* 최근 통독 기록: 누가 무엇을 읽었는지 */
 function feedList(){
-  const list = ((S.board && S.board.users) || []).map(u=>Object.assign({},u));
+  const list = ((S.board && S.board.users) || []).map(u=>Object.assign({},u,{jb: jbFix(u.g, u.jb)}));
   if(S.user && S.myLe){   // 내 기록은 서버를 기다리지 않고 바로 보여요
     let me = list.find(u=>u.id===S.user.id);
     if(!me){ me = {id:S.user.id, n:S.user.name, g:S.user.group, h:S.user.recv||0}; list.push(me); }
@@ -1310,7 +1319,7 @@ function viewTop(){
   if(S.board){
     if(!top.length) h += `<div class="empty">아직 기록이 없어요. 첫 주인공이 되어 보세요!</div>`;
     h += top.map(u=>`<div class="rank ${u.id===S.user.id?'me':''}"><div class="r">${medal(u.rank)}${chg(u.delta)}</div>
-      <div class="info"><div class="nm">${esc(u.n)}<span class="jbn"> ${esc(u.jb||'')}님</span></div><div class="sub">${esc(u.g)}${u.tie?` · <span class="tie">공동 ${u.rank}위</span>`:''}</div></div>
+      <div class="info"><div class="nm">${esc(u.n)}<span class="jbn">${u.jb?' '+esc(u.jb):''}님</span></div><div class="sub">${esc(u.g)}${u.tie?` · <span class="tie">공동 ${u.rank}위</span>`:''}</div></div>
       <div style="text-align:right"><div class="val">${u[key].toLocaleString()}<small> 장</small></div><div style="margin-top:4px">${heartBtn(u)}</div></div></div>`).join('');
     if(more>0) h += `<p class="note" style="margin-top:8px">같은 장수로 공동 순위인 분이 ${more}명 더 있어요.</p>`;
     if(!isPastor(S.user.group) && me && !top.some(u=>u.id===me.id)){
@@ -1358,7 +1367,7 @@ function viewSet(){
   const u = S.user;
   return `<div class="page-h">설정</div>
     <div class="card"><h3>내 정보</h3><p style="margin:0">${esc(u.group)} · ${nmHTML(u.name, u.jb)}<br><span class="muted">다른 폰에서도 소속, 이름, 비밀번호로 들어오면 기록이 그대로 이어져요.</span></p></div>
-    ${isPastor(u.group) ? '' : `<button class="big full" data-a="jbOpen" style="margin:0 0 10px">직분 바꾸기 <span class="muted" style="font-weight:600">· 지금 ${esc(u.jb||'성도')}</span></button>`}
+    ${typeOf(u.group)!=='사랑방' ? '' : `<button class="big full jb-open" data-a="jbOpen">직분 바꾸기 <span>(지금은 ${esc(u.jb||'성도')}입니다)</span></button>`}
     <button class="big full" data-a="pwOpen" style="margin:0 0 14px">비밀번호 바꾸기</button>
     <div class="card"><h3>비밀번호를 잊었다면</h3><p style="margin:0" class="muted">${ADMIN_NAME}에게 말해 주세요. 초기화하면 다음 로그인 때 새 비밀번호를 정할 수 있어요. 기록은 지워지지 않아요.</p></div>
     <button class="big full" data-a="logout">로그아웃</button>
@@ -1412,8 +1421,8 @@ function adminSummaryHTML(){
   const reset = L.filter(u=>!u.hasPin).length;
   const r1 = x => Math.round(x*10)/10;
   const pct = x => Math.round(x/n*100);
-  const jbs = {}; L.forEach(u=>{ const k=u.jb||'미정'; jbs[k]=(jbs[k]||0)+1; });
-  const order = [...TITLES_MEMBER, ...TITLES_PASTOR, '미정'];
+  const jbs = {}; L.forEach(u=>{ if(!u.jb) return; jbs[u.jb]=(jbs[u.jb]||0)+1; });
+  const order = [...TITLES_MEMBER, ...TITLES_PASTOR];
   const jbTxt = order.filter(k=>jbs[k]).map(k=>`<span>${esc(k)} <b>${jbs[k]}</b></span>`).join('');
   const topW = L.filter(u=>u.week>0).sort((a,b)=>b.week-a.week).slice(0,3);
   let race = '';
@@ -1431,7 +1440,7 @@ function adminSummaryHTML(){
       <div><small>총 읽은 장수</small><b>${cum.toLocaleString()}장</b><em>1인 ${Math.round(cum/n).toLocaleString()}장</em></div>
       <div><small>1독 이상 완독</small><b>${fin}명</b>${reset?`<em>비번 초기화 ${reset}명</em>`:''}</div>
     </div>
-    <div class="asum-jb"><small>직분</small>${jbTxt}</div>
+    ${jbTxt ? `<div class="asum-jb"><small>직분</small>${jbTxt}</div>` : ''}
     ${topW.length?`<div class="asum-jb"><small>이번 주 많이 읽은 분</small>${topW.map(u=>`<span>${esc(dn(u.name,u.jb))} <b>${u.week}장</b></span>`).join('')}</div>`:''}
   </div>`;
 }
@@ -1533,7 +1542,8 @@ const A = {
     if(exists) return go(()=>{ S.step='pin'; S.pinBuf=''; S.err=''; });       // 전에 등록한 사람 → 로그인
     if(isPastor(S.group)){ S.err='등록된 이름이 없어요. 교역자 계정은 관리자에게 이름과 처음 비밀번호를 받아 주세요.'; return render(); }
     if(!await ask(`${S.group}에 '${v}' 이름으로 처음 등록할까요?\n이름이 맞는지 한 번 더 봐 주세요.`, '네, 등록할게요', '다시 쓸게요')) return;
-    go(()=>{ S.step='title'; S.jb=''; S.err=''; });       // 처음 온 사람 → 직분 고르기 → 비밀번호
+    if(!hasTitle(S.group) || isPastor(S.group)) return go(()=>{ S.jb=''; S.step='regpin'; S.pinBuf=''; S.pin1=null; S.err=''; });   // 부서는 직분 없이 바로 비밀번호
+    go(()=>{ S.step='title'; S.jb=''; S.err=''; });       // 사랑방 → 직분 고르기 → 비밀번호
   },
   key(v){
     if(v==='del'){ S.pinBuf=S.pinBuf.slice(0,-1); return render(); }
@@ -1545,7 +1555,7 @@ const A = {
     const pw = document.getElementById('adminPw').value;
     const r = await busy(()=>api('admin',{pw}));
     if(!r.ok){ S.err=r.msg; return render(); }
-    go(()=>{ S.adminPw=pw; S.admin=r; S.view='admin'; S.err=''; S.adminFilter='전체'; S.adminQ=''; });
+    go(()=>{ S.adminPw=pw; S.admin=fixAdmin(r); S.view='admin'; S.err=''; S.adminFilter='전체'; S.adminQ=''; });
   },
   adminClose(){ go(()=>{ S.admin=null; S.adminPw=null; S.adminPage='home'; if(S.user){ S.view='main'; } else { S.view='login'; S.step='group'; } }); },
   adminFilter(v){ S.adminFilter=v; render(); },
@@ -1560,7 +1570,7 @@ const A = {
     if(!/^\d{4}$/.test(pin)) return toast('비밀번호는 숫자 4자리로 정해 주세요.');
     const r = await busy(()=>api('adminCreate',{pw:S.adminPw, group, name, pin, jb}));
     if(!r.ok) return toast(r.msg);
-    const a = await api('admin',{pw:S.adminPw}); if(a.ok) S.admin=a;
+    const a = await api('admin',{pw:S.adminPw}); if(a.ok) S.admin=fixAdmin(a);
     render();
     await ask(`${dn(name, jb)} 계정을 만들었어요.\n소속: ${group}\n이름: ${name}\n직분: ${jb}\n처음 비밀번호: ${pin}\n\n이 내용을 전해 주세요. 받은 분은 설정에서 비밀번호를 바꿀 수 있어요.`, '확인', '닫기');
   },
@@ -1574,7 +1584,7 @@ const A = {
     S.adminPw = n1; ['apOld','apNew1','apNew2'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
     toast('관리자 비밀번호를 바꿨어요.');
   },
-  async adminRefresh(){ const r=await busy(()=>api('admin',{pw:S.adminPw})); if(r.ok){ S.admin=r; render(); toast('새로 불러왔어요'); } else toast(r.msg); },
+  async adminRefresh(){ const r=await busy(()=>api('admin',{pw:S.adminPw})); if(r.ok){ S.admin=fixAdmin(r); render(); toast('새로 불러왔어요'); } else toast(r.msg); },
   async adminReset(id){
     closeModal(); const u = S.admin.users.find(x=>x.id===id);
     if(!await ask(`${u.group} ${u.name}님의 비밀번호를 초기화할까요?\n기록은 그대로 남고, 다음 로그인 때 새 비밀번호를 정하게 돼요.`,'초기화')) return;
@@ -1637,7 +1647,7 @@ const A = {
       <button class="big full" data-a="adminDelete" data-v="${esc(id)}" style="margin-bottom:8px;color:#9c2f2f">삭제</button>
       <button class="big full" data-a="closeModal">닫기</button>`); },
   adminEdit(id){ const u = S.admin.users.find(x=>x.id===id); S.edit = {id, group:u.group, name:u.name, jb:u.jb||''}; showModal(editHTML()); },
-  editGroup(v){ const i=document.getElementById('editName'); if(i) S.edit.name=i.value; S.edit.group=v; if(!titlesOfA(v).includes(S.edit.jb)) S.edit.jb = isPastorA(v) ? '' : '성도'; showModal(editHTML()); },
+  editGroup(v){ const i=document.getElementById('editName'); if(i) S.edit.name=i.value; S.edit.group=v; if(!titlesOfA(v).includes(S.edit.jb)) S.edit.jb = typeA(v)==='사랑방' ? '성도' : ''; showModal(editHTML()); },
   editJb(v){ const i=document.getElementById('editName'); if(i) S.edit.name=i.value; S.edit.jb=v; showModal(editHTML()); },
   async adminEditSave(){
     const name = (document.getElementById('editName').value||'').replace(/\s+/g,' ').trim();
@@ -1703,22 +1713,23 @@ const A = {
     if(!await ask(`${S.user.rounds+2}독을 시작할까요?\n지금까지 읽은 기록은 누적 순위에 그대로 남아요.`,'시작하기')) return;
     await flush();
     const r = await busy(()=>api('newRound',{id:S.user.id,pin:S.pin}));
-    if(r.ok){ S.user=r.user; persistSession(); render(); toast(`${S.user.rounds+1}독을 시작해요. 힘내세요!`); } else toast(r.msg);
+    if(r.ok){ S.user=r.user; fixMe(); persistSession(); render(); toast(`${S.user.rounds+1}독을 시작해요. 힘내세요!`); } else toast(r.msg);
   },
   async logout(){ if(Object.keys(pending).length) await flush(); logout(); },
   async demoReset(){ if(!await ask('체험 데이터를 처음 상태로 되돌릴까요?')) return; store.del('demo_db'); for(const k in pending) delete pending[k]; if(S.user) store.del('pending_'+S.user.id); logout(); S.board=null; loadBoard(true); }
 };
 
 /* ---------- 관리자: 소속·이름 수정 창 ---------- */
-const isPastorA = g => { const t = (S.admin && S.admin.gtype) || {}; return t[g] ? t[g]==='교역자' : isPastor(g); };
-const titlesOfA = g => isPastorA(g) ? TITLES_PASTOR : TITLES_MEMBER;
+const typeA = g => ((S.admin && S.admin.gtype) || {})[g] || typeOf(g);
+const isPastorA = g => typeA(g)==='교역자';
+const titlesOfA = g => typeA(g)==='교역자' ? TITLES_PASTOR : typeA(g)==='사랑방' ? TITLES_MEMBER : [];
 function editHTML(err){
   const E = S.edit;
   return `<div class="page-h" style="font-size:1.2rem">소속 · 이름 · 직분 고치기</div>
     <p class="muted" style="margin:0 0 10px;font-size:.9rem">읽은 기록은 그대로 남아요. 이름에는 직분을 빼고 적어 주세요.</p>
     <div class="elabel">소속</div><div class="chips">${S.admin.groups.map(g=>`<button class="chip ${E.group===g?'on':''}" data-a="editGroup" data-v="${esc(g)}">${esc(g)}</button>`).join('')}</div>
     <div class="elabel">이름</div><input id="editName" class="field" maxlength="12" value="${esc(E.name)}" style="font-size:1.1rem;padding:12px 14px">
-    <div class="elabel">직분</div><div class="chips">${titlesOfA(E.group).map(t=>`<button class="chip ${E.jb===t?'on':''}" data-a="editJb" data-v="${t}">${t}</button>`).join('')}</div>
+    <div class="elabel">직분</div>${titlesOfA(E.group).length ? '' : '<p class="muted" style="margin:0;font-size:.9rem">부서는 직분 없이 이름에 \'님\'만 붙어요.</p>'}<div class="chips">${titlesOfA(E.group).map(t=>`<button class="chip ${E.jb===t?'on':''}" data-a="editJb" data-v="${t}">${t}</button>`).join('')}</div>
     <div class="err">${esc(err||'')}</div>
     <div class="grid2"><button class="big" data-a="closeModal">취소</button><button class="big navy" data-a="adminEditSave">저장</button></div>`;
 }
@@ -1798,7 +1809,7 @@ async function pinDone(){
     if(!S.pin1){ S.pin1=pin; S.pinBuf=''; return render(); }
     if(S.pin1!==pin){ S.pin1=null; S.pinBuf=''; S.err='두 번 입력한 비밀번호가 달라요. 첫 번째 비밀번호부터 다시 입력해 주세요.'; return render(); }
     const r = S.step==='regpin'
-      ? await busy(()=>api('register',{group:S.group, name:S.name, pin, jb:S.jb||'성도'}), REG_MSGS, true)
+      ? await busy(()=>api('register',{group:S.group, name:S.name, pin, jb: typeOf(S.group)==='사랑방' ? (S.jb||'성도') : ''}), REG_MSGS, true)
       : await busy(()=>api('setPin',{id:S.needId, pin}), LOGIN_MSGS, true);
     if(!r.ok){ S.pin1=null; S.pinBuf=''; S.err=r.msg; if(r.dup){ S.step='pin'; S.err='이미 등록된 이름이에요. 비밀번호를 눌러 주세요.'; loadBoard(true);} return render(); }
     if(S.step==='regpin'){ S.board=null; loadBoard(true); }
@@ -1808,7 +1819,7 @@ async function pinDone(){
 
 function startSession(user, pin, isNew){
   user.cheerDay = todayNum();
-  S.user=user; S.pin=pin; S.pinBuf=''; S.pin1=null; S.err='';
+  S.user=user; S.pin=pin; S.pinBuf=''; S.pin1=null; S.err=''; fixMe();
   loadPending(); applyPending(); persistSession();
   go(()=>{ S.view='main'; S.tab='home'; S.pick=null; S.caseOpen=false; S.feedOpen=false; });
   if(!S.board) busy(()=>Promise.race([loadBoard(), new Promise(r=>setTimeout(r, 9000))]), DATA_MSGS, true);   // 폰에 저장된 순위표가 없을 때만 기다려요
@@ -1823,7 +1834,7 @@ function logout(){
 }
 async function syncMe(){
   const r = await api('login',{group:S.user.group, name:S.user.name, pin:S.pin});
-  if(r.ok && r.user){ r.user.cheerDay=todayNum(); S.user=r.user; applyPending(); persistSession(); if(!S.pick) render(); flush(); }
+  if(r.ok && r.user){ r.user.cheerDay=todayNum(); S.user=r.user; fixMe(); applyPending(); persistSession(); if(!S.pick) render(); flush(); }
   else if((r.ok && r.needPin) || r.badPin || (r.ok===false && !r.offline && !r.locked && !r.retry)){ toast('다시 로그인해 주세요.'); logout(); }
 }
 
@@ -1911,8 +1922,8 @@ async function mock(action, q){
       if(!q.byAdmin && typeOf(q.group)==='교역자') return {ok:false,msg:'교역자 계정은 관리자가 만들어 드려요. 관리자에게 이름과 처음 비밀번호를 받아 주세요.'};
       const name=String(q.name||'').trim();
       if(db.users.some(u=>u.group===q.group&&u.name===name)) return {ok:false,dup:true,msg:`${q.group}에 '${name}' 이름이 이미 있어요.`};
-      const tl = typeOf(q.group)==='교역자' ? TITLES_PASTOR : TITLES_MEMBER;
-      const u={id:Math.random().toString(36).slice(2,12),group:q.group,name,jb:tl.includes(q.jb)?q.jb:(tl===TITLES_MEMBER?'성도':''),pin:q.pin,created:nowStr(),active:nowStr(),rounds:0,data:{},sent:0,recv:0,cheer:{d:0,to:[]},badges:[]};
+      const ty = typeOf(q.group), tl = ty==='교역자' ? TITLES_PASTOR : ty==='사랑방' ? TITLES_MEMBER : [];
+      const u={id:Math.random().toString(36).slice(2,12),group:q.group,name,jb:tl.includes(q.jb)?q.jb:(ty==='사랑방'?'성도':''),pin:q.pin,created:nowStr(),active:nowStr(),rounds:0,data:{},sent:0,recv:0,cheer:{d:0,to:[]},badges:[]};
       db.users.push(u); return done({ok:true,user:pub(u)});
     }
     case 'login': {
@@ -1964,7 +1975,7 @@ async function mock(action, q){
     if(c && c.r && Date.now()-c.at < 3*864e5){ S.board = c.r; S.boardAt = 0; if(c.r.gtype) GT = Object.assign({}, c.r.gtype, GT); } }catch(e){}
   const ses = store.get('session');
   if(ses && ses.user){
-    S.user=ses.user; S.pin=ses.pin; S.view='main';
+    S.user=ses.user; S.pin=ses.pin; S.view='main'; fixMe();
     loadPending(); applyPending(); render(); syncMe();
   } else render();
   loadBoard(true);
