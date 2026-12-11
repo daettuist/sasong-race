@@ -444,6 +444,9 @@ input{font:inherit}
 
 /* ===== v4.16 · 소속 안내 작은 글씨 ===== */
 .sec-title .sec-sub{display:block;margin-top:4px;font-family:'Noto Sans KR',sans-serif;font-size:.8rem;font-weight:500;color:var(--muted);letter-spacing:0}
+
+/* ===== v4.17 · 비밀번호 동그라미 가운데 정렬 ===== */
+.pin-dots{display:flex;justify-content:center;gap:18px;margin:18px auto 6px}
 </style>
 </head>
 <body>
@@ -928,7 +931,7 @@ function padHTML(title, sub){
   const dots = [0,1,2,3].map(i=>`<span class="dot ${i<S.pinBuf.length?'on':''}"></span>`).join('');
   const k = v => `<button class="key" data-a="key" data-v="${v}">${v}</button>`;
   return `<div style="text-align:center;margin-top:10px"><div class="page-h">${title}</div><p class="page-s" style="margin:0">${sub}</p></div>
-    <div class="dots">${dots}</div><div class="err">${esc(S.err)}</div>
+    <div class="pin-dots">${dots}</div><div class="err">${esc(S.err)}</div>
     <div class="pad">${[1,2,3,4,5,6,7,8,9].map(k).join('')}<span></span>${k(0)}<button class="key ghost" data-a="key" data-v="del">⌫</button></div>`;
 }
 
@@ -1265,7 +1268,12 @@ function viewAdmin(){
     <div class="chips">${['전체',...g].map(x=>`<button class="chip ${S.adminFilter===x?'on':''}" data-a="adminFilter" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <input class="field" id="adminQ" placeholder="이름 검색" value="${esc(S.adminQ)}" style="font-size:1.05rem;padding:12px 14px">
     <div class="tool"><button data-a="adminRefresh">↻ 새로고침</button><button data-a="adminCsv">⬇ 엑셀(CSV) 받기</button></div>
-    <div id="adminList">${adminListHTML()}</div>`;
+    <div id="adminList">${adminListHTML()}</div>
+    <div class="acreate" style="margin-top:22px"><h3>관리자 비밀번호 바꾸기</h3><p>필요할 때 바꿀 수 있어요. 띄어쓰기 없이 4~30자로 정해 주세요.</p>
+      <input id="apOld" class="field" type="password" placeholder="지금 비밀번호" autocomplete="off" style="font-size:1rem;padding:12px 14px;margin-bottom:8px">
+      <input id="apNew1" class="field" type="password" placeholder="새 비밀번호" autocomplete="new-password" style="font-size:1rem;padding:12px 14px;margin-bottom:8px">
+      <input id="apNew2" class="field" type="password" placeholder="새 비밀번호 한 번 더" autocomplete="new-password" style="font-size:1rem;padding:12px 14px;margin-bottom:10px">
+      <button class="big full" data-a="adminChangePw">관리자 비밀번호 바꾸기</button></div>`;
   return h + `</div>`;
 }
 function adminCreateHTML(g){
@@ -1364,6 +1372,16 @@ const A = {
     const a = await api('admin',{pw:S.adminPw}); if(a.ok) S.admin=a;
     render();
     await ask(`${name}님 계정을 만들었어요.\n소속: ${group}\n이름: ${name}\n처음 비밀번호: ${pin}\n\n이 내용을 전해 주세요. 받은 분은 설정에서 비밀번호를 바꿀 수 있어요.`, '확인', '닫기');
+  },
+  async adminChangePw(){
+    const o=document.getElementById('apOld').value, n1=document.getElementById('apNew1').value, n2=document.getElementById('apNew2').value;
+    if(!o||!n1) return toast('비밀번호를 모두 넣어 주세요.');
+    if(n1!==n2) return toast('새 비밀번호 두 개가 서로 달라요.');
+    if(n1.length<4||n1.length>30||/\s/.test(n1)) return toast('새 비밀번호는 띄어쓰기 없이 4~30자로 정해 주세요.');
+    const r = await busy(()=>api('adminChangePw',{pw:o, newPw:n1}));
+    if(!r.ok) return toast(r.msg);
+    S.adminPw = n1; ['apOld','apNew1','apNew2'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
+    toast('관리자 비밀번호를 바꿨어요.');
   },
   async adminRefresh(){ const r=await busy(()=>api('admin',{pw:S.adminPw})); if(r.ok){ S.admin=r; render(); toast('새로 불러왔어요'); } else toast(r.msg); },
   async adminReset(id){
@@ -1641,7 +1659,7 @@ async function mock(action, q){
     sent:u.sent||0, recv:u.recv||0, cheered:(u.cheer&&u.cheer.d===T)?u.cheer.to.slice():[], badges:(u.badges||[]).slice()});
   const byId = id=>db.users.find(u=>u.id===id);
   const done = r=>{ store.set('demo_db', db); return r; };
-  const adminOk = pw=>String(pw)==='1234';
+  const adminOk = pw=>String(pw)===(db.adminPw||'1234');
   switch(action){
     case 'board': {
       const b = baseDay(T), bws = weekStart(b), same = bws===ws;
@@ -1711,6 +1729,7 @@ async function mock(action, q){
       u.group=q.group; u.name=name; return done({ok:true}); }
     case 'admin': if(!adminOk(q.pw)) return {ok:false,msg:'관리자 비밀번호가 맞지 않아요.'};
       return {ok:true,groups:DEFAULT_GROUPS,users:db.users.map(u=>{ const c=cnt(u.data); return {id:u.id,group:u.group,name:u.name,created:u.created,active:u.active,rounds:u.rounds,total:c.total,cumul:u.rounds*TOTAL+c.total,week:c.wc,hasPin:!!u.pin}; })};
+    case 'adminChangePw': if(!adminOk(q.pw)) return {ok:false,msg:'관리자 비밀번호가 맞지 않아요.'}; db.adminPw=String(q.newPw); return done({ok:true});
     case 'adminReset': if(!adminOk(q.pw)) return {ok:false,msg:'권한이 없어요.'}; { const u=byId(q.id); if(u) u.pin=''; return done({ok:true}); }
     case 'adminDelete': if(!adminOk(q.pw)) return {ok:false,msg:'권한이 없어요.'}; db.users=db.users.filter(u=>u.id!==q.id); return done({ok:true});
   }
