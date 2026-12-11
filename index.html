@@ -447,6 +447,60 @@ input{font:inherit}
 
 /* ===== v4.17 · 비밀번호 동그라미 가운데 정렬 ===== */
 .pin-dots{display:flex;justify-content:center;gap:18px;margin:18px auto 6px}
+
+/* ===== v5.0 · 직분 · 우리 소속 식구 · 기다림 화면 · 회원 명단 ===== */
+.grp-link{background:none;border:0;padding:0;font:inherit;color:var(--navy);font-weight:800;text-decoration:underline;text-decoration-color:var(--kin);text-underline-offset:3px;cursor:pointer}
+.jbn{font-weight:600;font-size:.82em;color:var(--muted)}
+.jbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:14px 0 4px}
+.jbbtn{height:60px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:1.12rem;font-weight:800;color:var(--navy);box-shadow:0 3px 0 var(--line);cursor:pointer}
+.jbbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.busy.full{background:var(--bg);z-index:90}
+.busy-in{text-align:center;padding:0 24px}
+.busy-in .brand{font-size:2.3rem;letter-spacing:2px}
+.runner{width:180px;height:6px;border-radius:6px;background:var(--gold-l);margin:26px auto 18px;overflow:hidden;position:relative}
+.runner i{position:absolute;top:0;left:-40%;width:40%;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--kin-d),var(--kin));animation:run 1.2s ease-in-out infinite}
+@keyframes run{0%{left:-40%}100%{left:100%}}
+.bm{font-size:1.05rem;font-weight:700;color:var(--navy);min-height:1.6em}
+.bm.in{animation:bmIn .45s ease}
+@keyframes bmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.teamlink{display:flex;justify-content:space-between;align-items:center;width:100%;margin:12px 0 0;padding:14px 16px;border-radius:18px;background:#fff;border:1.5px solid var(--line);font:inherit;cursor:pointer;color:var(--ink)}
+.teamlink span{font-weight:800;color:var(--navy)}
+.teamlink small{color:var(--muted);font-weight:600}
+.tm-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.tm-sum div{background:#fff;border-radius:14px;padding:10px 6px;text-align:center;font-size:.78rem;color:var(--muted)}
+.tm-sum b{display:block;font-size:1.15rem;color:var(--navy)}
+.tm{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:12px;margin-bottom:8px}
+.tm.me{outline:2px solid var(--kin)}
+.tm .av{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.tm-i{flex:1;min-width:0}
+.tm-n{font-size:1rem}
+.tm-s{font-size:.78rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-v{text-align:right;line-height:1.15;flex:none}
+.tm-v b{font-size:1.2rem;color:var(--navy)}
+.tm-v small{font-size:.7rem;color:var(--muted);margin-left:2px}
+.tm-v span{display:block;font-size:.72rem;color:var(--muted)}
+.hspace{width:52px;flex:none}
+.anav{margin:14px 0}
+.anav-b{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:18px;background:var(--navy);color:#fff;border:0;font:inherit;cursor:pointer;position:relative}
+.anav-b b{font-size:1.15rem;display:block}
+.anav-b small{display:block;opacity:.8;font-size:.78rem;margin-top:3px;padding-right:20px}
+.anav-b span{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.6rem}
+.wrap.wide{max-width:1100px}
+.mfilter{display:grid;grid-template-columns:minmax(0,1fr) 178px;gap:8px;margin:10px 0}
+.mfilter .field{font-size:1rem;padding:12px 14px;margin:0}
+.mtbl-w{overflow-x:auto;background:#fff;border-radius:16px;border:1px solid var(--line)}
+.mtbl{border-collapse:collapse;width:100%;min-width:760px;font-size:.86rem}
+.mtbl th{background:var(--navy);color:#fff;text-align:left;padding:10px;font-weight:700;white-space:nowrap;position:sticky;top:0}
+.mtbl td{padding:10px;border-top:1px solid #efe9dd;vertical-align:top;white-space:nowrap}
+.mtbl tr:nth-child(even) td{background:#faf7f1}
+.mtbl td small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}
+.mtbl .nr{text-align:right}
+.mtbl td.nr b{font-size:1rem;color:var(--navy)}
+.mtbl td.nm{font-weight:800;color:var(--navy);position:sticky;left:0;background:#fff}
+.mtbl tr:nth-child(even) td.nm{background:#faf7f1}
+.mtbl .dup,.mtbl .pinx{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:700;border-radius:6px;padding:1px 5px;background:#fde2e1;color:#9c2f2f}
+.mbtn{padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
+.elabel{font-size:.8rem;font-weight:800;color:var(--muted);margin:10px 0 4px}
 </style>
 </head>
 <body>
@@ -605,13 +659,18 @@ document.addEventListener('visibilitychange', ()=>{
 });
 
 /* ---------- 순위표 (서버가 1분마다 새로 계산) ---------- */
-async function loadBoard(force){
-  if(S.boardLoading) return;
-  if(!force && S.board && Date.now()-S.boardAt < 55000) return;
+let boardP = null;
+function loadBoard(force){
+  if(S.boardLoading) return boardP;
+  if(!force && S.board && Date.now()-S.boardAt < 55000) return Promise.resolve();
   S.boardLoading = true;
+  boardP = loadBoard2().finally(()=>{ S.boardLoading = false; });
+  return boardP;
+}
+async function loadBoard2(){
   const r = await api('board');
-  S.boardLoading = false;
   if(r.ok){
+    try{ const js = JSON.stringify(r); if(js.length < 400000) localStorage.setItem('mq_board', JSON.stringify({at:Date.now(), r})); }catch(e){}
     S.board = r; S.boardAt = Date.now(); S.heartAdd = {};
     if(r.groups){ SAVED_GROUPS = r.groups; try{ localStorage.setItem('mq_groups', JSON.stringify(r.groups)); }catch(e){} }
     if(r.gtype){ GT = r.gtype; try{ localStorage.setItem('mq_gtype', JSON.stringify(r.gtype)); }catch(e){} }
@@ -625,7 +684,7 @@ function boardUsers(){
     const c = myCounts(); const t = S.user.rounds*TOTAL + c.total; const d = weekDays(S.user.data, weekStart(todayNum()));
     let me = list.find(u=>u.id===S.user.id);
     const b = S.m ? S.m.count : 0;
-    if(me){ me.w=c.wc; me.t=t; me.d=d; me.b=b; me.k=S.user.rounds; if(S.myLe) me.at=S.myLe.t; } else list.push({id:S.user.id, n:S.user.name, g:S.user.group, w:c.wc, t, d, j:todayNum(), pw:null, pt:null, h:S.user.recv||0, b, k:S.user.rounds});
+    if(me){ me.w=c.wc; me.t=t; me.d=d; me.b=b; me.k=S.user.rounds; me.jb=S.user.jb||me.jb; if(S.myLe) me.at=S.myLe.t; } else list.push({id:S.user.id, n:S.user.name, g:S.user.group, jb:S.user.jb||'', w:c.wc, t, d, j:todayNum(), pw:null, pt:null, h:S.user.recv||0, b, k:S.user.rounds});
   }
   return list;
 }
@@ -718,6 +777,11 @@ function userStats(range){
 const unitOf = g => typeOf(g)==='사랑방' ? '사랑방' : typeOf(g)==='교역자' ? '교역자' : '부서';
 const raceGroups = () => groups().filter(g=>!isPastor(g));
 const raceUsers = () => boardUsers().filter(u=>!isPastor(u.g));
+const TITLES_MEMBER = ['성도','집사','안수집사','권사','장로'];
+const TITLES_PASTOR = ['간사','사모','교육전도사','전도사','강도사','부목사','담임목사'];
+const titlesOf = g => isPastor(g) ? TITLES_PASTOR : TITLES_MEMBER;
+const dn = (n, jb) => jb ? `${n} ${jb}님` : `${n}님`;                       // 글자로: 홍길동 집사님
+const nmHTML = (n, jb) => `<b>${esc(n)}</b>${jb ? ' '+esc(jb) : ''}님`;      // 화면용: 이름만 굵게
 const PASTOR_NOTE = '<p class="pastor-note">교역자는 팀전과 개인전 순위에 들어가지 않아요.<br>함께 읽으며 성도들을 응원해 주세요.</p>';
 
 /* ================================================================
@@ -867,7 +931,7 @@ function render(){
   else if(S.view==='admin') h = viewAdmin();
   else h = viewMain();
   const sh0 = app.querySelectorAll('.sheet'), sy = sh0.length ? sh0[sh0.length-1].scrollTop : 0, sk = S.sheetKey;
-  app.innerHTML = h + (S.busy ? `<div class="busy"><div><div class="spin"></div>잠시만요…</div></div>` : '');
+  app.innerHTML = h + (S.busy ? busyHTML() : '');
   window.scrollTo(0, y);
   // 같은 시트를 다시 그릴 때는 스크롤 위치를 지켜요
   const sh1 = app.querySelectorAll('.sheet'); S.sheetKey = sheetKey();
@@ -881,7 +945,7 @@ const demoBox = () => '';
 /* ---------- 로그인 화면 ---------- */
 function viewLogin(){
   const st = S.step;
-  const foot = ['group','name','pin','regpin','newpin'].includes(st);   // 이 화면들은 맨 아래에 교회 로고
+  const foot = ['group','name','title','pin','regpin','newpin'].includes(st);   // 이 화면들은 맨 아래에 교회 로고
   let h = `<div class="wrap${foot?' login-wrap':''}">${demoBox()}`;
   if(st==='group'){
     const g = groups(), cur = S.group || store.get('lastGroup') || '';
@@ -906,6 +970,12 @@ function viewLogin(){
       <input id="regName" class="field" maxlength="12" placeholder="예: 홍길동" autocomplete="off" data-focus value="${esc(S.name||'')}">
       <div class="err">${esc(S.err)}</div>
       <button class="big navy full" data-a="regNext">다음</button>`;
+  }
+  else if(st==='title'){
+    h += `<button class="back" data-a="toStep" data-v="name">← 이름 다시 쓰기</button>
+      <div class="page-h">${esc(S.name)}님의 직분을 골라 주세요</div>
+      <p class="page-s">화면에는 '${esc(S.name)} 집사님'처럼 보여요. 나중에 설정에서 바꿀 수 있어요.</p>
+      <div class="jbgrid">${TITLES_MEMBER.map(t=>`<button class="jbbtn" data-a="pickTitle" data-v="${t}">${t}</button>`).join('')}</div>`;
   }
   else if(st==='pin'){
     h += `<button class="back" data-a="toStep" data-v="name">← 이름 다시 쓰기</button>` +
@@ -944,7 +1014,7 @@ function viewMain(){
   const u = S.user;
   S.m = myMetrics();
   let h = `<div class="top"><div class="top-in hdr">
-      <div class="who"><div class="title brand">말씀 레이스<svg class="track" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 60 2, 150 2, 218 7"/></svg></div><div class="ident">${esc(u.group)} · <b>${esc(u.name)}</b>님</div></div>
+      <div class="who"><div class="title brand">말씀 레이스<svg class="track" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 60 2, 150 2, 218 7"/></svg></div><div class="ident"><button class="grp-link" data-a="openTeam">${esc(u.group)} ›</button> · ${nmHTML(u.name, u.jb)}</div></div>
       <img class="logo-img" src="${CHURCH_LOGO}" alt="사송주님의교회">
     </div></div><div class="wrap">${demoBox()}`;
   if(S.tab==='home') h += viewHome();
@@ -1007,7 +1077,7 @@ function feedList(){
 function feedRow(u){
   const e = u.le, w = whereOf(e.c), bk = BOOKS[w.b][0];
   const what = e.b>=0 ? `<b>${esc(bk)}</b> 완독! 책 한 권을 다 읽었어요` : (e.n>1 ? `오늘 ${e.n}장 · ${esc(bk)} ${w.c}${unitCh(w.b)}까지 읽었어요` : `${esc(bk)} ${w.c}${unitCh(w.b)} 읽었어요`);
-  return `<div class="fd"><span class="av">${esc(u.n[0])}</span><div class="tx"><b>${esc(u.n)}</b>님이 ${what}<small>${esc(u.g)} · ${timeAgo(e.t)}</small></div>${heartBtn(u)}</div>`;
+  return `<div class="fd"><span class="av">${esc(u.n[0])}</span><div class="tx">${nmHTML(u.n, u.jb)}이 ${what}<small>${esc(u.g)} · ${timeAgo(e.t)}</small></div>${heartBtn(u)}</div>`;
 }
 
 const FLAME = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-6 .5-9z"/></svg>';
@@ -1037,6 +1107,9 @@ function viewHome(){
   }
   h += `<button class="td-pick" data-a="pickOpen">${svg(ICON.home,22,2.2)}다른 책 · 다른 장 고르기</button>
     ${weekBar(c.wc, m.streak)}</section>`;
+  // ②-1 우리 소속 식구 보기
+  { const n = boardUsers().filter(u=>u.g===S.user.group).length;
+    h += `<button class="teamlink" data-a="openTeam"><span>우리 ${esc(S.user.group)} 식구 보기</span><small>${n}명이 함께 읽어요 ›</small></button>`; }
   // ② 말씀 레이스 띠 (선의의 경쟁) — 교역자는 띠를 보여 주지 않아요
   if(S.board && !isPastor(S.user.group)){
     const st = groupStats('w'), me = st.find(x=>x.g===S.user.group), unit = unitOf(S.user.group);
@@ -1160,7 +1233,7 @@ function viewRace(){
     const us = boardUsers().filter(u=>u.g===S.user.group), sum = us.reduce((a,u)=>a+u.w,0), me = us.find(u=>u.id===S.user.id), mw = me?me.w:0;
     const pct = sum ? Math.round(mw/sum*100) : 0;
     h += `<div class="mycontrib"><div class="ring" style="background:conic-gradient(var(--navy) ${pct}%, #e8e1d3 0)"><b>${pct}%</b></div>
-      <p>${sum ? `이번 주 ${esc(S.user.group)} 전체 <b>${sum}장</b> 중<br><b>${mw}장</b>을 ${esc(S.user.name)}님이 채웠어요.` : `이번 주 첫 장을 읽고<br>우리 ${unitOf(S.user.group)} 순위를 올려 주세요!`}</p></div>`;
+      <p>${sum ? `이번 주 ${esc(S.user.group)} 전체 <b>${sum}장</b> 중<br><b>${mw}장</b>을 ${esc(dn(S.user.name, S.user.jb))}이 채웠어요.` : `이번 주 첫 장을 읽고<br>우리 ${unitOf(S.user.group)} 순위를 올려 주세요!`}</p></div>`;
   }
   if(S.board){
     const row = x=>`<div class="rank ${x.g===S.user.group?'me':''}"><div class="r">${medal(x.rank)}${chg(x.delta)}</div>
@@ -1184,11 +1257,21 @@ function heartBtn(u){
 }
 function viewTeam(){
   const g = S.team;
-  const list = boardUsers().filter(u=>u.g===g).sort((a,b)=>b.w-a.w || a.n.localeCompare(b.n,'ko'));
-  return `<div class="sheet"><div class="top"><div class="top-in"><button class="back" style="color:#fff" data-a="closeTeam">← 팀전으로</button></div></div>
-    <div class="wrap"><div class="page-h">${esc(g)}</div><p class="page-s">함께 읽는 식구 ${list.length}명 · 이번 주 읽은 장수 순서예요. ♥를 눌러 응원해 주세요. (한 사람에게 하루 한 번)</p>
-    ${list.map(u=>`<div class="mem"><div class="nm">${esc(u.n)}</div><span class="w">${u.w}장</span>${heartBtn(u)}</div>`).join('') || '<div class="empty">아직 등록한 사람이 없어요.</div>'}
-    </div></div>`;
+  const list = boardUsers().filter(u=>u.g===g).sort((a,b)=>b.w-a.w || b.t-a.t || a.n.localeCompare(b.n,'ko'));
+  const sum = list.reduce((a,u)=>a+u.w,0), on = list.filter(u=>u.w>0).length;
+  const row = u => {
+    const e = u.id===S.user.id && S.myLe ? S.myLe : u.le;
+    const where = e ? (()=>{ const w=whereOf(e.c); return `${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)} · ${timeAgo(e.t)}`; })() : '최근 7일 기록이 없어요';
+    return `<div class="tm ${u.id===S.user.id?'me':''}"><span class="av">${esc(u.n[0])}</span>
+      <div class="tm-i"><div class="tm-n">${nmHTML(u.n, u.jb)}</div><div class="tm-s">${esc(where)}</div></div>
+      <div class="tm-v"><b>${u.w}</b><small>이번 주</small><span>누적 ${u.t.toLocaleString()}장</span></div>${u.id===S.user.id?'<span class="hspace"></span>':heartBtn(u)}</div>`;
+  };
+  return `<div class="sheet"><div class="pk-top"><button class="pk-back" data-a="closeTeam">← 닫기</button></div>
+    <div class="wrap"><div class="page-h">${esc(g)} 식구</div>
+    <p class="page-s">서로 어디까지 읽었는지 보고 ♥로 응원해 주세요. (한 사람에게 하루 한 번)</p>
+    <div class="tm-sum"><div><b>${list.length}명</b>함께해요</div><div><b>${on}명</b>이번 주 읽었어요</div><div><b>${sum}장</b>이번 주 합계</div></div>
+    ${list.map(row).join('') || '<div class="empty">아직 등록한 사람이 없어요.</div>'}
+    <p class="note" style="margin-top:12px">이번 주 읽은 장수 순서예요. 순위는 매기지 않아요.</p></div></div>`;
 }
 
 function viewTop(){
@@ -1204,7 +1287,7 @@ function viewTop(){
   if(S.board){
     if(!top.length) h += `<div class="empty">아직 기록이 없어요. 첫 주인공이 되어 보세요!</div>`;
     h += top.map(u=>`<div class="rank ${u.id===S.user.id?'me':''}"><div class="r">${medal(u.rank)}${chg(u.delta)}</div>
-      <div class="info"><div class="nm">${esc(u.n)}</div><div class="sub">${esc(u.g)}${u.tie?` · <span class="tie">공동 ${u.rank}위</span>`:''}</div></div>
+      <div class="info"><div class="nm">${esc(u.n)}<span class="jbn"> ${esc(u.jb||'')}님</span></div><div class="sub">${esc(u.g)}${u.tie?` · <span class="tie">공동 ${u.rank}위</span>`:''}</div></div>
       <div style="text-align:right"><div class="val">${u[key].toLocaleString()}<small> 장</small></div><div style="margin-top:4px">${heartBtn(u)}</div></div></div>`).join('');
     if(more>0) h += `<p class="note" style="margin-top:8px">같은 장수로 공동 순위인 분이 ${more}명 더 있어요.</p>`;
     if(!isPastor(S.user.group) && me && !top.some(u=>u.id===me.id)){
@@ -1251,7 +1334,8 @@ function viewBadges(){
 function viewSet(){
   const u = S.user;
   return `<div class="page-h">설정</div>
-    <div class="card"><h3>내 정보</h3><p style="margin:0">${esc(u.group)} · <b>${esc(u.name)}</b>님<br><span class="muted">다른 폰에서도 소속, 이름, 비밀번호로 들어오면 기록이 그대로 이어져요.</span></p></div>
+    <div class="card"><h3>내 정보</h3><p style="margin:0">${esc(u.group)} · ${nmHTML(u.name, u.jb)}<br><span class="muted">다른 폰에서도 소속, 이름, 비밀번호로 들어오면 기록이 그대로 이어져요.</span></p></div>
+    ${isPastor(u.group) ? '' : `<button class="big full" data-a="jbOpen" style="margin:0 0 10px">직분 바꾸기 <span class="muted" style="font-weight:600">· 지금 ${esc(u.jb||'성도')}</span></button>`}
     <button class="big full" data-a="pwOpen" style="margin:0 0 14px">비밀번호 바꾸기</button>
     <div class="card"><h3>비밀번호를 잊었다면</h3><p style="margin:0" class="muted">${ADMIN_NAME}에게 말해 주세요. 초기화하면 다음 로그인 때 새 비밀번호를 정할 수 있어요. 기록은 지워지지 않아요.</p></div>
     <button class="big full" data-a="logout">로그아웃</button>
@@ -1262,13 +1346,15 @@ function viewSet(){
 /* ---------- 관리자 화면 ---------- */
 function viewAdmin(){
   const A = S.admin; const g = A.groups;
-  let h = `<div class="top"><div class="top-in"><div class="who">관리자 페이지<small>등록 현황</small></div><button class="status" data-a="adminClose">닫기 ✕</button></div></div><div class="wrap">${demoBox()}
-    <div class="sum"><div>전체<b>${A.users.length}명</b></div>${g.map(x=>`<div>${esc(x)}<b>${A.users.filter(u=>u.group===x).length}명</b></div>`).join('')}</div>
+  if(S.adminPage==='members') return viewAdminMembers();
+  const act7 = A.users.filter(u=>u.active && String(u.active).slice(0,10) >= nowStr7()).length;
+  let h = `<div class="top"><div class="top-in"><div class="who">관리자 페이지<small>관리자만 볼 수 있어요</small></div><button class="status" data-a="adminClose">닫기 ✕</button></div></div><div class="wrap">${demoBox()}
+    <div class="sum"><div>전체<b>${A.users.length}명</b></div><div>최근 7일 접속<b>${act7}명</b></div>${g.map(x=>`<div>${esc(x)}<b>${A.users.filter(u=>u.group===x).length}명</b></div>`).join('')}</div>
+    <div class="anav">
+      <button class="anav-b" data-a="adminPage" data-v="members"><b>회원 명단</b><small>이름 · 소속 · 직분 · 가입일 · 최근 접속 · 현재 진도 · 총 읽은 장수</small><span>›</span></button>
+    </div>
     ${adminCreateHTML(g)}
-    <div class="chips">${['전체',...g].map(x=>`<button class="chip ${S.adminFilter===x?'on':''}" data-a="adminFilter" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-    <input class="field" id="adminQ" placeholder="이름 검색" value="${esc(S.adminQ)}" style="font-size:1.05rem;padding:12px 14px">
     <div class="tool"><button data-a="adminRefresh">↻ 새로고침</button><button data-a="adminCsv">⬇ 엑셀(CSV) 받기</button></div>
-    <div id="adminList">${adminListHTML()}</div>
     <div class="acreate" style="margin-top:22px"><h3>관리자 비밀번호 바꾸기</h3><p>필요할 때 바꿀 수 있어요. 띄어쓰기 없이 4~30자로 정해 주세요.</p>
       <input id="apOld" class="field" type="password" placeholder="지금 비밀번호" autocomplete="off" style="font-size:1rem;padding:12px 14px;margin-bottom:8px">
       <input id="apNew1" class="field" type="password" placeholder="새 비밀번호" autocomplete="new-password" style="font-size:1rem;padding:12px 14px;margin-bottom:8px">
@@ -1276,26 +1362,46 @@ function viewAdmin(){
       <button class="big full" data-a="adminChangePw">관리자 비밀번호 바꾸기</button></div>`;
   return h + `</div>`;
 }
+const nowStr7 = () => { const d = new Date(Date.now() + 9*3600e3 - 6*864e5); return d.toISOString().slice(0,10); };
+function curLabel(u){ if(u.cur==null || u.cur<0) return '-'; const w = whereOf(u.cur); return `${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)}`; }
+function viewAdminMembers(){
+  const A = S.admin; const g = A.groups;
+  return `<div class="top"><div class="top-in" style="max-width:1100px"><div class="who">회원 명단<small>관리자 페이지</small></div><button class="status" data-a="adminPage" data-v="home">← 관리자 홈</button></div></div><div class="wrap wide">
+    <div class="chips">${['전체',...g].map(x=>`<button class="chip ${S.adminFilter===x?'on':''}" data-a="adminFilter" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <div class="mfilter"><input class="field" id="adminQ" placeholder="이름 검색" value="${esc(S.adminQ)}">
+      <select id="adminSort" class="field select">${[['group','소속순'],['name','이름순'],['active','최근 접속순'],['cumul','총 읽은 장수순'],['created','가입일순']].map(([v,l])=>`<option value="${v}" ${(S.adminSort||'group')===v?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="tool"><button data-a="adminRefresh">↻ 새로고침</button><button data-a="adminCsv">⬇ 엑셀(CSV) 받기</button></div>
+    <div id="adminList">${adminListHTML()}</div></div>`;
+}
 function adminCreateHTML(g){
   const pg = g.filter(isPastor); if(!pg.length) return '';
   return `<div class="acreate"><h3>교역자 계정 만들기</h3><p>교역자는 스스로 가입하지 않아요. 이름과 처음 비밀번호(숫자 4자리)를 정해서 전해 주세요. 비밀번호는 받은 분이 설정에서 바꿀 수 있어요.</p>
     ${pg.length>1?`<select id="acG" class="field select" style="font-size:1rem;padding:12px 14px;margin-bottom:8px">${pg.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:`<input type="hidden" id="acG" value="${esc(pg[0])}">`}
-    <div class="ac-row"><input id="acName" class="field" maxlength="12" placeholder="이름 (예: 김목사)" autocomplete="off"><input id="acPin" class="field" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" autocomplete="off"></div>
+    <select id="acJb" class="field select" style="font-size:1rem;padding:12px 14px;margin-bottom:8px"><option value="">직분을 골라 주세요</option>${TITLES_PASTOR.map(t=>`<option>${t}</option>`).join('')}</select>
+    <div class="ac-row"><input id="acName" class="field" maxlength="12" placeholder="이름 (예: 홍길동)" autocomplete="off"><input id="acPin" class="field" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" autocomplete="off"></div>
     <button class="big navy full" data-a="adminCreate">계정 만들기</button></div>`;
 }
 function adminListHTML(){
-  const A = S.admin; const g = A.groups; const q = S.adminQ.trim();
-  const list = A.users
-    .filter(u=>S.adminFilter==='전체'||u.group===S.adminFilter)
-    .filter(u=>!q||u.name.includes(q))
-    .sort((a,b)=>g.indexOf(a.group)-g.indexOf(b.group) || a.name.localeCompare(b.name,'ko'));
+  const A = S.admin; const g = A.groups; const q = (S.adminQ||'').trim();
+  const key = S.adminSort || 'group';
+  const cmp = {
+    group:(a,b)=>g.indexOf(a.group)-g.indexOf(b.group) || a.name.localeCompare(b.name,'ko'),
+    name:(a,b)=>a.name.localeCompare(b.name,'ko'),
+    active:(a,b)=>String(b.active).localeCompare(String(a.active)),
+    cumul:(a,b)=>b.cumul-a.cumul || a.name.localeCompare(b.name,'ko'),
+    created:(a,b)=>String(b.created).localeCompare(String(a.created))
+  }[key];
+  const list = A.users.filter(u=>S.adminFilter==='전체'||u.group===S.adminFilter).filter(u=>!q||u.name.includes(q)).sort(cmp);
   const dupe = {}; A.users.forEach(u=>dupe[u.name]=(dupe[u.name]||0)+1);
-  let h = `<p class="muted" style="font-size:.9rem">${list.length}명 표시 중</p>`;
-  h += list.map(u=>`<div class="au"><div class="nm" style="font-weight:800;font-size:1.15rem;color:var(--navy)">${esc(u.name)}<span class="tag">${esc(u.group)}</span>${dupe[u.name]>1?'<span class="tag" style="background:#fde2e1;color:#b42318">동명이인</span>':''}</div>
-    <div class="meta">등록 ${esc(u.created)} · 최근 ${esc(u.active)}<br>누적 ${u.cumul}장${u.rounds?` (${u.rounds}독 완료)`:''} · 이번 주 ${u.week}장 · ${u.hasPin?'비밀번호 설정됨':'<span class="pinx">비밀번호 초기화됨</span>'}</div>
-    <div class="btns"><button data-a="adminEdit" data-v="${esc(u.id)}">소속·이름 수정</button><button data-a="adminReset" data-v="${esc(u.id)}">비밀번호 초기화</button><button class="del" data-a="adminDelete" data-v="${esc(u.id)}">삭제</button></div></div>`).join('');
-  if(!list.length) h += `<div class="empty">표시할 사람이 없어요.</div>`;
-  return h;
+  let h = `<p class="muted" style="font-size:.9rem;margin:6px 0">${list.length}명 · 표가 넓으면 옆으로 밀어서 보세요</p>`;
+  if(!list.length) return h + `<div class="empty">표시할 사람이 없어요.</div>`;
+  h += `<div class="mtbl-w"><table class="mtbl"><thead><tr><th>이름</th><th>소속</th><th>직분</th><th>가입일</th><th>최근 접속</th><th>현재 진도</th><th class="nr">총 읽은 장수</th><th></th></tr></thead><tbody>`;
+  h += list.map(u=>`<tr><td class="nm">${esc(u.name)}${dupe[u.name]>1?'<span class="dup">동명</span>':''}${u.hasPin?'':'<span class="pinx">비번 초기화</span>'}</td>
+    <td>${esc(u.group)}</td><td>${esc(u.jb||'-')}</td><td>${esc(String(u.created).slice(0,10))}</td><td>${esc(String(u.active).slice(2,16))}</td>
+    <td>${esc(curLabel(u))}<small>${u.rounds?`${u.rounds+1}독째 · `:''}${Math.round((u.total||0)/TOTAL*100)}%</small></td>
+    <td class="nr"><b>${u.cumul.toLocaleString()}</b>장<small>이번 주 ${u.week}장</small></td>
+    <td><button class="mbtn" data-a="adminMember" data-v="${esc(u.id)}">관리</button></td></tr>`).join('');
+  return h + `</tbody></table></div>`;
 }
 
 /* ---------- 알림 · 확인창 ---------- */
@@ -1317,13 +1423,34 @@ function showModal(html){
   document.body.appendChild(el);
 }
 function closeModal(){ document.querySelectorAll('.modal.custom').forEach(e=>e.remove()); }
-async function busy(fn){ S.busy=true; render(); try{ return await fn(); } finally { S.busy=false; render(); } }
+/* 기다리는 동안 멘트가 바뀌어요. 준비가 끝나면 멘트가 남아 있어도 바로 넘어가요. */
+const LOGIN_MSGS = ['말씀 레이스 준비 중이에요', '오늘 읽을 말씀을 펼치고 있어요', '잠시만 기다려 주세요'];
+const REG_MSGS   = ['말씀 레이스에 자리를 만드는 중이에요', '이름표를 붙이고 있어요', '거의 다 됐어요'];
+const DATA_MSGS  = ['정확한 레이스를 위해 기록을 맞추는 중이에요', '우리 사랑방 순위를 계산하고 있어요', '함께 읽은 기록을 모으고 있어요', '거의 다 됐어요'];
+let busyTimer = null;
+async function busy(fn, msgs, full){
+  S.busy = true; S.busyMsgs = msgs || ['잠시만요…']; S.busyI = 0; S.busyFull = !!full; render();
+  clearInterval(busyTimer);
+  busyTimer = setInterval(()=>{
+    if(S.busyI >= S.busyMsgs.length-1) return clearInterval(busyTimer);
+    S.busyI++; const el = document.querySelector('.busy .bm');
+    if(el){ el.classList.remove('in'); void el.offsetWidth; el.textContent = S.busyMsgs[S.busyI]; el.classList.add('in'); }
+  }, 1400);
+  try{ return await fn(); } finally { clearInterval(busyTimer); S.busy=false; render(); }
+}
+function busyHTML(){
+  const m = esc((S.busyMsgs||['잠시만요…'])[S.busyI||0]);
+  if(!S.busyFull) return `<div class="busy"><div><div class="spin"></div><div class="bm in">${m}</div></div></div>`;
+  return `<div class="busy full"><div class="busy-in"><div class="brand">말씀 레이스<svg class="track" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 60 2, 150 2, 218 7"/></svg></div>
+    <div class="runner"><i></i></div><div class="bm in">${m}</div></div></div>`;
+}
 
 /* ================================================================
    버튼 동작
    ================================================================ */
 const A = {
   toStep(v){ go(()=>{ S.step=v; S.pinBuf=''; S.pin1=null; S.err=''; }); },
+  pickTitle(v){ if(!TITLES_MEMBER.includes(v)) return; go(()=>{ S.jb=v; S.step='regpin'; S.pinBuf=''; S.pin1=null; S.err=''; }); },
   adminBack(){ go(()=>{ S.err=''; if(S.user){ S.view='main'; } else { S.step='group'; } }); },
   toAdminLogin(){ go(()=>{ S.view='login'; S.step='adminlogin'; S.err=''; }); },
   groupNext(){
@@ -1339,12 +1466,12 @@ const A = {
     if(!v){ S.err='이름을 적어 주세요.'; return render(); }
     if(v.length>12){ S.err='이름은 12자까지 쓸 수 있어요.'; return render(); }
     if(/[<>"'&]/.test(v) || /^[=+\-@]/.test(v)){ S.err='특수문자는 빼고 적어 주세요.'; return render(); }
-    if(!S.board) await busy(()=>loadBoard(true));
+    if(!S.board) await busy(()=>loadBoard(true), DATA_MSGS, true);
     const exists = ((S.board&&S.board.users)||[]).some(u=>u.g===S.group && u.n===v);
     if(exists) return go(()=>{ S.step='pin'; S.pinBuf=''; S.err=''; });       // 전에 등록한 사람 → 로그인
     if(isPastor(S.group)){ S.err='등록된 이름이 없어요. 교역자 계정은 관리자에게 이름과 처음 비밀번호를 받아 주세요.'; return render(); }
     if(!await ask(`${S.group}에 '${v}' 이름으로 처음 등록할까요?\n이름이 맞는지 한 번 더 봐 주세요.`, '네, 등록할게요', '다시 쓸게요')) return;
-    go(()=>{ S.step='regpin'; S.pinBuf=''; S.pin1=null; S.err=''; });       // 처음 온 사람 → 등록
+    go(()=>{ S.step='title'; S.jb=''; S.err=''; });       // 처음 온 사람 → 직분 고르기 → 비밀번호
   },
   key(v){
     if(v==='del'){ S.pinBuf=S.pinBuf.slice(0,-1); return render(); }
@@ -1358,20 +1485,22 @@ const A = {
     if(!r.ok){ S.err=r.msg; return render(); }
     go(()=>{ S.adminPw=pw; S.admin=r; S.view='admin'; S.err=''; S.adminFilter='전체'; S.adminQ=''; });
   },
-  adminClose(){ go(()=>{ S.admin=null; S.adminPw=null; if(S.user){ S.view='main'; } else { S.view='login'; S.step='group'; } }); },
+  adminClose(){ go(()=>{ S.admin=null; S.adminPw=null; S.adminPage='home'; if(S.user){ S.view='main'; } else { S.view='login'; S.step='group'; } }); },
   adminFilter(v){ S.adminFilter=v; render(); },
   async adminCreate(){
     const group = (document.getElementById('acG')||{}).value || '';
     const name = (document.getElementById('acName').value||'').replace(/\s+/g,' ').trim();
     const pin = (document.getElementById('acPin').value||'').trim();
+    const jb = (document.getElementById('acJb')||{}).value || '';
+    if(!jb) return toast('직분을 골라 주세요.');
     if(!name) return toast('이름을 적어 주세요.');
     if(name.length>12 || /[<>"'&]/.test(name) || /^[=+\-@]/.test(name)) return toast('이름은 12자 안에서 특수문자 없이 적어 주세요.');
     if(!/^\d{4}$/.test(pin)) return toast('비밀번호는 숫자 4자리로 정해 주세요.');
-    const r = await busy(()=>api('adminCreate',{pw:S.adminPw, group, name, pin}));
+    const r = await busy(()=>api('adminCreate',{pw:S.adminPw, group, name, pin, jb}));
     if(!r.ok) return toast(r.msg);
     const a = await api('admin',{pw:S.adminPw}); if(a.ok) S.admin=a;
     render();
-    await ask(`${name}님 계정을 만들었어요.\n소속: ${group}\n이름: ${name}\n처음 비밀번호: ${pin}\n\n이 내용을 전해 주세요. 받은 분은 설정에서 비밀번호를 바꿀 수 있어요.`, '확인', '닫기');
+    await ask(`${dn(name, jb)} 계정을 만들었어요.\n소속: ${group}\n이름: ${name}\n직분: ${jb}\n처음 비밀번호: ${pin}\n\n이 내용을 전해 주세요. 받은 분은 설정에서 비밀번호를 바꿀 수 있어요.`, '확인', '닫기');
   },
   async adminChangePw(){
     const o=document.getElementById('apOld').value, n1=document.getElementById('apNew1').value, n2=document.getElementById('apNew2').value;
@@ -1385,27 +1514,27 @@ const A = {
   },
   async adminRefresh(){ const r=await busy(()=>api('admin',{pw:S.adminPw})); if(r.ok){ S.admin=r; render(); toast('새로 불러왔어요'); } else toast(r.msg); },
   async adminReset(id){
-    const u = S.admin.users.find(x=>x.id===id);
+    closeModal(); const u = S.admin.users.find(x=>x.id===id);
     if(!await ask(`${u.group} ${u.name}님의 비밀번호를 초기화할까요?\n기록은 그대로 남고, 다음 로그인 때 새 비밀번호를 정하게 돼요.`,'초기화')) return;
     const r = await busy(()=>api('adminReset',{pw:S.adminPw,id}));
     if(r.ok){ u.hasPin=false; render(); toast('비밀번호를 초기화했어요'); } else toast(r.msg);
   },
   async adminDelete(id){
-    const u = S.admin.users.find(x=>x.id===id);
+    closeModal(); const u = S.admin.users.find(x=>x.id===id);
     if(!await ask(`${u.group} ${u.name}님을 삭제할까요?\n읽은 기록까지 모두 지워지고 되돌릴 수 없어요.`,'삭제')) return;
     const r = await busy(()=>api('adminDelete',{pw:S.adminPw,id}));
     if(r.ok){ S.admin.users = S.admin.users.filter(x=>x.id!==id); S.board=null; render(); toast('삭제했어요'); loadBoard(true); } else toast(r.msg);
   },
   adminCsv(){
-    const rows = [['소속','이름','등록일','최근활동','완독횟수','누적장수','이번주장수','비밀번호상태']]
-      .concat(S.admin.users.map(u=>[u.group,u.name,u.created,u.active,u.rounds,u.cumul,u.week,u.hasPin?'설정됨':'초기화됨']));
+    const rows = [['소속','이름','직분','가입일','최근접속','현재진도','완독횟수','총읽은장수','이번주장수','비밀번호상태']]
+      .concat(S.admin.users.map(u=>[u.group,u.name,u.jb||'',u.created,u.active,curLabel(u),u.rounds,u.cumul,u.week,u.hasPin?'설정됨':'초기화됨']));
     const csv = '﻿' + rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
     a.download = `말씀레이스_등록현황_${nowStr().slice(0,10)}.csv`; document.body.appendChild(a); a.click(); a.remove();
   },
   tab(v){ go(()=>{ S.tab=v; S.team=null; S.pick=null; S.caseOpen=false; S.feedOpen=false; }); loadBoard(); },
   scrollBooks(){ const el=document.getElementById('booksTop'); if(el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 100, behavior:'smooth'}); },
-  openTeam(){ },   // 사랑방 식구 목록은 보여 주지 않아요
+  openTeam(){ S.team = S.user.group; render(); window.scrollTo(0,0); const sh=app.querySelector('.sheet'); if(sh) sh.scrollTop=0; },   // 내 소속 식구만 볼 수 있어요
   closeTeam(){ S.team=null; render(); },
   closeModal(){ closeModal(); },
   async cheer(id){
@@ -1424,15 +1553,36 @@ const A = {
     }
     render(); const sh2 = app.querySelector('.sheet'); if(sh2) sh2.scrollTop = top;
   },
+  jbOpen(){
+    showModal(`<div class="page-h" style="font-size:1.2rem">직분 바꾸기</div><p class="muted" style="margin:0 0 12px;font-size:.9rem">화면에는 '${esc(S.user.name)} 집사님'처럼 보여요.</p>
+      <div class="jbgrid">${TITLES_MEMBER.map(t=>`<button class="jbbtn ${S.user.jb===t?'on':''}" data-a="jbSave" data-v="${t}">${t}</button>`).join('')}</div>
+      <button class="big full" data-a="closeModal" style="margin-top:12px">닫기</button>`);
+  },
+  async jbSave(v){
+    closeModal();
+    const r = await busy(()=>api('setTitle',{id:S.user.id, pin:S.pin, jb:v}));
+    if(!r.ok) return toast(r.msg);
+    S.user.jb = v; persistSession(); loadBoard(true); render(); toast(`${dn(S.user.name, v)}으로 바꿨어요.`);
+  },
   pwOpen(){ S.pw = {step:'old'}; S.pinBuf=''; S.err=''; render(); },
   pwClose(){ S.pw = null; S.pinBuf=''; S.err=''; render(); },
-  adminEdit(id){ const u = S.admin.users.find(x=>x.id===id); S.edit = {id, group:u.group, name:u.name}; showModal(editHTML()); },
-  editGroup(v){ const i=document.getElementById('editName'); if(i) S.edit.name=i.value; S.edit.group=v; showModal(editHTML()); },
+  adminPage(v){ S.adminPage = v; render(); window.scrollTo(0,0); },
+  adminMember(id){ const u = S.admin.users.find(x=>x.id===id); if(!u) return;
+    showModal(`<div class="page-h" style="font-size:1.2rem">${esc(dn(u.name, u.jb))}</div>
+      <p class="muted" style="margin:0 0 12px;font-size:.9rem">${esc(u.group)} · 가입 ${esc(String(u.created).slice(0,10))} · 최근 ${esc(u.active)}<br>현재 진도 ${esc(curLabel(u))} · 총 ${u.cumul.toLocaleString()}장</p>
+      <button class="big navy full" data-a="adminEdit" data-v="${esc(id)}" style="margin-bottom:8px">소속 · 이름 · 직분 고치기</button>
+      <button class="big full" data-a="adminReset" data-v="${esc(id)}" style="margin-bottom:8px">비밀번호 초기화</button>
+      <button class="big full" data-a="adminDelete" data-v="${esc(id)}" style="margin-bottom:8px;color:#9c2f2f">삭제</button>
+      <button class="big full" data-a="closeModal">닫기</button>`); },
+  adminEdit(id){ const u = S.admin.users.find(x=>x.id===id); S.edit = {id, group:u.group, name:u.name, jb:u.jb||''}; showModal(editHTML()); },
+  editGroup(v){ const i=document.getElementById('editName'); if(i) S.edit.name=i.value; S.edit.group=v; if(!titlesOfA(v).includes(S.edit.jb)) S.edit.jb = isPastorA(v) ? '' : '성도'; showModal(editHTML()); },
+  editJb(v){ const i=document.getElementById('editName'); if(i) S.edit.name=i.value; S.edit.jb=v; showModal(editHTML()); },
   async adminEditSave(){
     const name = (document.getElementById('editName').value||'').replace(/\s+/g,' ').trim();
-    const r = await api('adminEdit', {pw:S.adminPw, id:S.edit.id, group:S.edit.group, name});
+    if(isPastorA(S.edit.group) && !S.edit.jb){ S.edit.name = name; showModal(editHTML('직분을 골라 주세요.')); return; }
+    const r = await api('adminEdit', {pw:S.adminPw, id:S.edit.id, group:S.edit.group, name, jb:S.edit.jb});
     if(!r.ok){ S.edit.name = name; showModal(editHTML(r.msg)); return; }
-    const u = S.admin.users.find(x=>x.id===S.edit.id); u.group = S.edit.group; u.name = name;
+    const u = S.admin.users.find(x=>x.id===S.edit.id); u.group = S.edit.group; u.name = name; u.jb = S.edit.jb;
     closeModal(); S.board=null; loadBoard(true); render(); toast('고쳤어요. 기록은 그대로예요.');
   },
   async shot(){
@@ -1498,12 +1648,15 @@ const A = {
 };
 
 /* ---------- 관리자: 소속·이름 수정 창 ---------- */
+const isPastorA = g => { const t = (S.admin && S.admin.gtype) || {}; return t[g] ? t[g]==='교역자' : isPastor(g); };
+const titlesOfA = g => isPastorA(g) ? TITLES_PASTOR : TITLES_MEMBER;
 function editHTML(err){
   const E = S.edit;
-  return `<div class="page-h" style="font-size:1.2rem">소속·이름 수정</div>
-    <p class="muted" style="margin:0 0 10px;font-size:.9rem">읽은 기록은 그대로 남아요.</p>
-    <div class="chips">${S.admin.groups.map(g=>`<button class="chip ${E.group===g?'on':''}" data-a="editGroup" data-v="${esc(g)}">${esc(g)}</button>`).join('')}</div>
-    <input id="editName" class="field" maxlength="12" value="${esc(E.name)}" style="font-size:1.1rem;padding:12px 14px">
+  return `<div class="page-h" style="font-size:1.2rem">소속 · 이름 · 직분 고치기</div>
+    <p class="muted" style="margin:0 0 10px;font-size:.9rem">읽은 기록은 그대로 남아요. 이름에는 직분을 빼고 적어 주세요.</p>
+    <div class="elabel">소속</div><div class="chips">${S.admin.groups.map(g=>`<button class="chip ${E.group===g?'on':''}" data-a="editGroup" data-v="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+    <div class="elabel">이름</div><input id="editName" class="field" maxlength="12" value="${esc(E.name)}" style="font-size:1.1rem;padding:12px 14px">
+    <div class="elabel">직분</div><div class="chips">${titlesOfA(E.group).map(t=>`<button class="chip ${E.jb===t?'on':''}" data-a="editJb" data-v="${t}">${t}</button>`).join('')}</div>
     <div class="err">${esc(err||'')}</div>
     <div class="grid2"><button class="big" data-a="closeModal">취소</button><button class="big navy" data-a="adminEditSave">저장</button></div>`;
 }
@@ -1574,7 +1727,7 @@ function resultImage(){
 async function pinDone(){
   const pin = S.pinBuf;
   if(S.step==='pin'){
-    const r = await busy(()=>api('login',{group:S.group, name:S.name, pin}));
+    const r = await busy(()=>api('login',{group:S.group, name:S.name, pin}), LOGIN_MSGS, true);
     if(r.ok && r.needPin){ return go(()=>{ S.needId=r.id; S.step='newpin'; S.pinBuf=''; S.pin1=null; S.err='비밀번호가 초기화되어 있어요. 새로 정해 주세요.'; }); }
     if(!r.ok){ S.pinBuf=''; S.err=r.msg; if(!r.badPin && !r.locked && !r.offline){ S.step='name'; } return render(); }
     return startSession(r.user, pin);
@@ -1583,8 +1736,8 @@ async function pinDone(){
     if(!S.pin1){ S.pin1=pin; S.pinBuf=''; return render(); }
     if(S.pin1!==pin){ S.pin1=null; S.pinBuf=''; S.err='두 번 입력한 비밀번호가 달라요. 첫 번째 비밀번호부터 다시 입력해 주세요.'; return render(); }
     const r = S.step==='regpin'
-      ? await busy(()=>api('register',{group:S.group, name:S.name, pin}))
-      : await busy(()=>api('setPin',{id:S.needId, pin}));
+      ? await busy(()=>api('register',{group:S.group, name:S.name, pin, jb:S.jb||'성도'}), REG_MSGS, true)
+      : await busy(()=>api('setPin',{id:S.needId, pin}), LOGIN_MSGS, true);
     if(!r.ok){ S.pin1=null; S.pinBuf=''; S.err=r.msg; if(r.dup){ S.step='pin'; S.err='이미 등록된 이름이에요. 비밀번호를 눌러 주세요.'; loadBoard(true);} return render(); }
     if(S.step==='regpin'){ S.board=null; loadBoard(true); }
     return startSession(r.user, pin, S.step==='regpin');
@@ -1596,7 +1749,8 @@ function startSession(user, pin, isNew){
   S.user=user; S.pin=pin; S.pinBuf=''; S.pin1=null; S.err='';
   loadPending(); applyPending(); persistSession();
   go(()=>{ S.view='main'; S.tab='home'; S.pick=null; S.caseOpen=false; S.feedOpen=false; });
-  toast(isNew ? `환영해요, ${user.name}님! 함께 읽어요 📖` : `${user.name}님, 반가워요!`);
+  if(!S.board) busy(()=>Promise.race([loadBoard(), new Promise(r=>setTimeout(r, 9000))]), DATA_MSGS, true);   // 폰에 저장된 순위표가 없을 때만 기다려요
+  toast(isNew ? `환영해요, ${dn(user.name, user.jb)}! 함께 읽어요` : `${dn(user.name, user.jb)}, 반가워요!`);
   if(Object.keys(pending).length) flush();
 }
 function logout(){
@@ -1615,6 +1769,7 @@ document.addEventListener('click', e=>{
   const el = e.target.closest('[data-a]'); if(!el) return;
   const fn = A[el.dataset.a]; if(fn) fn(el.dataset.v, el);
 });
+document.addEventListener('change', e=>{ if(e.target.id==='adminSort'){ S.adminSort=e.target.value; const box=document.getElementById('adminList'); if(box) box.innerHTML=adminListHTML(); } });
 document.addEventListener('input', e=>{ if(e.target.id==='bookQ' && S.pick){ S.pick.qFocus=true; applyBookQ(e.target.value); return; } if(e.target.id==='adminQ'){ S.adminQ=e.target.value; const box=document.getElementById('adminList'); if(box) box.innerHTML=adminListHTML(); } });
 document.addEventListener('keydown', e=>{
   if(e.key!=='Enter') return;
@@ -1627,13 +1782,14 @@ document.addEventListener('keydown', e=>{
    ================================================================ */
 function bookDone2(data,b){ for(let c=0;c<BOOKS[b][1];c++) if(data[OFF[b]+c]==null) return false; return true; }
 function seedDemo(){
-  const names = {A사랑방:['김은혜','이믿음','박소망','최기쁨','정평안'],B사랑방:['강사랑','조온유','윤충성','장절제'],C사랑방:['임화평','한인내','오자비','서양선','김은혜'],D사랑방:['신나라','권영광','황찬양'],초등부:['이하늘','박별님','최새싹'],중고등부:['정다윗','김요셉','이에스더','한요한'],청년부:['조은빛','신다니엘','유바울','남루디아']};
+  const names = {A사랑방:['김은혜','이믿음','박소망','최기쁨','정평안'],B사랑방:['강사랑','조온유','윤충성','장절제'],C사랑방:['임화평','한인내','오자비','서양선','김은혜'],D사랑방:['신나라','권영광','황찬양'],초등부:['이하늘','박별님','최새싹'],중고등부:['정다윗','김요셉','이에스더','한요한'],청년부:['조은빛','신다니엘','유바울','남루디아'],교역자:['김담임','이부목']};
   const T=todayNum(), ws=weekStart(T), users=[];
   let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
   for(const g in names) names[g].forEach(n=>{
     const total = Math.floor(rnd()*380)+5, week = Math.min(total, Math.floor(rnd()*30)), data={};
     for(let i=0;i<total;i++){ const recent = i>=total-week; data[i] = recent ? ws+1+Math.floor(rnd()*Math.max(1,T-ws)) : ws-1-Math.floor(rnd()*60); if(data[i]>T) data[i]=T; }
-    users.push({id:Math.random().toString(36).slice(2,12), group:g, name:n, pin:'1111', created:'2026-12-01 10:00', active:nowStr(), rounds: rnd()<.1?1:0, data,
+    const jb = g==='교역자' ? (n==='김담임'?'담임목사':'부목사') : TITLES_MEMBER[Math.floor(rnd()*TITLES_MEMBER.length)];
+    users.push({id:Math.random().toString(36).slice(2,12), group:g, name:n, jb, pin:'1111', created:'2026-12-01 10:00', active:nowStr(), rounds: rnd()<.1?1:0, data,
       sent: Math.floor(rnd()*12), recv: Math.floor(rnd()*20), cheer:{d:0,to:[]}, badges:[], bc: Math.floor(rnd()*70)});
   });
   // 체험용: 이번 주 수요일에 합류한 두 사람
@@ -1655,7 +1811,7 @@ async function mock(action, q){
   let db = store.get('demo_db'); if(!db){ db = seedDemo(); store.set('demo_db', db); }
   const T=todayNum(), ws=weekStart(T);
   const cnt = d=>{ let total=0,wc=0; for(const k in d){ if(k[0]==='_')continue; total++; if(d[k]>=ws)wc++; } if(d._carry&&d._carry.w===ws) wc+=d._carry.n; return {total,wc}; };
-  const pub = u=>({id:u.id, group:u.group, name:u.name, rounds:u.rounds, data:JSON.parse(JSON.stringify(u.data)),
+  const pub = u=>({id:u.id, group:u.group, name:u.name, jb:u.jb||'', rounds:u.rounds, data:JSON.parse(JSON.stringify(u.data)),
     sent:u.sent||0, recv:u.recv||0, cheered:(u.cheer&&u.cheer.d===T)?u.cheer.to.slice():[], badges:(u.badges||[]).slice()});
   const byId = id=>db.users.find(u=>u.id===id);
   const done = r=>{ store.set('demo_db', db); return r; };
@@ -1673,7 +1829,7 @@ async function mock(action, q){
           p = [same?wkB:null, Math.max(0, u.rounds*TOTAL+total-after)];
           baseList.push({g:u.group, j, d:weekDays(u.data,bws)});
         }
-        return {id:u.id,n:u.name,g:u.group,w:c.wc,t:u.rounds*TOTAL+c.total, d:weekDays(u.data,ws), j, pw:p?p[0]:null, pt:p?p[1]:null,
+        return {id:u.id,n:u.name,g:u.group,jb:u.jb||'',w:c.wc,t:u.rounds*TOTAL+c.total, d:weekDays(u.data,ws), j, pw:p?p[0]:null, pt:p?p[1]:null,
           h:u.recv||0, b:(u.badges&&u.badges.length)||u.bc||0, k:u.rounds, le:(u.le && u.le.t>Date.now()-7*864e5)?u.le:null};
       });
       const pg = same ? fairAvg(baseList, DEFAULT_GROUPS, bws, b) : null;
@@ -1693,7 +1849,8 @@ async function mock(action, q){
       if(!q.byAdmin && typeOf(q.group)==='교역자') return {ok:false,msg:'교역자 계정은 관리자가 만들어 드려요. 관리자에게 이름과 처음 비밀번호를 받아 주세요.'};
       const name=String(q.name||'').trim();
       if(db.users.some(u=>u.group===q.group&&u.name===name)) return {ok:false,dup:true,msg:`${q.group}에 '${name}' 이름이 이미 있어요.`};
-      const u={id:Math.random().toString(36).slice(2,12),group:q.group,name,pin:q.pin,created:nowStr(),active:nowStr(),rounds:0,data:{},sent:0,recv:0,cheer:{d:0,to:[]},badges:[]};
+      const tl = typeOf(q.group)==='교역자' ? TITLES_PASTOR : TITLES_MEMBER;
+      const u={id:Math.random().toString(36).slice(2,12),group:q.group,name,jb:tl.includes(q.jb)?q.jb:(tl===TITLES_MEMBER?'성도':''),pin:q.pin,created:nowStr(),active:nowStr(),rounds:0,data:{},sent:0,recv:0,cheer:{d:0,to:[]},badges:[]};
       db.users.push(u); return done({ok:true,user:pub(u)});
     }
     case 'login': {
@@ -1726,9 +1883,12 @@ async function mock(action, q){
     case 'adminEdit': { if(!adminOk(q.pw)) return {ok:false,msg:'권한이 없어요.'}; const u=byId(q.id); const name=String(q.name||'').trim();
       if(!name) return {ok:false,msg:'이름을 적어 주세요.'};
       if(db.users.some(x=>x.id!==q.id&&x.group===q.group&&x.name===name)) return {ok:false,msg:`${q.group}에 '${name}' 이름이 이미 있어요.`};
-      u.group=q.group; u.name=name; return done({ok:true}); }
+      u.group=q.group; u.name=name; if(q.jb!=null) u.jb=q.jb; return done({ok:true}); }
+    case 'setTitle': { const u=byId(q.id); if(!u||u.pin!==String(q.pin)) return {ok:false,msg:'비밀번호가 맞지 않아요.'}; if(typeOf(u.group)==='교역자') return {ok:false,msg:'교역자 직분은 관리자에게 말해 주세요.'};
+      if(!TITLES_MEMBER.includes(q.jb)) return {ok:false,msg:'직분을 다시 골라 주세요.'}; u.jb=q.jb; return done({ok:true,jb:q.jb}); }
     case 'admin': if(!adminOk(q.pw)) return {ok:false,msg:'관리자 비밀번호가 맞지 않아요.'};
-      return {ok:true,groups:DEFAULT_GROUPS,users:db.users.map(u=>{ const c=cnt(u.data); return {id:u.id,group:u.group,name:u.name,created:u.created,active:u.active,rounds:u.rounds,total:c.total,cumul:u.rounds*TOTAL+c.total,week:c.wc,hasPin:!!u.pin}; })};
+      return {ok:true,groups:DEFAULT_GROUPS,users:db.users.map(u=>{ const c=cnt(u.data); let cur=-1; if(u.le) cur=u.le.c; else { let bd=-1; for(const k in u.data){ if(k[0]==='_') continue; const v=u.data[k]; if(v>bd||(v===bd&&+k>cur)){ bd=v; cur=+k; } } }
+        return {id:u.id,group:u.group,name:u.name,jb:u.jb||'',created:u.created,active:u.active,rounds:u.rounds,total:c.total,cumul:u.rounds*TOTAL+c.total,week:c.wc,hasPin:!!u.pin,cur}; })};
     case 'adminChangePw': if(!adminOk(q.pw)) return {ok:false,msg:'관리자 비밀번호가 맞지 않아요.'}; db.adminPw=String(q.newPw); return done({ok:true});
     case 'adminReset': if(!adminOk(q.pw)) return {ok:false,msg:'권한이 없어요.'}; { const u=byId(q.id); if(u) u.pin=''; return done({ok:true}); }
     case 'adminDelete': if(!adminOk(q.pw)) return {ok:false,msg:'권한이 없어요.'}; db.users=db.users.filter(u=>u.id!==q.id); return done({ok:true});
@@ -1738,6 +1898,8 @@ async function mock(action, q){
 
 /* ---------- 시작 ---------- */
 (function init(){
+  try{ const c = JSON.parse(localStorage.getItem('mq_board')||'null');      // 지난번 순위표를 먼저 보여 주고, 새 순위표는 뒤에서 받아요
+    if(c && c.r && Date.now()-c.at < 3*864e5){ S.board = c.r; S.boardAt = 0; if(c.r.gtype) GT = Object.assign({}, c.r.gtype, GT); } }catch(e){}
   const ses = store.get('session');
   if(ses && ses.user){
     S.user=ses.user; S.pin=ses.pin; S.view='main';
