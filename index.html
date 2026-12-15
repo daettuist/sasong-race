@@ -643,7 +643,7 @@ input{font:inherit}
 .busy:not(.full){background:rgba(34,40,31,.45)}
 .busy:not(.full)>div{background:#fff;border-radius:22px;padding:24px 28px 20px;min-width:230px;max-width:82vw;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .busy:not(.full) .bm{font-size:1rem}
-/* ===================== v7.0 · 심플 리뉴얼 (v7.2: 오늘 읽을 책 미리 받기 · v7.3: 숲색 책장 · v7.4: 로그인 화면 압축 · v7.5: 시작 화면 + 트랙 로그인 창 · v7.6: 이름 줄 잘림 수정 · v7.8: 최근 기록은 날짜 없이 '어디까지 읽었어요'만 · v7.9: 읽기 화면 알림 위로) (흰 바탕 + 숲색 포인트) + 성경 읽기 ===================== */
+/* ===================== v7.0 · 심플 리뉴얼 (v7.2: 오늘 읽을 책 미리 받기 · v7.3: 숲색 책장 · v7.4: 로그인 화면 압축 · v7.5: 시작 화면 + 트랙 로그인 창 · v7.6: 이름 줄 잘림 수정 · v7.8: 최근 기록은 날짜 없이 '어디까지 읽었어요'만 · v7.9: 읽기 화면 알림 위로 · v8.0: 본문 양쪽 정렬·큰 장 번호 · v8.1: 홈 두 버튼 한 줄) (흰 바탕 + 숲색 포인트) + 성경 읽기 ===================== */
 :root{--bg:#f4f4f1;--card:#fff;--line:#ebeae5;--ink:#1d221e;--muted:#7b8079;--soft:#a5aaa3;--navy:#2f5a45;--navy2:#244635;--forest-l:#eaf1ec;--silver:#a9b0b3;--bronze:#b87d52}
 body{background:var(--bg)}
 /* 탭 위쪽 제목 */
@@ -887,6 +887,19 @@ body{background:var(--bg)}
 
 /* v7.9 · 성경 읽기 화면에서는 알림을 위쪽에 띄워서 아래 버튼과 겹치지 않게 */
 .toast.t-up{top:calc(70px + env(safe-area-inset-top));bottom:auto}
+
+/* v8.0 · 성경 본문: 인쇄 성경처럼 양쪽 정렬(글자 단위 줄바꿈) + 큰 장 번호 + 절 번호는 본문과 같은 줄 */
+.rd-t{text-align:justify;word-break:break-all;overflow-wrap:anywhere;line-break:strict;letter-spacing:0}
+.rd-n{font-weight:600;font-size:.7em;color:var(--navy);margin-right:.28em;font-family:"Noto Sans KR",sans-serif}
+.rd-nw{white-space:nowrap}
+.rd-dc{float:left;font-family:"Noto Serif KR",serif;font-weight:700;color:var(--ink);font-size:3.25em;line-height:1;margin:.12em .16em 0 0}
+
+/* v8.1 · 홈: [성경 본문 읽기] [다른 장 고르기]를 한 줄 두 버튼으로 */
+.v6-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.v6-two.one{grid-template-columns:1fr}
+.v6-two button{height:46px;border:0;border-radius:13px;background:#f3f4f1;color:var(--navy);font:inherit;font-weight:800;font-size:.93rem;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap;padding:0 6px}
+.v6-two button:active{background:#e8ebe6}
+@media (max-width:350px){.v6-two button{font-size:.86rem;gap:4px}.v6-two button svg{width:16px;height:16px}}
 </style>
 </head>
 <body>
@@ -1609,13 +1622,13 @@ function viewHome(){
   if(nx!=null){
     const w = whereOf(nx);
     h += `<h2 class="v6-where">${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)}</h2>
-      <div class="td-bw">${plusChip()}<button class="v6-go" data-a="readNext" data-v="${nx}">${svg(ICON.check,24,2.6)}읽었어요</button></div>
-      <button class="v6-open" data-a="readOpen" data-v="${nx}">${svg(ICON.book,20,1.9)}본문 읽기</button>`;
+      <div class="td-bw">${plusChip()}<button class="v6-go" data-a="readNext" data-v="${nx}">${svg(ICON.check,24,2.6)}읽었어요</button></div>`;
   } else {
     h += `<h2 class="v6-where">🎉 ${S.user.rounds+1}독을 마쳤어요!</h2>
       <button class="v6-go" data-a="newRound">${S.user.rounds+2}독 시작하기</button>`;
   }
-  h += `<button class="v6-lnk" data-a="pickOpen">다른 책 · 다른 장 고르기 ›</button>${weekBar(c.wc, m.streak)}</section>`;
+  // v8.1: [성경 본문 읽기] [다른 장 고르기] 두 버튼을 한 줄에
+  h += `<div class="v6-two${nx!=null?'':' one'}">${nx!=null?`<button data-a="readOpen" data-v="${nx}">${svg(ICON.book,19,1.9)}성경 본문 읽기</button>`:''}<button data-a="pickOpen">${svg('M4 6h16M4 12h16M4 18h10',19,2.2)}다른 장 고르기</button></div>${weekBar(c.wc, m.streak)}</section>`;
   // 목록: 식구 · 팀전 · 책장
   h += `<section class="v6b v6-list">`;
   { const n = boardUsers().filter(u=>u.g===S.user.group).length;
@@ -1751,7 +1764,12 @@ function viewRead(){
   const read = S.user.data[i]!=null, last = i===TOTAL-1, first = i===0;
   let body;
   if(data && data[c-1]){
-    body = `<div class="rd-t" style="font-size:${FS[readFs()]}rem">${data[c-1].map((t,k)=>`<span class="rd-v"><sup>${k+1}</sup>${esc(t)}</span> `).join('')}</div>`;
+    body = `<div class="rd-t" style="font-size:${FS[readFs()]}rem">${data[c-1].map((t,k)=>{
+      // 본문 글자는 그대로 두고 보여 주는 모양만 바꿔요: 1절 앞에는 큰 장 번호, 절 번호는 첫 글자와 붙여서 줄이 갈리지 않게
+      if(k===0) return `<span class="rd-v rd-v1"><span class="rd-dc" aria-label="${c}${unit}">${c}</span>${esc(t)}</span> `;
+      const ch = Array.from(t);
+      return `<span class="rd-v"><span class="rd-nw"><b class="rd-n">${k+1}</b>${esc(ch[0]||'')}</span>${esc(ch.slice(1).join(''))}</span> `;
+    }).join('')}</div>`;
   } else if(S.read.err){
     body = `<div class="empty">본문을 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.<br><button class="big navy" style="margin:12px auto 0;padding:0 22px" data-a="readRetry">다시 불러오기</button></div>`;
   } else body = `<div class="empty"><div class="spin"></div>본문을 불러오는 중이에요</div>`;
