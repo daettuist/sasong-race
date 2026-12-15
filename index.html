@@ -2523,7 +2523,7 @@ const A = {
   async boardRetry(){ S.boardErr = false; render(); await busy(()=>loadBoard(true), DATA_MSGS); },
   async cheer(id){
     if(S.user.cheerDay!==todayNum()){ S.user.cheered=[]; S.user.cheerDay=todayNum(); }
-    if((S.user.cheered||[]).includes(id)) return toast('오늘은 이미 응원했어요.\n내일 또 보내 주세요!', 1300);
+    if((S.user.cheered||[]).includes(id)) return toast('오늘은 이미 응원했어요.\n내일 또 보내 주세요!', 1000);
     if(S.cheering && S.cheering[id]) return;
     S.cheering = S.cheering || {}; S.cheering[id] = 1;
     const sh = app.querySelector('.sheet'), top = sh ? sh.scrollTop : 0;
