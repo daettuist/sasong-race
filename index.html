@@ -643,7 +643,7 @@ input{font:inherit}
 .busy:not(.full){background:rgba(34,40,31,.45)}
 .busy:not(.full)>div{background:#fff;border-radius:22px;padding:24px 28px 20px;min-width:230px;max-width:82vw;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .busy:not(.full) .bm{font-size:1rem}
-/* ===================== v7.0 · 심플 리뉴얼 (v7.2: 오늘 읽을 책 미리 받기 · v7.3: 숲색 책장 · v7.4: 로그인 화면 압축 · v7.5: 시작 화면 + 트랙 로그인 창) (흰 바탕 + 숲색 포인트) + 성경 읽기 ===================== */
+/* ===================== v7.0 · 심플 리뉴얼 (v7.2: 오늘 읽을 책 미리 받기 · v7.3: 숲색 책장 · v7.4: 로그인 화면 압축 · v7.5: 시작 화면 + 트랙 로그인 창 · v7.6: 이름 줄 잘림 수정) (흰 바탕 + 숲색 포인트) + 성경 읽기 ===================== */
 :root{--bg:#f4f4f1;--card:#fff;--line:#ebeae5;--ink:#1d221e;--muted:#7b8079;--soft:#a5aaa3;--navy:#2f5a45;--navy2:#244635;--forest-l:#eaf1ec;--silver:#a9b0b3;--bronze:#b87d52}
 body{background:var(--bg)}
 /* 탭 위쪽 제목 */
@@ -880,6 +880,10 @@ body{background:var(--bg)}
   .lgA-foot{margin-top:12px;padding-top:8px}
 }
 @media (min-width:600px){.lgA-dock,.lgA-sheet{border-radius:26px;margin-bottom:24px}}
+
+/* v7.6 · 위쪽 이름 줄이 아이폰에서 잘리던 문제: 왼쪽 칸이 남는 폭을 다 쓰도록 */
+.v6hd-l{flex:1 1 auto;min-width:0}
+.v6hd .logo-img{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -1509,7 +1513,7 @@ function viewMain(){
   const u = S.user;
   S.m = myMetrics();
   const TT = {home:'내 통독', race:'팀전', top:'개인전', badge:'배지', set:'설정'};
-  let h = `<div class="v6hd"><div class="v6hd-in"><div class="v6hd-l"><h1>${TT[S.tab]||'내 통독'}</h1><div class="ident"><button class="grp-link" data-a="openTeam">${esc(u.group)} ›</button> · ${nmHTML(u.name, u.jb)}</div></div>
+  let h = `<div class="v6hd"><div class="v6hd-in"><div class="v6hd-l"><h1>${TT[S.tab]||'내 통독'}</h1><div class="ident">${nmHTML(u.name, u.jb)} · <button class="grp-link" data-a="openTeam">${esc(u.group)} ›</button></div></div>
       <img class="logo-img" src="${CHURCH_LOGO}" alt="사송주님의교회"></div></div><div class="wrap v6m">${demoBox()}`;
   if(S.tab==='home') h += viewHome();
   else if(S.tab==='race') h += viewRace();
