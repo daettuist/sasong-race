@@ -2523,7 +2523,7 @@ const A = {
   async boardRetry(){ S.boardErr = false; render(); await busy(()=>loadBoard(true), DATA_MSGS); },
   async cheer(id){
     if(S.user.cheerDay!==todayNum()){ S.user.cheered=[]; S.user.cheerDay=todayNum(); }
-    if((S.user.cheered||[]).includes(id)) return toast('오늘은 이미 응원했어요.\n내일 또 보내 주세요!', 1800);
+    if((S.user.cheered||[]).includes(id)) return toast('오늘은 이미 응원했어요.\n내일 또 보내 주세요!', 1300);
     if(S.cheering && S.cheering[id]) return;
     S.cheering = S.cheering || {}; S.cheering[id] = 1;
     const sh = app.querySelector('.sheet'), top = sh ? sh.scrollTop : 0;
@@ -2535,7 +2535,7 @@ const A = {
     if(!r.ok && !r.already){ S.user.cheered = (S.user.cheered||[]).filter(x=>x!==id); S.heartAdd[id] = Math.max(0,(S.heartAdd[id]||1)-1); }
     if(r.ok){
       S.user.sent = r.sent; S.user.cheerDay = todayNum();
-      persistSession(); toast('♥ 응원을 보냈어요!', 1500);
+      persistSession(); toast('♥ 응원을 보냈어요!', 1000);
       const m = myMetrics(); S.m = m; checkLevelUp(m); if(newBadges(m).length) scheduleFlush(500);
     } else {
       if(r.already){ S.heartAdd[id] = Math.max(0,(S.heartAdd[id]||1)-1); persistSession(); }
