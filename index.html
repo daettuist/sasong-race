@@ -643,7 +643,7 @@ input{font:inherit}
 .busy:not(.full){background:rgba(34,40,31,.45)}
 .busy:not(.full)>div{background:#fff;border-radius:22px;padding:24px 28px 20px;min-width:230px;max-width:82vw;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .busy:not(.full) .bm{font-size:1rem}
-/* ===================== v7.0 · 심플 리뉴얼 (v7.2: 오늘 읽을 책 미리 받기 · v7.3: 숲색 책장 · v7.4: 로그인 화면 압축 · v7.5: 시작 화면 + 트랙 로그인 창 · v7.6: 이름 줄 잘림 수정 · v7.8: 최근 기록은 날짜 없이 '어디까지 읽었어요'만 · v7.9: 읽기 화면 알림 위로 · v8.0: 본문 양쪽 정렬·큰 장 번호 · v8.1: 홈 두 버튼 한 줄) (흰 바탕 + 숲색 포인트) + 성경 읽기 ===================== */
+/* ===================== v7.0 · 심플 리뉴얼 (v7.2: 오늘 읽을 책 미리 받기 · v7.3: 숲색 책장 · v7.4: 로그인 화면 압축 · v7.5: 시작 화면 + 트랙 로그인 창 · v7.6: 이름 줄 잘림 수정 · v7.8: 최근 기록은 날짜 없이 '어디까지 읽었어요'만 · v7.9: 읽기 화면 알림 위로 · v8.0: 본문 양쪽 정렬·큰 장 번호 · v8.1: 홈 두 버튼 한 줄 · v8.2: 읽기 화면 [개역한글] 표시 · v8.3: 개역한글 표시 연하게) (흰 바탕 + 숲색 포인트) + 성경 읽기 ===================== */
 :root{--bg:#f4f4f1;--card:#fff;--line:#ebeae5;--ink:#1d221e;--muted:#7b8079;--soft:#a5aaa3;--navy:#2f5a45;--navy2:#244635;--forest-l:#eaf1ec;--silver:#a9b0b3;--bronze:#b87d52}
 body{background:var(--bg)}
 /* 탭 위쪽 제목 */
@@ -900,6 +900,18 @@ body{background:var(--bg)}
 .v6-two button{height:46px;border:0;border-radius:13px;background:#f3f4f1;color:var(--navy);font:inherit;font-weight:800;font-size:.93rem;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap;padding:0 6px}
 .v6-two button:active{background:#e8ebe6}
 @media (max-width:350px){.v6-two button{font-size:.86rem;gap:4px}.v6-two button svg{width:16px;height:16px}}
+
+/* v8.2 · 성경 읽기 위쪽: 출처 문구 대신 [개역한글] 번역본 표시 (정식 출처는 본문 맨 아래) */
+.rd-tw{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.rd-tw .rd-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-ver{flex:none;font-size:.7rem;font-weight:700;color:var(--navy);border:1px solid #cfdcd3;background:var(--forest-l,#eaf1ec);border-radius:999px;padding:3px 8px;line-height:1.2}
+.rd-h h2{margin-top:6px}
+.read .navbar{grid-template-columns:50px 1fr 50px}
+@media (max-width:350px){.rd-tw{gap:4px}.rd-tw .rd-title{font-size:.94rem}.rd-ver{font-size:.62rem;padding:2px 6px}}
+
+/* v8.3 · [개역한글] 표시를 눈에 덜 띄게: 테두리·바탕 없이 연한 회색 작은 글자 */
+.rd-ver{border:0;background:none;padding:0;color:var(--soft);font-weight:500;font-size:.68rem;letter-spacing:.02em}
+@media (max-width:350px){.rd-ver{font-size:.62rem;padding:0}}
 </style>
 </head>
 <body>
@@ -1778,8 +1790,8 @@ function viewRead(){
     ? `<div class="rd-done">${svg(ICON.check,20,2.6)}읽은 ${unit}이에요</div>${last?'':`<button class="v6-go" data-a="readGo" data-v="${i+1}">다음 ${unit} 읽기 ›</button>`}`
     : `<div class="td-bw">${plusChip()}<button class="v6-go" data-a="readMark" data-v="${i}">${svg(ICON.check,24,2.6)}${c}${unit} 읽었어요</button></div>`;
   return `<div class="sheet push read" data-k="read"><div class="navbar"><button class="nb-back" data-a="readClose" aria-label="뒤로">${svg(ICON.back,26,2.6)}</button>
-      <button class="nb-t rd-title" data-a="readPick">${BOOKS[b][0]} ${c}${unit} <small>▾</small></button><button class="nb-r" data-a="readFont" aria-label="글자 크기">${svg(ICON.font,24,1.8)}</button></div>
-    <div class="wrap rd-wrap"><div class="rd-h"><small>성경전서 개역한글판</small><h2>${BOOKS[b][0]} <b>${c}</b>${unit}</h2></div>${body}
+      <div class="nb-t rd-tw"><button class="rd-title" data-a="readPick">${BOOKS[b][0]} ${c}${unit} <small>▾</small></button><span class="rd-ver" title="성경전서 개역한글판">개역한글</span></div><button class="nb-r" data-a="readFont" aria-label="글자 크기">${svg(ICON.font,24,1.8)}</button></div>
+    <div class="wrap rd-wrap"><div class="rd-h"><h2>${BOOKS[b][0]} <b>${c}</b>${unit}</h2></div>${body}
       ${data?`<div class="rd-act">${act}</div>${nav}`:''}
       <p class="v6-copy">성경전서 개역한글판 (대한성서공회)</p></div></div>`;
 }
