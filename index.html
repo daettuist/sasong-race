@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3eee5">
+<meta name="theme-color" content="#ffffff">
 <title>말씀 레이스 · 사송주님의교회 성경 통독</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -643,6 +643,176 @@ input{font:inherit}
 .busy:not(.full){background:rgba(34,40,31,.45)}
 .busy:not(.full)>div{background:#fff;border-radius:22px;padding:24px 28px 20px;min-width:230px;max-width:82vw;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .busy:not(.full) .bm{font-size:1rem}
+/* ===================== v7.0 · 심플 리뉴얼 (v7.2: 오늘 읽을 책 미리 받기 · v7.3: 숲색 책장) (흰 바탕 + 숲색 포인트) + 성경 읽기 ===================== */
+:root{--bg:#f4f4f1;--card:#fff;--line:#ebeae5;--ink:#1d221e;--muted:#7b8079;--soft:#a5aaa3;--navy:#2f5a45;--navy2:#244635;--forest-l:#eaf1ec;--silver:#a9b0b3;--bronze:#b87d52}
+body{background:var(--bg)}
+/* 탭 위쪽 제목 */
+.v6hd{background:var(--card)}
+.v6hd-in{max-width:640px;margin:0 auto;padding:18px 20px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.v6hd h1{margin:0;font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-family:"Noto Sans KR",sans-serif}
+.v6hd .ident{margin-top:3px;font-size:.84rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6hd .ident b{color:var(--ink)}
+.v6hd .grp-link{color:var(--navy);font-weight:700;border:0;background:none;padding:0;text-decoration:none}
+.v6hd .logo-img{height:22px;opacity:.9;margin-bottom:4px;flex:none}
+.v6hd-l{min-width:0}
+.wrap.v6m{padding:0 0 110px}
+/* 흰 판 */
+.v6b{background:var(--card);margin-top:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.v6m > .v6b:first-child, .v6m > .demo + .v6b{margin-top:0;border-top:1px solid var(--line)}
+@media (min-width:660px){.v6b{border:1px solid var(--line);border-radius:16px}.wrap.v6m{padding:12px 0 110px}}
+.v6-today{padding:18px 20px 18px}
+.v6-cap{font-size:.8rem;color:var(--muted)}
+.v6-where{margin:4px 0 14px;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-family:"Noto Sans KR",sans-serif}
+.v6-today .td-bw{position:relative}
+.v6-today .plus,.rd-act .plus{right:14px;top:-16px;left:auto}
+.v6-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:1.12rem;font-weight:800;cursor:pointer}
+.v6-go:active{background:var(--navy2);transform:translateY(1px)}
+.v6-open{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:50px;margin-top:10px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);font-size:1rem;font-weight:800;cursor:pointer}
+.v6-open.sm{height:48px;margin:0 0 8px}
+.v6-lnk{display:block;margin:12px auto 0;background:none;border:0;color:var(--navy);font-weight:700;font-size:.92rem;cursor:pointer}
+.v6-today .wk{margin-top:18px}
+.wk-cells i{height:6px;background:#e7e6e0}
+.wk-m{color:var(--muted)}
+/* 목록 줄 */
+.v6-list{padding:0}
+.v6-row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 20px;min-height:62px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.v6-row:first-child{border-top:0}
+.v6-row:active{background:#f7f7f4}
+.v6-ic{width:36px;height:36px;border-radius:10px;background:var(--forest-l);color:var(--navy);display:flex;align-items:center;justify-content:center;flex:none}
+.v6-ic2{color:#5b605a;flex:none;display:flex}.v6-ic2.dim{color:var(--soft)}
+.v6-tx{flex:1;min-width:0;display:block}
+.v6-tx b{display:block;font-weight:700;font-size:1rem;line-height:1.35}
+.v6-tx small{display:block;font-size:.8rem;color:var(--muted);margin-top:1px;line-height:1.4}
+.v6-tx .chg{margin:0 0 0 6px;vertical-align:1px}
+.v6-chev{color:var(--soft);display:flex;flex:none}
+.v6-rt{color:var(--muted);font-size:.88rem;flex:none}
+.rk{width:36px;height:36px;font-size:.95rem;background:#ecebe6;color:#5b605a;flex:none}
+.rk.r1{background:#c9a24a;color:#fff}.rk.r2{background:var(--silver);color:#fff}.rk.r3{background:var(--bronze);color:#fff}
+.chg{font-size:.72rem;padding:1px 6px;border-radius:6px;min-width:0}
+.chg.up{color:#2f7a4f;background:#e7f2ea}.chg.dn{color:#9c5f38;background:#f6ece4}.chg.eq{background:#efeee9}
+/* 섹션 머리 */
+.v6-sec{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 4px}
+.v6-sec h3{margin:0;font-size:1rem;font-weight:800}
+.v6-sec button{background:none;border:0;color:var(--muted);font-size:.85rem;cursor:pointer}
+/* 최근 기록 */
+.feed{background:none;border-radius:0;padding:0;margin:0}
+.fd{padding:12px 20px;border-bottom:0;border-top:1px solid var(--line);gap:12px}
+.v6-sec + .feed .fd:first-child{border-top:0}
+.fd .av,.tm .av{width:36px;height:36px;background:#ecebe6;color:#4b504a;font-weight:800}
+.fd .tx{font-size:.86rem}
+.heart{border:1px solid #eedcdc;color:var(--heart);background:#fff;padding:5px 10px}
+.heart.on{background:var(--heart);border-color:var(--heart);color:#fff}
+/* 팀전·개인전 */
+.v6-head{padding:14px 20px 16px;border-top:0}
+.v6m > .v6-head:first-child{border-top:0}
+.v6-sub{margin:0;color:var(--muted);font-size:.9rem}
+.v6-pill{display:inline-grid;grid-auto-flow:column;background:#efeee9;border-radius:999px;padding:3px;margin-top:12px}
+.v6-pill button{padding:7px 18px;border-radius:999px;border:0;background:none;font-size:.88rem;font-weight:700;color:var(--muted);cursor:pointer}
+.v6-pill button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.v6-mine{display:flex;align-items:center;gap:12px;padding:14px 20px;font-size:.88rem;color:var(--muted)}
+.v6-mine b{color:var(--ink)}
+.v6-bar{flex:1;display:block;height:6px;border-radius:3px;background:#e7e6e0;overflow:hidden}.v6-bar i{display:block;height:100%;background:var(--navy)}
+.v6-pct{color:var(--navy)!important}
+.v6-rk{display:flex;align-items:center;gap:14px;padding:14px 20px;border-top:1px solid var(--line);min-height:66px}
+.v6-rk:first-child{border-top:0}
+.v6-rk.me{background:var(--forest-l)}
+.v6-rk .tag{background:#fff;color:var(--navy);font-size:.68rem;padding:1px 7px;border-radius:6px;margin-left:6px}
+.v6-rk .jbn{font-weight:500;color:var(--muted);font-size:.92em;margin-left:3px}
+.v6-val{text-align:right;flex:none;white-space:nowrap}.v6-val b{font-size:1.2rem;font-weight:900}.v6-val small{font-size:.72rem;color:var(--muted);margin-left:2px}
+.v6-rk .heart{flex:none}
+.sep{margin:0;padding:6px 0;border-top:1px solid var(--line);color:var(--soft)}
+.mine{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;margin:12px 16px 0}
+.mine-s{color:var(--muted)}
+.note{padding:0 20px}
+.v6m .note.fine{margin:14px 0 0}
+.lwlink.sm{margin:16px auto 0}
+.empty{margin:14px 16px;border:1px dashed var(--line)}
+.day-note{padding:0 20px}
+/* 배지 */
+.rankcard{background:#fff;color:var(--ink);border:1px solid var(--line);margin:10px 16px;border-radius:16px}
+.rankcard .muted{color:var(--muted)!important;opacity:1!important}
+.rankcard .bar{background:#e7e6e0}.rankcard .bar i{background:var(--navy)}
+.rankcard div[style*="opacity:.75"]{opacity:1!important;color:var(--muted)}
+.bsec{padding:0 20px}
+.bgrid,.stamps{padding:0 16px}
+.badge{border:1px solid var(--line);box-shadow:none}
+/* 설정 */
+.v6-prof{display:flex;align-items:center;gap:14px;padding:18px 20px;border-top:0}
+.v6-av{width:54px;height:54px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center;flex:none}
+.v6-pn{font-size:1.15rem;font-weight:800}.v6-pn span{font-weight:500;color:var(--muted);font-size:1rem}
+.v6-pg{font-size:.82rem;color:var(--muted);margin-top:2px;line-height:1.45}
+.v6-help{display:flex;gap:14px;padding:16px 20px}
+.v6-help b{display:block;font-size:1rem}.v6-help p{margin:4px 0 0;font-size:.84rem;color:var(--muted);line-height:1.65}
+.v6-copy{text-align:center;color:var(--soft);font-size:.72rem;margin:18px 0 0}
+/* 아래 탭 */
+.tabs{border-top:1px solid var(--line);background:#fff}
+.tab{color:var(--soft);font-weight:600}.tab.on{color:var(--navy);font-weight:800}
+/* 둘러보는 화면·판 */
+.sheet{background:var(--bg)}
+.navbar{background:rgba(255,255,255,.96)}
+.sheet.bsheet{background:#fff}
+.bs-head{background:#fff}
+.tm{background:#fff;border:1px solid var(--line);box-shadow:none}
+/* 책 고르기 바둑판 */
+.v6-cont{display:flex;align-items:center;justify-content:space-between;width:100%;margin:2px 0 0;padding:12px 14px;border:0;border-radius:14px;background:var(--forest-l);color:var(--navy);text-align:left;cursor:pointer;font:inherit}
+.v6-cont small{display:block;font-size:.75rem;font-weight:700}
+.v6-cont b{display:block;color:var(--ink);font-size:1.05rem;font-weight:800}
+.v6-cont em{font-style:normal;font-weight:600;color:var(--muted);font-size:.8rem;margin-left:6px}
+.bk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px -16px 0;border-top:1px solid var(--line)}
+.bk-cell{position:relative;height:74px;padding:10px 0 0 12px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-width:0}
+.bk-cell:nth-child(4n){border-right:0}
+.bk-cell:active{background:#f4f4f1}
+.bk-cell b{display:block;font-size:1.3rem;font-weight:700;line-height:1.1}
+.bk-cell span{display:block;font-size:.66rem;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.bk-cell.done b{color:var(--navy)}
+.bk-cell.done::after{content:"";position:absolute;right:10px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--navy)}
+.bk-cell.cur{background:var(--forest-l)}.bk-cell.cur b,.bk-cell.cur span{color:var(--navy)}.bk-cell.cur span{font-weight:700}
+.bk-pg{position:absolute;left:12px;right:12px;bottom:9px;height:3px;border-radius:2px;background:#e6e5df;overflow:hidden;display:block}
+.bk-pg i{display:block;height:100%;background:var(--navy)}
+.v6-ntbar{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))!important}
+.v6-ntbar button{height:46px;border-radius:12px;border:0;background:none;font-weight:700;color:var(--muted);font-size:1rem;cursor:pointer}
+.v6-ntbar button.on{background:var(--navy);color:#fff}
+.bsearch{background:#f2f2ee;border:0}
+/* 성경 읽기 */
+.sheet.push.read{z-index:56;background:#fff}
+.read .navbar{grid-template-columns:64px 1fr 64px}
+.rd-title{border:0;background:none;font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;color:var(--ink)}
+.rd-title small{color:var(--soft);font-size:.7rem}
+.nb-r{display:flex;align-items:center;justify-content:center;width:48px;height:44px;margin-right:6px;justify-self:end;background:none;border:0;color:var(--navy);border-radius:12px;cursor:pointer}
+.rd-wrap{padding:18px 22px 60px!important;max-width:680px}
+.rd-h small{color:var(--muted);font-size:.78rem}
+.rd-h h2{margin:2px 0 16px;font-size:1.5rem;font-weight:800;font-family:"Noto Sans KR",sans-serif}
+.rd-h h2 b{font-size:1.9rem;color:var(--navy)}
+.rd-t{line-height:1.95;color:#222;word-break:keep-all;letter-spacing:-.005em}
+.rd-v sup{font-size:.62em;color:var(--navy);font-weight:700;margin-right:3px;vertical-align:.45em}
+.rd-act{margin-top:26px}
+.rd-act .td-bw{position:relative}
+.rd-done{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--navy);font-weight:800;margin-bottom:10px}
+.rd-nav{display:flex;justify-content:space-between;margin-top:14px}
+.rd-nav button{display:flex;align-items:center;gap:2px;border:0;background:none;color:var(--navy);font-weight:700;font-size:.95rem;padding:8px 4px;cursor:pointer}
+.rd-nav button[disabled]{color:var(--soft);cursor:default}
+
+[hidden]{display:none!important}
+.v6-today .td-bw,.rd-act .td-bw{display:block;width:auto;margin:0}
+.bs-row{grid-template-columns:minmax(0,1fr) auto 38px!important}
+.bs-l{max-width:100%}
+.bs-l .pk-h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.2rem!important}
+.bs-t{justify-self:start}
+.bk-cell{height:80px}.bk-pg{bottom:8px}
+.rankcard .big-r{color:var(--ink)}
+.tm.me{border:1.5px solid var(--navy);background:var(--forest-l)}
+.push .feed{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.push .feed .fd{padding:12px 14px}.push .feed .fd:first-child{border-top:0}
+.seg{background:#efeee9;border-radius:12px}
+.seg button.on{background:#fff;color:var(--ink)}
+.top{background:rgba(255,255,255,.96)}
+
+/* v7.3 · 책장 '가' 숲색 책등: 밝은 회색 책 + 숲색으로 차오름, 얇은 선반, 지금 읽는 책은 금색 테두리 */
+.spine{background:#f3f4f1;border:1px solid #e4e6e1;border-radius:5px 5px 2px 2px}
+.spine em{color:#7b8079}.spine.full em{color:#fff}
+.spine.cur{outline:2px solid #c9a24a;outline-offset:2px}
+.plank{height:3px;border-radius:2px;background:#d6dad3;margin-bottom:6px}
+.chip-spine{background:#f3f4f1;border:1px solid #e4e6e1}
 </style>
 </head>
 <body>
@@ -1099,7 +1269,7 @@ function checkLevelUp(m){
    화면 그리기
    ================================================================ */
 const app = document.getElementById('app');
-function sheetKey(){ return S.pick ? 'pick-'+S.pick.step+'-'+S.pick.nt+'-'+S.pick.b : S.caseOpen ? 'case-'+S.caseNT : S.feedOpen ? 'feed' : S.team ? 'team-'+S.team : S.pw ? 'pw' : ''; }
+function sheetKey(){ return S.pick ? 'pick-'+S.pick.step+'-'+S.pick.nt+'-'+S.pick.b : S.caseOpen ? 'case-'+S.caseNT : S.feedOpen ? 'feed' : S.team ? 'team-'+S.team : S.pw ? 'pw' : S.read ? 'read-'+S.read.i : ''; }
 function render(){
   const y = window.scrollY;
   let h = '';
@@ -1111,7 +1281,7 @@ function render(){
   window.scrollTo(0, y);
   // 같은 시트를 다시 그릴 때는 스크롤 위치를 지켜요
   const sh1 = app.querySelectorAll('.sheet'); S.sheetKey = sheetKey();
-  { const ks = S.view!=='main' ? [] : [['case',S.caseOpen],['pick',!!S.pick],['feed',S.feedOpen],['team',!!S.team],['pw',!!S.pw]].filter(x=>x[1]).map(x=>x[0]);
+  { const ks = S.view!=='main' ? [] : [['case',S.caseOpen],['pick',!!S.pick],['feed',S.feedOpen],['team',!!S.team],['pw',!!S.pw],['read',!!S.read]].filter(x=>x[1]).map(x=>x[0]);
     const prev = S._ks || []; ks.filter(k=>!prev.includes(k)).forEach(k=>app.querySelectorAll(`[data-k="${k}"]`).forEach(e=>e.classList.add('enter'))); S._ks = ks; }
   if(sh1.length) sh1[sh1.length-1].scrollTop = (sk===S.sheetKey) ? sy : 0;
   syncHist();
@@ -1125,7 +1295,7 @@ function canGoBack(){
   if(document.querySelector('.modal.custom')) return true;
   if(S.view==='admin') return true;
   if(S.view==='login') return S.step!=='group';
-  return !!(S.pick || S.caseOpen || S.feedOpen || S.team || S.pw);
+  return !!(S.pick || S.caseOpen || S.feedOpen || S.team || S.pw || S.read);
 }
 function syncHist(){
   clearTimeout(histT);
@@ -1154,6 +1324,7 @@ window.addEventListener('popstate', ()=>{
   else if(S.team) A.closeTeam();
   else if(S.feedOpen) A.feedClose();
   else if(S.caseOpen) A.caseClose();
+  else if(S.read) A.readClose();
   syncHist();
 });
 
@@ -1257,10 +1428,9 @@ function renderStatus(){}
 function viewMain(){
   const u = S.user;
   S.m = myMetrics();
-  let h = `<div class="top"><div class="top-in hdr">
-      <div class="who"><div class="title brand">말씀 레이스<svg class="track" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 60 2, 150 2, 218 7"/></svg></div><div class="ident"><button class="grp-link" data-a="openTeam">${esc(u.group)} ›</button> · ${nmHTML(u.name, u.jb)}</div></div>
-      <img class="logo-img" src="${CHURCH_LOGO}" alt="사송주님의교회">
-    </div></div><div class="wrap">${demoBox()}`;
+  const TT = {home:'내 통독', race:'팀전', top:'개인전', badge:'배지', set:'설정'};
+  let h = `<div class="v6hd"><div class="v6hd-in"><div class="v6hd-l"><h1>${TT[S.tab]||'내 통독'}</h1><div class="ident"><button class="grp-link" data-a="openTeam">${esc(u.group)} ›</button> · ${nmHTML(u.name, u.jb)}</div></div>
+      <img class="logo-img" src="${CHURCH_LOGO}" alt="사송주님의교회"></div></div><div class="wrap v6m">${demoBox()}`;
   if(S.tab==='home') h += viewHome();
   else if(S.tab==='race') h += viewRace();
   else if(S.tab==='top') h += viewTop();
@@ -1270,6 +1440,7 @@ function viewMain(){
   const t = (id,label)=>`<button class="tab ${S.tab===id?'on':''}" data-a="tab" data-v="${id}">${svg(ICON[id])}${label}</button>`;
   h += `<nav class="tabs"><div class="tabs-in">${t('home','내 통독')}${t('race','팀전')}${t('top','개인전')}${t('badge','배지')}${t('set','설정')}</div></nav>`;
   if(S.caseOpen) h += viewCase();
+  if(S.read) h += viewRead();
   if(S.pick) h += viewPick();
   if(S.feedOpen) h += viewFeed();
   if(S.team) h += viewTeam();
@@ -1284,10 +1455,14 @@ const ICON = {
   top:'M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M9 20h6',
   badge:'M12 15a6 6 0 100-12 6 6 0 000 12zM8.5 14l-1.5 7 5-3 5 3-1.5-7',
   set:'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12h2M3 12h2M12 3v2M12 19v2M17 7l1.5-1.5M5.5 18.5L7 17M17 17l1.5 1.5M5.5 5.5L7 7',
+  people:'M17 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-3A3.5 3.5 0 0 0 7 18.5V20M12 11.7a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M20.5 19v-1a3 3 0 0 0-2.3-2.9M16.5 5.6a3 3 0 0 1 0 5.8M3.5 19v-1a3 3 0 0 1 2.3-2.9M7.5 5.6a3 3 0 0 0 0 5.8',
+  shelf:'M5 4v16M9 4v16M14 5l4 15M3 20h18', lock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', tag:'M4 4h8l8 8-8 8-8-8zM8 8h.01', out:'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',
+  info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8h.01M11 12h1v5h1', admin:'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z',
+  book:'M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5zM12 6v13.5', font:'M4 19l5-14 5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.5h4.2',
   check:'M5 12.5l4.5 4.5L19 7.5', search:'M11 18a7 7 0 100-14 7 7 0 000 14zM16.5 16.5L21 21', back:'M15 5l-7 7 7 7', next:'M9 5l7 7-7 7'
 };
 const svg = (d, size=24, sw=2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"></path></svg>`;
-const SPINE_C = ['#7c5538','#5f412c','#8c6444','#4e3626','#9c7452'];
+const SPINE_C = ['#2f5a45','#3f6d56','#2a4f3d','#4b7a61','#36624c'];   // v7.3 책장: 숲색 책등
 const WEEKDAY = ['일','월','화','수','목','금','토'];
 const unitCh = b => b===18 ? '편' : '장';
 function rankBadge(r){ return `<span class="rk ${r<=3?'r'+r:''}">${r}</span>`; }
@@ -1336,45 +1511,45 @@ function weekBar(wc, streak){
   return `<div class="wk"><div class="wk-h"><span>이번 주 <b>${wc}</b> / ${g}장</span>${streak?`<span class="wk-st">${FLAME}${streak}일 연속</span>`:''}</div>
     <div class="wk-cells${rem<=0?' full':''}" style="grid-template-columns:repeat(${g},minmax(0,1fr))">${cells}</div><div class="wk-m">${msg}</div></div>`;
 }
+function v6row(icon, title, sub, act, v, right){
+  return `<button class="v6-row" data-a="${act}"${v!=null?` data-v="${v}"`:''}>${icon}<span class="v6-tx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span>${right||''}<span class="v6-chev">${svg(ICON.next,18,2.2)}</span></button>`;
+}
+const v6ic = name => `<span class="v6-ic">${svg(ICON[name],20,1.9)}</span>`;
 function viewHome(){
   const T = todayNum(), m = S.m, c = myCounts(), nx = nextUp();
   const dt = new Date(T*864e5);
-  // ① 오늘 카드
-  let h = `<section class="today2"><div class="td-date">${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일 ${WEEKDAY[dt.getUTCDay()]}요일 · 오늘의 말씀</div>`;
+  let h = `<section class="v6b v6-today"><div class="v6-cap">${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일 ${WEEKDAY[dt.getUTCDay()]}요일 · 오늘 읽을 곳</div>`;
   if(nx!=null){
     const w = whereOf(nx);
-    h += `<h1 class="td-where">${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)}</h1>
-      <div class="td-bw">${plusChip()}<button class="td-btn" data-a="readNext" data-v="${nx}">${svg(ICON.check,38,2.6)}<span>읽었어요</span></button></div>`;
+    h += `<h2 class="v6-where">${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)}</h2>
+      <div class="td-bw">${plusChip()}<button class="v6-go" data-a="readNext" data-v="${nx}">${svg(ICON.check,24,2.6)}읽었어요</button></div>
+      <button class="v6-open" data-a="readOpen" data-v="${nx}">${svg(ICON.book,20,1.9)}본문 읽기</button>`;
   } else {
-    h += `<h1 class="td-where" style="font-size:1.4rem">🎉 ${S.user.rounds+1}독을 마쳤어요!</h1>
-      <button class="big navy full" style="margin-top:14px" data-a="newRound">${S.user.rounds+2}독 시작하기</button>`;
+    h += `<h2 class="v6-where">🎉 ${S.user.rounds+1}독을 마쳤어요!</h2>
+      <button class="v6-go" data-a="newRound">${S.user.rounds+2}독 시작하기</button>`;
   }
-  h += `<button class="td-pick" data-a="pickOpen">${svg(ICON.home,22,2.2)}다른 책 · 다른 장 고르기</button>
-    ${weekBar(c.wc, m.streak)}</section>`;
-  // ②-1 우리 소속 식구 보기
+  h += `<button class="v6-lnk" data-a="pickOpen">다른 책 · 다른 장 고르기 ›</button>${weekBar(c.wc, m.streak)}</section>`;
+  // 목록: 식구 · 팀전 · 책장
+  h += `<section class="v6b v6-list">`;
   { const n = boardUsers().filter(u=>u.g===S.user.group).length;
-    h += `<button class="teamlink" data-a="openTeam"><span>우리 ${esc(S.user.group)} 식구 보러 가기<small>${n}명이 함께 읽어요</small></span><b class="tl-go">›</b></button>`; }
-  // ② 말씀 레이스 띠 (선의의 경쟁) — 교역자는 띠를 보여 주지 않아요
+    h += v6row(v6ic('people'), `우리 ${esc(S.user.group)} 식구`, `${n}명이 함께 읽어요`, 'openTeam'); }
   if(S.board && !isPastor(S.user.group)){
-    const st = groupStats('w'), me = st.find(x=>x.g===S.user.group), unit = unitOf(S.user.group);
+    const st = groupStats('w'), me = st.find(x=>x.g===S.user.group);
     if(me){
       let sub;
-      if(st.sunday) sub = `지난주 최종 순위예요.<br>이번 주 순위는 내일(월) 0시에 나와요`;
-      else if(me.rank===1){ const sec = st.find(x=>x.rank===2); sub = sec ? `2위 ${esc(sec.g)}보다 1인 <b>${r1(me.avg-sec.avg)}장</b> 앞서 있어요` : '1위를 지키고 있어요'; }
-      else { const top = st.find(x=>x.rank===1); sub = `1위 ${esc(top.g)}까지<br>1인 <b>${r1(top.avg-me.avg)}장</b> 더 읽으면 따라잡아요`; }
-      h += `<button class="race-strip" data-a="tab" data-v="race"><span class="rs-r m${me.rank<=3?me.rank:0}">${me.rank}<small>위</small></span><div class="rs-t">팀전 · 우리 ${esc(S.user.group)} ${me.delta?chg(me.delta):''}<div class="rs-s">${sub}</div></div>${svg(ICON.next,20,2.4)}</button>`;
+      if(st.sunday) sub = '지난주 최종 순위예요';
+      else if(me.rank===1){ const sec = st.find(x=>x.rank===2); sub = sec ? `2위 ${esc(sec.g)}보다 1인 ${r1(me.avg-sec.avg)}장 앞서요` : '1위를 지키고 있어요'; }
+      else { const top = st.find(x=>x.rank===1); sub = `1위 ${esc(top.g)}까지 1인 ${r1(top.avg-me.avg)}장`; }
+      h += v6row(rankBadge(me.rank), `팀전 ${me.rank}위${me.delta?chg(me.delta):''}`, sub, 'tab', 'race');
     }
   }
-  // ③ 내 책장 (지금 읽는 책이 있는 칸)
-  const curB = nx!=null ? whereOf(nx).b : 65, [a,z] = shelfOf(curB);
-  let sp = ''; for(let i=a;i<z;i++) sp += spineHTML(i, 52, 80, 'pickBook');
-  h += `<div class="shelfcard"><div class="sc-h"><div><b>내 책장</b><small>66권 중 ${booksDoneCount()}권 완독</small></div><button class="morebtn" data-a="caseOpen">전체 보기 ›</button></div>
-    <div class="spines" style="height:80px">${sp}</div><div class="plank"></div></div>`;
-  // ④ 최근 통독 기록 (서로 확인하고 응원하기)
+  h += v6row(v6ic('shelf'), '내 책장', `66권 중 ${booksDoneCount()}권 완독 · ${S.user.rounds+1}독 ${Math.floor(c.total/TOTAL*100)}%`, 'caseOpen');
+  h += `</section>`;
+  // 최근 통독 기록
   const fl = feedList();
-  h += `<div class="feed"><div class="sc-h"><b style="font-family:var(--serif)">최근 통독 기록</b>${fl.length>3?'<button class="morebtn" data-a="feedOpen">더 보기 ›</button>':''}</div>`;
-  h += fl.length ? fl.slice(0,3).map(feedRow).join('') : `<p class="muted" style="font-size:.85rem;margin:10px 0 12px">아직 기록이 없어요. 오늘 첫 기록을 남겨 보세요!</p>`;
-  h += `</div>`;
+  h += `<section class="v6b"><div class="v6-sec"><h3>최근 통독 기록</h3>${fl.length>3?'<button data-a="feedOpen">더 보기 ›</button>':''}</div><div class="feed">`;
+  h += fl.length ? fl.slice(0,3).map(feedRow).join('') : `<p class="muted" style="font-size:.85rem;margin:6px 20px 16px">아직 기록이 없어요. 오늘 첫 기록을 남겨 보세요!</p>`;
+  h += `</div></section>`;
   return h;
 }
 /* ---------- 화면 틀 두 가지 ----------
@@ -1425,19 +1600,22 @@ function applyBookQ(q){
   const on = !!q.replace(/\s/g,'');
   main.hidden = on; res.hidden = !on; if(x) x.hidden = !q; res.innerHTML = on ? bookResHTML(q) : '';
 }
+function bookCell(i){
+  const n = bookDone(i), all = BOOKS[i][1], nx = nextUp(), cur = nx!=null && whereOf(nx).b===i;
+  return `<button class="bk-cell ${n>=all?'done':''} ${cur?'cur':''}" data-a="pickBook" data-v="${i}"><b>${SHORT[i]}</b><span>${BOOKS[i][0]}</span>${n>0&&n<all?`<i class="bk-pg"><i style="width:${Math.round(n/all*100)}%"></i></i>`:''}</button>`;
+}
 function viewPick(){
   const P = S.pick;
   if(P.step==='book'){
     const nx = nextUp(), cb = nx!=null ? whereOf(nx).b : null;
     const [a,z] = P.nt ? [39,66] : [0,39];
     const q = P.q || '', qOn = !!q.replace(/\s/g,'');
-    let rows=''; for(let i=a;i<z;i++) rows += bookRow(i);
-    const cont = cb!=null ? `<button class="contcard" data-a="pickBook" data-v="${cb}"><span class="chip-spine" style="width:28px;height:46px"><i style="height:${Math.round(bookDone(cb)/BOOKS[cb][1]*100)}%;background:#d9c3a5"></i></span><span style="flex:1"><small>이어서 읽던 책</small><b>${BOOKS[cb][0]} <span>${bookDone(cb)} / ${BOOKS[cb][1]}${unitCh(cb)}</span></b></span>${svg(ICON.next,22,2.4)}</button>` : '';
-    return `${bsOpen('pick','<div class="steps"><span class="on">① 책</span><span>② 장</span></div>','','pickClose')}<div class="wrap">
-      <div class="pk-h">어느 책을 읽으셨어요?</div><p class="pk-s">책 이름을 누르면 장을 고를 수 있어요.</p>
+    let rows=''; for(let i=a;i<z;i++) rows += bookCell(i);
+    const cont = cb!=null ? `<button class="v6-cont" data-a="pickBook" data-v="${cb}"><span><small>이어서 읽던 책</small><b>${BOOKS[cb][0]} ${whereOf(nx).c}${unitCh(cb)}<em>${BOOKS[cb][1]}${unitCh(cb)} 중 ${bookDone(cb)}${unitCh(cb)} 읽음</em></b></span>${svg(ICON.next,20,2.4)}</button>` : '';
+    return `${bsOpen('pick','<div class="pk-h" style="margin:0;font-size:1.25rem">어느 책을 읽으셨어요?</div>','','pickClose')}<div class="wrap" style="padding-bottom:96px">
       <div class="bsearch">${svg(ICON.search,20,2.4)}<input id="bookQ" type="search" inputmode="search" autocomplete="off" placeholder="책 이름·초성 (예: 출애, ㅊㅇㄱ)" value="${esc(q)}" ${P.qFocus?'data-focus':''}><button id="bookQx" class="bq-x" data-a="bookQClear" aria-label="지우기" ${q?'':'hidden'}>✕</button></div>
-      <div id="pkMain" ${qOn?'hidden':''}>${seg('pickNT', P.nt?'1':'0', [['0','구약 39권'],['1','신약 27권']])}
-      ${cont}<div class="blist">${rows}</div></div><div id="pkRes" ${qOn?'':'hidden'}>${qOn?bookResHTML(q):''}</div></div></div>`;
+      <div id="pkMain" ${qOn?'hidden':''}>${cont}<div class="bk-grid">${rows}</div></div><div id="pkRes" ${qOn?'':'hidden'}>${qOn?bookResHTML(q):''}</div></div>
+      <div class="pk-bar v6-ntbar"><button class="${P.nt?'':'on'}" data-a="pickNT" data-v="0">구약 39권</button><button class="${P.nt?'on':''}" data-a="pickNT" data-v="1">신약 27권</button></div></div>`;
   }
   const bi = P.b, b = BOOKS[bi], d = S.user.data, n = bookDone(bi), sel = P.sel;
   let cells=''; for(let c=1;c<=b[1];c++){ const idx=OFF[bi]+c-1, read=d[idx]!=null, on=sel.includes(idx);
@@ -1447,12 +1625,68 @@ function viewPick(){
   return `${bsOpen('pick',`<button class="pk-back" data-a="pickBack">${svg(ICON.back,22,2.4)}책 고르기</button>`,'','pickClose')}<div class="wrap" style="padding-bottom:130px">
     <div style="display:flex;align-items:center;gap:14px;margin-top:16px"><span class="chip-spine" style="width:30px;height:50px"><i style="height:${Math.round(n/b[1]*100)}%;background:${SPINE_C[bi%5]}"></i></span>
       <div><div class="pk-h" style="margin:0">${b[0]}</div><div class="pk-s">${b[1]}${unitCh(bi)} 중 ${n}${unitCh(bi)} 읽음</div></div></div>
-    <p style="margin:12px 0 0;font-weight:700">오늘 읽은 장을 눌러 주세요. <span class="muted" style="font-weight:500">여러 장도 돼요.</span></p>
-    <div class="legend"><span><i style="background:#dfe8e1"></i>전에 읽음</span><span><i style="background:var(--navy)"></i>오늘 고른 장</span><span><i style="background:#fff;border:1.5px solid #d3cbbb"></i>아직</span></div>
+    ${P.mode==='read' ? `<p style="margin:12px 0 0;font-weight:700">펼쳐 볼 ${unitCh(bi)}을 눌러 주세요.</p>` : `<p style="margin:12px 0 0;font-weight:700">오늘 읽은 장을 눌러 주세요. <span class="muted" style="font-weight:500">여러 장도 돼요.</span></p>
+    <p class="muted" style="margin:2px 0 0;font-size:.82rem">한 장만 고르면 그 장의 본문을 읽을 수 있어요.</p>`}
+    <div class="legend" ${P.mode==='read'?'hidden':''}><span><i style="background:#dfe8e1"></i>전에 읽음</span><span><i style="background:var(--navy)"></i>오늘 고른 장</span><span><i style="background:#fff;border:1.5px solid #d3cbbb"></i>아직</span></div>
     <div class="cgrid">${cells}</div>
-    <p class="note fine" style="margin-top:14px">전에 읽은 장을 누르면 읽음을 취소할 수 있어요.</p>
+    ${P.mode==='read' ? '</div><div hidden>' : `<p class="note fine" style="margin-top:14px">전에 읽은 장을 누르면 읽음을 취소할 수 있어요.</p>
     <div class="tool"><button data-a="bookAll" data-v="1">이 책 모두 읽음으로</button></div>
-    </div><div class="pk-bar"><button class="big full ${k?'navy':'off'}" data-a="pickDone">${label}</button></div></div>`;
+    </div><div class="pk-bar">`}${k===1?`<button class="v6-open sm" data-a="readOpen" data-v="${sel[0]}">${svg(ICON.book,19,1.9)}본문 읽기</button>`:''}<button class="big full ${k?'navy':'off'}" data-a="pickDone">${label}</button></div></div>`;
+}
+
+/* ---------- 성경 읽기 (개역한글판) ----------
+   본문은 bible/01.json ~ bible/66.json (책마다 한 파일, [장][절] 글자 배열)에서 필요한 책만 불러와요. */
+const BIBLE_DIR = 'bible';
+const BIB = {}, BIB_WAIT = {};
+function loadBook(b){
+  if(BIB[b]) return Promise.resolve(BIB[b]);
+  if(BIB_WAIT[b]) return BIB_WAIT[b];
+  const url = `${BIBLE_DIR}/${String(b+1).padStart(2,'0')}.json`;
+  BIB_WAIT[b] = fetch(url, {cache:'force-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d=>{ BIB[b]=d; delete BIB_WAIT[b]; return d; })
+    .catch(e=>{ delete BIB_WAIT[b]; throw e; });
+  return BIB_WAIT[b];
+}
+// 오늘 읽을 책을 앱이 열린 뒤 뒤에서 미리 받아 둬요. 그래서 [본문 읽기]를 누르면 기다림 없이 바로 열려요.
+// 받은 책은 브라우저 임시 저장소(캐시)에만 있고, 폰 저장 공간을 따로 차지하지 않아요. 데이터 절약 모드에서는 받지 않아요.
+function warmBible(){
+  clearTimeout(warmBible.t);
+  warmBible.t = setTimeout(()=>{ try{
+    if(!S.user || (navigator.connection && navigator.connection.saveData)) return;
+    const n = nextUp(); if(!(n>=0 && n<TOTAL)) return;
+    const b = whereOf(n).b; if(!BIB[b]) loadBook(b).catch(()=>{});
+  }catch(e){} }, 1500);
+}
+const FS = [0.95, 1.05, 1.18, 1.32, 1.5];   // 글자 크기 5단계
+function readFs(){ const v = store.get('readFs'); return v==null ? 2 : v; }
+function viewRead(){
+  const i = S.read.i, w = whereOf(i), b = w.b, c = w.c, data = BIB[b], unit = unitCh(b);
+  const read = S.user.data[i]!=null, last = i===TOTAL-1, first = i===0;
+  let body;
+  if(data && data[c-1]){
+    body = `<div class="rd-t" style="font-size:${FS[readFs()]}rem">${data[c-1].map((t,k)=>`<span class="rd-v"><sup>${k+1}</sup>${esc(t)}</span> `).join('')}</div>`;
+  } else if(S.read.err){
+    body = `<div class="empty">본문을 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.<br><button class="big navy" style="margin:12px auto 0;padding:0 22px" data-a="readRetry">다시 불러오기</button></div>`;
+  } else body = `<div class="empty"><div class="spin"></div>본문을 불러오는 중이에요</div>`;
+  const nav = `<div class="rd-nav"><button ${first?'disabled':''} data-a="readGo" data-v="${i-1}">${svg(ICON.back,18,2.4)}이전 ${unit}</button><button ${last?'disabled':''} data-a="readGo" data-v="${i+1}">다음 ${unit}${svg(ICON.next,18,2.4)}</button></div>`;
+  const act = read
+    ? `<div class="rd-done">${svg(ICON.check,20,2.6)}읽은 ${unit}이에요</div>${last?'':`<button class="v6-go" data-a="readGo" data-v="${i+1}">다음 ${unit} 읽기 ›</button>`}`
+    : `<div class="td-bw">${plusChip()}<button class="v6-go" data-a="readMark" data-v="${i}">${svg(ICON.check,24,2.6)}${c}${unit} 읽었어요</button></div>`;
+  return `<div class="sheet push read" data-k="read"><div class="navbar"><button class="nb-back" data-a="readClose" aria-label="뒤로">${svg(ICON.back,26,2.6)}</button>
+      <button class="nb-t rd-title" data-a="readPick">${BOOKS[b][0]} ${c}${unit} <small>▾</small></button><button class="nb-r" data-a="readFont" aria-label="글자 크기">${svg(ICON.font,24,1.8)}</button></div>
+    <div class="wrap rd-wrap"><div class="rd-h"><small>성경전서 개역한글판</small><h2>${BOOKS[b][0]} <b>${c}</b>${unit}</h2></div>${body}
+      ${data?`<div class="rd-act">${act}</div>${nav}`:''}
+      <p class="v6-copy">성경전서 개역한글판 (대한성서공회)</p></div></div>`;
+}
+function openRead(i){
+  i = Math.max(0, Math.min(TOTAL-1, +i));
+  S.read = {i}; render();
+  const sh = document.querySelector('.sheet.read'); if(sh) sh.scrollTop = 0;
+  const b = whereOf(i).b;
+  if(!BIB[b]) loadBook(b).then(()=>{ if(S.read && whereOf(S.read.i).b===b){ S.read.err=false; render(); } })
+    .catch(()=>{ if(S.read){ S.read.err=true; render(); } });
+  // 다음 책도 미리 받아 두기
+  if(whereOf(i).c >= BOOKS[b][1]-1 && b<65) loadBook(b+1).catch(()=>{});
 }
 
 /* ---------- 내 책장 (전체) ---------- */
@@ -1461,12 +1695,13 @@ function viewCase(){
   const shelves = rows.map(([a,z])=>{ let sp=''; for(let i=a;i<z;i++) sp += spineHTML(i, 62, 108, 'pickBook'); return `<div class="spines" style="height:108px">${sp}</div><div class="plank"></div>`; }).join('');
   const c = myCounts();
   return `${pushOpen('case','나의 책장','caseClose')}<div class="wrap">
-    <div style="display:flex;justify-content:center;align-items:baseline;margin:0 0 4px"><div class="muted" style="font-size:.9rem">66권 중 <b style="color:var(--gold)">${booksDoneCount()}권 완독</b> · ${S.user.rounds+1}독 ${Math.floor(c.total/TOTAL*100)}%</div></div>
+    <div style="display:flex;justify-content:center;align-items:baseline;margin:0 0 4px"><div class="muted" style="font-size:.9rem">66권 중 <b style="color:var(--navy)">${booksDoneCount()}권 완독</b> · ${S.user.rounds+1}독 ${Math.floor(c.total/TOTAL*100)}%</div></div>
     ${seg('caseNT', nt?'1':'0', [['0','구약 39권'],['1','신약 27권']])}
     <p class="pk-s">책을 누르면 장을 고를 수 있어요.<br>읽은 만큼 책이 차올라요.</p>
     <div class="case">${shelves}</div></div></div>`;
 }
 
+function pill(name, cur, opts){ return `<div class="v6-pill">${opts.map(o=>`<button class="${cur===o[0]?'on':''}" data-a="${name}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`; }
 function seg(name, cur, opts){ return `<div class="seg">${opts.map(o=>`<button class="${cur===o[0]?'on':''}" data-a="${name}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`; }
 function boardNote(fine){ return S.board ? '' : (S.boardErr
     ? `<div class="empty">순위를 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.<br><button class="big navy" style="margin:12px auto 0;padding:0 22px" data-a="boardRetry">다시 불러오기</button></div>`
@@ -1478,25 +1713,23 @@ function viewRace(){
   const mine = ranked.find(x=>x.g===S.user.group);
   const top5 = ranked.filter(x=>x.rank<=5);
   const medal = rankBadge;
-  let h = `<div class="page-h">팀전</div><p class="page-s">사랑방과 부서가 1인 평균으로 겨뤄요.<br>함께 읽어 우리 팀을 올려 주세요.</p>
-    ${seg('raceRange', S.raceRange, [['w','이번 주'],['t','누적']])}`;
+  let h = `<section class="v6b v6-head"><p class="v6-sub">사랑방과 부서가 1인 평균으로 겨뤄요.</p>${pill('raceRange', S.raceRange, [['w','이번 주'],['t','누적']])}</section>`;
   if(isPastor(S.user.group)) h += PASTOR_NOTE;
   if(S.board && S.raceRange==='w' && !isPastor(S.user.group)){
     // 내가 보탠 힘: 이번 주 우리 사랑방이 읽은 장 중 내 몫
     const us = boardUsers().filter(u=>u.g===S.user.group), sum = us.reduce((a,u)=>a+u.w,0), me = us.find(u=>u.id===S.user.id), mw = me?me.w:0;
     const pct = sum ? Math.round(mw/sum*100) : 0;
-    h += `<div class="mycontrib"><div class="ring" style="background:conic-gradient(var(--navy) ${pct}%, #e8e1d3 0)"><b>${pct}%</b></div>
-      <p>${sum ? `이번 주 ${esc(S.user.group)} 전체 <b>${sum}장</b> 중<br>${esc(dn(S.user.name, S.user.jb))}이<br><b>${mw}장</b>을 채웠어요.` : `이번 주 첫 장을 읽고<br>우리 ${unitOf(S.user.group)} 순위를 올려 주세요!`}</p></div>`;
+    h += `<section class="v6b v6-mine">${sum ? `<span>${esc(S.user.group)} ${sum}장 중 <b>내가 ${mw}장</b></span><i class="v6-bar"><i style="width:${pct}%"></i></i><b class="v6-pct">${pct}%</b>` : `<span>이번 주 첫 장을 읽고 우리 ${unitOf(S.user.group)} 순위를 올려 주세요!</span>`}</section>`;
   }
   if(S.board){
-    const row = x=>`<div class="rank ${x.g===S.user.group?'me':''}"><div class="r">${medal(x.rank)}${chg(x.delta)}</div>
-      <div class="info"><div class="nm">${esc(x.g)}${x.g===S.user.group?'<span class="tag">우리</span>':''}</div>
-      <div class="bar" style="height:10px;margin:6px 0"><i style="width:${x.avg/max*100}%"></i></div>
-      <div class="sub">${x.tie?`<span class="tie">공동 ${x.rank}위</span> `:''}${S.raceRange==='w' && !ranked.sunday ? `합계 ${x.sum.toLocaleString()}장 · ` : ''}참여 ${x.cnt}명</div></div>
-      <div class="val">${x.avg}<small> 장/1인</small></div></div>`;
-    if(ranked.sunday) h += `<p class="day-note" style="margin-top:6px">주일에는 <b>지난주 최종 순위</b>를 보여 드려요.<br>이번 주 순위는 내일(월) 0시에 처음 나와요.</p>`;   // 주일만 순위 바로 위에
-    h += top5.map(row).join('');
-    if(mine && mine.rank>5) h += `<div class="sep">· · · 우리 ${unitOf(mine.g)} · · ·</div>` + row(mine);
+    const row = x=>`<div class="v6-rk ${x.g===S.user.group?'me':''}">${medal(x.rank)}
+      <div class="v6-tx"><b>${esc(x.g)}${x.g===S.user.group?'<span class="tag">우리</span>':''}${chg(x.delta)}</b>
+      <small>${x.tie?`<span class="tie">공동 ${x.rank}위</span> · `:''}${S.raceRange==='w' && !ranked.sunday ? `합계 ${x.sum.toLocaleString()}장 · ` : ''}참여 ${x.cnt}명</small></div>
+      <div class="v6-val"><b>${x.avg}</b><small>장/1인</small></div></div>`;
+    if(ranked.sunday) h += `<p class="day-note" style="margin-top:14px">주일에는 <b>지난주 최종 순위</b>를 보여 드려요.<br>이번 주 순위는 내일(월) 0시에 처음 나와요.</p>`;   // 주일만 순위 바로 위에
+    h += `<section class="v6b">` + top5.map(row).join('');
+    if(mine && mine.rank>5) h += `<div class="sep">· · ·</div>` + row(mine);
+    h += `</section>`;
     if(S.board.lw && (S.board.lw.team.length||S.board.lw.people.length)) h += `<button class="lwlink sm" style="margin-top:14px" data-a="showLw">지난주 결과 다시 보기</button>`;
     h += `<p class="note fine"><b>1인 평균</b>이라 인원이 달라도, 중간에 합류해도 공평해요.${ranked.sunday ? '' : `<br>매일 0시에 어제까지 기록으로 바뀌어요.${ranked.some(x=>x.delta!==undefined) ? ' ▲▼는 전날 대비예요.' : ''}`}</p>`;
   }
@@ -1536,14 +1769,13 @@ function viewTop(){
   const top = inTop.slice(0, LIMIT), more = inTop.length - top.length;
   const me = users.find(u=>u.id===S.user.id);
   const medal = rankBadge;
-  let h = `<div class="page-h">개인전</div><p class="page-s">${S.topRange==='w'?'이번 주에 가장 많이 읽은':'지금까지 가장 많이 읽은'} 분들이에요.</p>
-    ${seg('topRange', S.topRange, [['w','이번 주'],['t','누적']])}`;
+  let h = `<section class="v6b v6-head"><p class="v6-sub">${S.topRange==='w'?'이번 주에 가장 많이 읽은':'지금까지 가장 많이 읽은'} 분들이에요.</p>${pill('topRange', S.topRange, [['w','이번 주'],['t','누적']])}</section>`;
   if(isPastor(S.user.group)) h += PASTOR_NOTE;   // 교역자에게만 맨 위에 안내
   if(S.board){
     if(!top.length) h += `<div class="empty">아직 기록이 없어요. 첫 주인공이 되어 보세요!</div>`;
-    h += top.map(u=>`<div class="rank ${u.id===S.user.id?'me':''}"><div class="r">${medal(u.rank)}${chg(u.delta)}</div>
-      <div class="info"><div class="nm">${esc(u.n)}<span class="jbn">${u.jb?' '+esc(u.jb):''}님</span></div><div class="sub">${esc(u.g)}${u.tie?` · <span class="tie">공동 ${u.rank}위</span>`:''}</div></div>
-      <div style="text-align:right"><div class="val">${u[key].toLocaleString()}<small> 장</small></div><div style="margin-top:4px">${heartBtn(u)}</div></div></div>`).join('');
+    else h += `<section class="v6b">` + top.map(u=>`<div class="v6-rk ${u.id===S.user.id?'me':''}">${medal(u.rank)}
+      <div class="v6-tx"><b>${esc(u.n)}<span class="jbn">${u.jb?' '+esc(u.jb):''}님</span>${chg(u.delta)}</b><small>${esc(u.g)}${u.tie?` · <span class="tie">공동 ${u.rank}위</span>`:''}</small></div>
+      <div class="v6-val"><b>${u[key].toLocaleString()}</b><small>장</small></div>${heartBtn(u)}</div>`).join('') + `</section>`;
     if(more>0) h += `<p class="note fine" style="margin-top:8px">같은 장수로 공동 순위인 분이 ${more}명 더 있어요.</p>`;
     if(!isPastor(S.user.group) && me && !top.some(u=>u.id===me.id)){
       const cut = inTop.length ? inTop[inTop.length-1][key] : 0, need = Math.max(1, cut - me[key]);
@@ -1560,7 +1792,7 @@ function viewPw(){
   const st = S.pw.step;
   const title = st==='old' ? '지금 비밀번호' : '새 비밀번호';
   const sub = st==='old' ? '지금 쓰는 비밀번호 숫자 4자리를 눌러 주세요' : st==='new1' ? '새로 쓸 비밀번호 숫자 4자리를 눌러 주세요' : '확인을 위해 새 비밀번호를 한 번 더 눌러 주세요';
-  return `${bsOpen('pw','','비밀번호 바꾸기','pwClose')}<div class="wrap">${padHTML(title, sub)}</div></div>`;
+  return `${bsOpen('pw','<div class="pk-h" style="margin:0">비밀번호 바꾸기</div>','','pwClose')}<div class="wrap">${padHTML(title, sub)}</div></div>`;
 }
 
 /* ---------- 배지 화면 ---------- */
@@ -1568,7 +1800,7 @@ function viewBadges(){
   const m = S.m, ri = m.rank;
   const next = RANKS[ri+1];
   const R = ri>=0 ? RANKS[ri] : null;
-  let h = `<div class="page-h">내 배지 모음</div><p class="page-s">배지 ${m.earned.size}개 + 책 도장 ${m.stamps.size}개를 모았어요.</p>
+  let h = `<section class="v6b v6-head"><p class="v6-sub">배지 ${m.earned.size}개 + 책 도장 ${m.stamps.size}개를 모았어요.</p></section>
     <div class="rankcard"><div class="muted" style="color:var(--gold-l);opacity:.8;font-size:.85rem">지금 내 등급</div>
       <div class="big-r">${R?R[0]:'새싹'}${stars(S.user.rounds)} · ${m.count}개</div>
       ${next?`<div style="margin:10px 0 6px;font-size:.85rem">${next[0]}까지 ${next[1]-m.count}개 남았어요</div><div class="bar"><i style="width:${Math.min(100,(m.count-(R?R[1]:0))/(next[1]-(R?R[1]:0))*100)}%"></i></div>`:'<div style="margin-top:8px">가장 높은 등급이에요! 🎉</div>'}
@@ -1587,15 +1819,18 @@ function viewBadges(){
 }
 
 function viewSet(){
-  const u = S.user;
-  return `<div class="page-h">설정</div>
-    <div class="card"><h3>내 정보</h3><p style="margin:0">${esc(u.group)} · ${nmHTML(u.name, u.jb)}<br><span class="muted">소속, 이름, 비밀번호로 들어오면<br>다른 폰에서도 기록이 그대로 이어져요.</span></p></div>
-    ${typeOf(u.group)!=='사랑방' ? '' : `<button class="big full jb-open" data-a="jbOpen">직분 바꾸기 <span>(지금은 ${esc(u.jb||'성도')}입니다)</span></button>`}
-    <button class="big full" data-a="pwOpen" style="margin:0 0 14px">비밀번호 바꾸기</button>
-    <div class="card"><h3>비밀번호를 잊었다면</h3><p style="margin:0" class="muted">${ADMIN_NAME}에게 말해 주세요.<br>초기화하면 다음 로그인 때<br>새 비밀번호를 정할 수 있어요.<br>기록은 지워지지 않아요.</p></div>
-    <button class="big full" data-a="logout">로그아웃</button>
-    <p class="note" style="margin-top:10px">여러 사람이 함께 쓰는 폰이라면 꼭 로그아웃해 주세요.</p>
-    <button class="foot-link" data-a="toAdminLogin">관리자 페이지</button>`;
+  const u = S.user, jbOk = typeOf(u.group)==='사랑방';
+  return `<section class="v6b v6-prof"><span class="v6-av">${esc(u.name[0])}</span><div><div class="v6-pn">${esc(u.name)} <span>${esc(jbFix(u.group,u.jb)?jbFix(u.group,u.jb)+'님':'님')}</span></div><div class="v6-pg">${esc(u.group)} · 소속·이름·비밀번호로 들어오면 다른 폰에서도 기록이 이어져요</div></div></section>
+    <section class="v6b v6-list">
+      ${jbOk ? v6row(`<span class="v6-ic2">${svg(ICON.tag,22,1.9)}</span>`, '직분 바꾸기', '', 'jbOpen', null, `<span class="v6-rt">${esc(u.jb||'성도')}</span>`) : ''}
+      ${v6row(`<span class="v6-ic2">${svg(ICON.lock,22,1.9)}</span>`, '비밀번호 바꾸기', '', 'pwOpen')}
+    </section>
+    <section class="v6b"><div class="v6-help"><span class="v6-ic2">${svg(ICON.info,22,1.9)}</span><div><b>비밀번호를 잊었다면</b><p>${ADMIN_NAME}에게 말해 주세요.<br>초기화하면 다음 로그인 때 새 비밀번호를 정할 수 있어요.<br>기록은 지워지지 않아요.</p></div></div></section>
+    <section class="v6b v6-list">
+      ${v6row(`<span class="v6-ic2">${svg(ICON.out,22,1.9)}</span>`, '로그아웃', '여러 사람이 함께 쓰는 폰이라면 꼭 로그아웃해 주세요.', 'logout')}
+      ${v6row(`<span class="v6-ic2 dim">${svg(ICON.admin,22,1.9)}</span>`, '<span style="color:var(--muted);font-weight:600">관리자 페이지</span>', '', 'toAdminLogin')}
+    </section>
+    <p class="v6-copy">성경 본문: 성경전서 개역한글판 (대한성서공회)</p>`;
 }
 
 /* ---------- 관리자 화면 ---------- */
@@ -1896,7 +2131,7 @@ const A = {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
     a.download = `말씀레이스_등록현황_${nowStr().slice(0,10)}.csv`; document.body.appendChild(a); a.click(); a.remove();
   },
-  tab(v){ if(S.tab==='top' && v!=='top') saveTopSeen(); go(()=>{ S.tab=v; S.team=null; S.pick=null; S.caseOpen=false; S.feedOpen=false; }); loadBoard(); },
+  tab(v){ if(S.tab==='top' && v!=='top') saveTopSeen(); go(()=>{ S.read=null; S.tab=v; S.team=null; S.pick=null; S.caseOpen=false; S.feedOpen=false; }); loadBoard(); },
   scrollBooks(){ const el=document.getElementById('booksTop'); if(el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 100, behavior:'smooth'}); },
   openTeam(){ S.team = S.user.group; render(); window.scrollTo(0,0); const sh=app.querySelector('.sheet'); if(sh) sh.scrollTop=0; },   // 내 소속 식구만 볼 수 있어요
   closeTeam(){ S.team=null; render(); },
@@ -1972,16 +2207,25 @@ const A = {
   raceType(v){ S.raceType=v; render(); },
   raceRange(v){ S.raceRange=v; render(); },
   topRange(v){ S.topRange=v; render(); },
-  readNext(v){ if(Date.now() - (S.lastRead||0) < 800) return; S.lastRead = Date.now(); setChapter(+v, true); S.plus={t:Date.now(),n:1}; const w=whereOf(+v); toast(`${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)} 읽음 ✓`); render(); },
+  readNext(v){ if(Date.now() - (S.lastRead||0) < 800) return; S.lastRead = Date.now(); setChapter(+v, true); S.plus={t:Date.now(),n:1}; const w=whereOf(+v); toast(`${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)} 읽음 ✓`); render(); warmBible(); },
+  // 성경 읽기
+  readOpen(v){ S.pick=null; S.caseOpen=false; S.feedOpen=false; S.team=null; openRead(+v); },
+  readClose(){ S.read=null; render(); },
+  readGo(v){ openRead(+v); },
+  readRetry(){ openRead(S.read.i); },
+  readMark(v){ if(Date.now() - (S.lastRead||0) < 800) return; S.lastRead = Date.now(); const i=+v; setChapter(i, true); S.plus={t:Date.now(),n:1}; const w=whereOf(i); toast(`${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)} 읽음 ✓`); render(); warmBible(); },
+  readFont(){ const n = (readFs()+1) % FS.length; store.set('readFs', n); toast(['아주 작게','작게','보통','크게','아주 크게'][n]+' 글씨'); render(); },
+  readPick(){ const b = whereOf(S.read.i).b; S.pick={step:'ch', nt:b>=39, b, sel:[], from:'read', mode:'read', q:''}; render(); },
   // 다른 장 고르기: ① 책 → ② 장
   pickOpen(){ const nx=nextUp(); S.pick={step:'book', nt: nx!=null && whereOf(nx).b>=39, b:null, sel:[]}; render(); },
   pickClose(){ S.pick=null; render(); },
   pickNT(v){ S.pick.nt = v==='1'; render(); },
   bookQClear(){ S.pick.q=''; S.pick.qFocus=true; render(); },
-  pickBook(v){ const from = S.pick ? S.pick.step : (S.caseOpen?'case':'home'); S.pick={step:'ch', nt:+v>=39, b:+v, sel:[], from, q:(S.pick&&S.pick.q)||''}; render(); },
+  pickBook(v){ const from = S.pick ? S.pick.step : (S.caseOpen?'case':'home'); S.pick={step:'ch', nt:+v>=39, b:+v, sel:[], from, mode:(S.pick&&S.pick.mode)||'', q:(S.pick&&S.pick.q)||''}; render(); },
   pickBack(){ S.pick.step='book'; S.pick.sel=[]; S.pick.nt = S.pick.b>=39; render(); },
   async pickCh(v){
     const idx=+v, P=S.pick;
+    if(P.mode==='read'){ S.pick=null; return openRead(idx); }   // 읽기 화면에서 연 경우: 그 장을 펼쳐요
     if(S.user.data[idx]!=null){
       const w=whereOf(idx);
       if(!await ask(`${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)} 읽음을 취소할까요?`,'취소하기','그대로 두기')) return;
@@ -2132,6 +2376,7 @@ function startSession(user, pin, isNew){
   toast(isNew ? `환영해요, ${dn(user.name, user.jb)}! 함께 읽어요` : `${dn(user.name, user.jb)}, 반가워요!`);
   if(Object.keys(pending).length) flush();
   if(S.board) maybePopups(1200);
+  warmBible();
 }
 function logout(){
   if(S.user && S.tab==='top') saveTopSeen();
@@ -2319,7 +2564,7 @@ async function mock(action, q){
   const ses = store.get('session');
   if(ses && ses.user){
     S.user=ses.user; S.pin=ses.pin; S.view='main'; fixMe();
-    loadPending(); applyPending(); render(); syncMe();
+    loadPending(); applyPending(); render(); syncMe(); warmBible();
   } else render();
   loadBoard(true);
 })();
