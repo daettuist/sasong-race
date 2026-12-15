@@ -643,7 +643,7 @@ input{font:inherit}
 .busy:not(.full){background:rgba(34,40,31,.45)}
 .busy:not(.full)>div{background:#fff;border-radius:22px;padding:24px 28px 20px;min-width:230px;max-width:82vw;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .busy:not(.full) .bm{font-size:1rem}
-/* ===================== v7.0 · 심플 리뉴얼 (v7.2: 오늘 읽을 책 미리 받기 · v7.3: 숲색 책장) (흰 바탕 + 숲색 포인트) + 성경 읽기 ===================== */
+/* ===================== v7.0 · 심플 리뉴얼 (v7.2: 오늘 읽을 책 미리 받기 · v7.3: 숲색 책장 · v7.4: 로그인 화면 압축 · v7.5: 시작 화면 + 트랙 로그인 창) (흰 바탕 + 숲색 포인트) + 성경 읽기 ===================== */
 :root{--bg:#f4f4f1;--card:#fff;--line:#ebeae5;--ink:#1d221e;--muted:#7b8079;--soft:#a5aaa3;--navy:#2f5a45;--navy2:#244635;--forest-l:#eaf1ec;--silver:#a9b0b3;--bronze:#b87d52}
 body{background:var(--bg)}
 /* 탭 위쪽 제목 */
@@ -813,6 +813,73 @@ body{background:var(--bg)}
 .spine.cur{outline:2px solid #c9a24a;outline-offset:2px}
 .plank{height:3px;border-radius:2px;background:#d6dad3;margin-bottom:6px}
 .chip-spine{background:#f3f4f1;border:1px solid #e4e6e1}
+
+/* v7.4 · 로그인 첫 화면을 줄여서 카카오톡 안 브라우저에서도 [회원가입]이 한 화면에 보이게 */
+.lgb-top{height:226px;padding-top:34px}
+.lgb-lanes{bottom:40px;height:60px}
+.lgb-top p{margin-top:10px}
+.lgb-sheet{margin-top:-52px;padding:18px 18px 20px}
+.lgb-sheet .lg-l{margin:11px 4px 6px}
+.lgb-sheet .field{padding:12px 16px}
+.lgb-go{margin-top:14px;min-height:54px}
+.lgb-or{margin:16px 4px 10px}
+.lgb-join{min-height:50px;border-color:var(--navy);color:var(--navy);background:#fff}
+@media (max-height:620px){
+  .lgb-top{height:172px;padding-top:22px}
+  .lgb-sheet .lg-l{margin:9px 4px 5px}
+  .lgb-tag{margin-bottom:8px}
+  .lgb-lanes{display:none}
+  .lgb-top .brand.with-yr{font-size:2.05rem}
+  .lgb-top p{font-size:.82rem;margin-top:6px}
+  .lgb-sheet{margin-top:-48px}
+  .lgb-sheet .field{padding:9px 14px;font-size:1.05rem}
+  .lgb-go{min-height:50px}
+  .lgb-or{margin:10px 4px 7px}
+  .lgb-join{min-height:46px}
+}
+
+/* v7.5 · 로그인: 시작 화면(두 버튼) + 트랙이 이어지는 입력 창 */
+.lgA{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#26392d}
+.lgA-hero,.lgA-top{flex:1;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:20px}
+.lgA-in{position:relative}
+.lgA-lanes{position:absolute;left:0;right:0;bottom:0;width:100%;height:45%;-webkit-mask-image:linear-gradient(transparent,#000 80%);mask-image:linear-gradient(transparent,#000 80%)}
+.lgA-lanes2{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent 0%,#000 70%);mask-image:linear-gradient(transparent 0%,#000 70%)}
+.lgA-lanes path,.lgA-lanes2 path{fill:none;stroke:rgba(214,178,92,.38);stroke-width:1;vector-effect:non-scaling-stroke}
+.lgA-tag{color:#d6b25c;font-size:.68rem;letter-spacing:.3em;font-weight:700;margin-bottom:14px}
+.lgA-h{font-family:'Song Myung',serif;font-weight:400;color:#f4eee1;font-size:2.5rem;letter-spacing:2px;line-height:1.15;margin:0}
+.lgA-h .lgA-yr{display:block;font-size:1.4rem;letter-spacing:6px;color:#d6b25c;margin-bottom:6px}
+.lgA-h.sm{font-size:1.75rem;letter-spacing:1px;white-space:nowrap}
+.lgA-h.sm .lgA-yr{display:inline;font-size:inherit;letter-spacing:1px;margin:0}
+.lgA-sub{color:#bccabe;font-size:.86rem;margin:14px 0 0;letter-spacing:.06em}
+.lgA-top .lgA-tag{font-size:.64rem;margin-bottom:6px}.lgA-top .lgA-sub{font-size:.8rem;margin-top:6px}
+.lgA-dock,.lgA-sheet{position:relative;background:#fff;border-radius:26px 26px 0 0;width:100%;max-width:520px;margin:0 auto;box-sizing:border-box}
+.lgA-dock{padding:22px 20px calc(18px + env(safe-area-inset-bottom))}
+.lgA-go{min-height:54px;border-radius:15px;font-size:1.08rem;font-weight:800}
+.lgA-join{margin-top:10px;min-height:52px;border-radius:15px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);font-size:1.05rem;font-weight:800;box-shadow:none}
+.lgA-note{text-align:center;color:var(--muted);font-size:.78rem;margin:14px 0 0}
+.lgA-sheet{padding:10px 20px calc(16px + env(safe-area-inset-bottom))}
+.lgA-grab{width:40px;height:4px;border-radius:9px;background:#e4e6e1;margin:0 auto 10px}
+.lgA-hd{display:flex;justify-content:space-between;align-items:center}
+.lgA-hd b{font-size:1.2rem}
+.lgA-x{width:34px;height:34px;border-radius:50%;background:#f3f4f1;display:grid;place-items:center;color:#7b8079;border:0;padding:0}
+.lgA-sheet .lg-l{font-size:.84rem;margin:12px 2px 6px}
+.lgA-sheet .lg-l small{font-size:.74rem}
+.lgA-sheet .field{font-size:1.05rem;padding:12px 15px;border-width:1.5px;border-radius:14px}
+.lgA-sheet .field:focus{border-color:var(--navy)}
+.lgA-sheet .err{margin:8px 0 0;min-height:0}
+.lgA-sheet .lgA-go{margin-top:14px}
+.lgA-alt{text-align:center;color:var(--muted);font-size:.86rem;margin:12px 0 0}
+.lgA-alt button{border:0;background:none;padding:4px 2px;font:inherit;font-weight:800;color:var(--navy)}
+.lgA-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.lgA-foot .foot-link{margin:0;font-size:.78rem}
+.lgA-foot img{height:22px;width:auto;opacity:.85}
+@media (max-height:600px){
+  .lgA-top .lgA-sub{display:none}
+  .lgA-hero .lgA-tag{margin-bottom:10px}
+  .lgA-sheet .lg-l{margin:10px 2px 5px}
+  .lgA-foot{margin-top:12px;padding-top:8px}
+}
+@media (min-width:600px){.lgA-dock,.lgA-sheet{border-radius:26px;margin-bottom:24px}}
 </style>
 </head>
 <body>
@@ -1294,7 +1361,7 @@ let histIn = false, histIgnore = 0, histT = null;
 function canGoBack(){
   if(document.querySelector('.modal.custom')) return true;
   if(S.view==='admin') return true;
-  if(S.view==='login') return S.step!=='group';
+  if(S.view==='login') return S.step!=='group' || !!S.lgOpen;
   return !!(S.pick || S.caseOpen || S.feedOpen || S.team || S.pw || S.read);
 }
 function syncHist(){
@@ -1315,7 +1382,8 @@ window.addEventListener('popstate', ()=>{
   if(document.querySelector('.modal.custom')) closeModal();
   else if(S.view==='admin'){ if(S.adminPage==='members') A.adminPage('home'); else A.adminClose(); }
   else if(S.view==='login'){
-    if(S.step==='adminlogin') A.adminBack();
+    if(S.step==='group'){ if(S.lgOpen) A.lgClose(); }
+    else if(S.step==='adminlogin') A.adminBack();
     else if(S.step==='sgroup' || S.step==='newpin' || S.step==='pin') A.toLogin();
     else A.toStep(S.step==='name' ? 'sgroup' : 'name');
   }
@@ -1345,12 +1413,26 @@ function viewLogin(){
         ${bs.length?`<optgroup label="부서">${bs.map(opt).join('')}</optgroup>`:''}
         ${pt.length?`<optgroup label="교역자">${pt.map(opt).join('')}</optgroup>`:''}
       </select>`; };
-  if(st==='group'){   // 첫 화면: 로그인 (B안 · 숲빛 머리)
+  if(st==='group'){   // v7.5 첫 화면: 시작 화면(로그인 · 회원가입 두 버튼) → [로그인]을 누르면 입력 창이 올라와요
+    const yr = RACE_YEAR ? `<span class="lgA-yr">${esc(RACE_YEAR)}</span>` : '';
+    if(!S.lgOpen){
+      const lanes = '<svg class="lgA-lanes" viewBox="0 0 390 200" preserveAspectRatio="none" aria-hidden="true">' + [0,1,2,3,4,5,6].map(i=>`<path d="M${195+(i-3)*6} 0 L ${195+(i-3)*150} 200"/>`).join('') + '</svg>';
+      return `<div class="lgA">
+        <div class="lgA-hero">${lanes}<div class="lgA-in"><div class="lgA-tag">사송주님의교회</div><h1 class="lgA-h">${yr}말씀 레이스</h1><p class="lgA-sub">함께 읽고 서로 응원하는 성경 통독</p></div></div>
+        <div class="lgA-dock">
+          <button class="big navy full lgA-go" data-a="lgOpen">로그인</button>
+          <button class="big full lgA-join" data-a="toJoin">처음이에요 · 회원가입</button>
+          <p class="lgA-note">한 번 로그인하면 다음부터는 바로 들어가요</p>
+        </div>
+      </div>`;
+    }
     const nm = S.name!=null ? S.name : (store.get('lastName') || '');
-    const lanes = '<svg class="lgb-lanes" viewBox="0 0 390 110" preserveAspectRatio="none" aria-hidden="true">' + [0,1,2,3,4,5,6].map(i=>`<path d="M${195+(i-3)*10} 0 L ${195+(i-3)*120} 110"/>`).join('') + '</svg>';
-    return `<div class="lgb">
-      <div class="lgb-top">${lanes}<div class="lgb-in"><div class="lgb-tag">사송주님의교회</div><h1 class="brand${RACE_YEAR?' with-yr':''}">${RACE_YEAR?`<span class="lgb-yr">${esc(RACE_YEAR)}</span> `:''}말씀 레이스</h1><p>함께 읽고 서로 응원하는 성경 통독</p></div></div>
-      <div class="lgb-sheet">
+    const lanes = '<svg class="lgA-lanes2" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">' + [0,1,2,3,4,5,6,7,8].map(i=>`<path d="M200 0 L ${200+(i-4)*70} 100"/>`).join('') + '</svg>';
+    return `<div class="lgA lgA-f">
+      <div class="lgA-top">${lanes}<div class="lgA-in"><div class="lgA-tag">사송주님의교회</div><h1 class="lgA-h sm">${yr} 말씀 레이스</h1><p class="lgA-sub">함께 읽고 서로 응원하는 성경 통독</p></div></div>
+      <div class="lgA-sheet">
+        <div class="lgA-grab"></div>
+        <div class="lgA-hd"><b>로그인</b><button class="lgA-x" data-a="lgClose" aria-label="닫기">${svg('M6 6l12 12M18 6L6 18',18,2.6)}</button></div>
         <label class="lg-l" for="grp">소속<small>교사는 사랑방을 골라 주세요</small></label>
         ${groupSelect(false)}
         <label class="lg-l" for="lgName">이름</label>
@@ -1358,12 +1440,10 @@ function viewLogin(){
         <label class="lg-l" for="lgPin">비밀번호</label>
         <input id="lgPin" class="field lg-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" placeholder="숫자 4자리">
         <div class="err">${esc(S.err)}</div>
-        <button class="big navy full lgb-go" data-a="login">로그인</button>
-        ${S.loginMiss ? '<p class="lg-miss">처음이시면 아래 <b>회원가입</b>을 눌러 주세요.</p>' : ''}
-        <div class="lgb-or">처음 시작하시나요?</div>
-        <button class="big full lgb-join" data-a="toJoin">회원가입</button>
+        <button class="big navy full lgA-go" data-a="login">로그인</button>
+        ${S.loginMiss ? '<button class="big full lgA-join" data-a="toJoin">처음이에요 · 회원가입</button>' : '<p class="lgA-alt">처음이세요? <button data-a="toJoin">회원가입</button></p>'}
+        <div class="lgA-foot"><button class="foot-link" data-a="toAdminLogin">관리자 페이지</button><img src="${CHURCH_LOGO}" alt="사송주님의교회"></div>
       </div>
-      <div class="lgb-foot"><button class="foot-link" data-a="toAdminLogin">관리자 페이지</button><img src="${CHURCH_LOGO}" alt="사송주님의교회"></div>
     </div>`;
   }
   else if(st==='sgroup'){   // 회원가입 1단계: 소속
@@ -2035,8 +2115,10 @@ const A = {
     go(()=>{ S.step='name'; S.err=''; S.name=null; S.dupName=false; });
     loadBoard(true);
   },
-  toJoin(){ const g = document.getElementById('grp'); if(g && g.value && !isPastor(g.value)) S.group = g.value; go(()=>{ S.step='sgroup'; S.err=''; S.loginMiss=false; S.dupName=false; }); },
-  toLogin(){ go(()=>{ S.step='group'; S.err=''; S.pinBuf=''; S.pin1=null; S.dupName=false; S.loginMiss=false; }); },
+  lgOpen(){ go(()=>{ S.lgOpen=true; S.err=''; }); },
+  lgClose(){ go(()=>{ S.lgOpen=false; S.err=''; S.loginMiss=false; }); },
+  toJoin(){ const g = document.getElementById('grp'); if(g && g.value && !isPastor(g.value)) S.group = g.value; S.joinFrom = !!S.lgOpen; go(()=>{ S.step='sgroup'; S.err=''; S.loginMiss=false; S.dupName=false; }); },
+  toLogin(){ go(()=>{ S.step='group'; S.lgOpen=!!S.joinFrom; S.err=''; S.pinBuf=''; S.pin1=null; S.dupName=false; S.loginMiss=false; }); },
   async login(){
     const g = document.getElementById('grp').value, pinEl = document.getElementById('lgPin');
     const n = (document.getElementById('lgName').value||'').replace(/\s+/g,' ').trim(), pin = (pinEl.value||'').trim();
@@ -2361,7 +2443,7 @@ async function pinDone(){
     const r = S.step==='regpin'
       ? await busy(()=>api('register',{group:S.group, name:S.name, pin, jb: typeOf(S.group)==='사랑방' ? (S.jb||'성도') : ''}), REG_MSGS, true)
       : await busy(()=>api('setPin',{id:S.needId, pin}), LOGIN_MSGS, true);
-    if(!r.ok){ S.pin1=null; S.pinBuf=''; S.err=r.msg; if(r.dup){ S.step='group'; S.err='이미 가입된 이름이에요. 비밀번호를 넣어 로그인해 주세요.'; loadBoard(true);} return render(); }
+    if(!r.ok){ S.pin1=null; S.pinBuf=''; S.err=r.msg; if(r.dup){ S.step='group'; S.lgOpen=true; S.err='이미 가입된 이름이에요. 비밀번호를 넣어 로그인해 주세요.'; loadBoard(true);} return render(); }
     if(S.step==='regpin'){ S.board=null; loadBoard(true); store.set('lastName', S.name); }
     return startSession(r.user, pin, S.step==='regpin');
   }
@@ -2383,7 +2465,7 @@ function logout(){
   clearTimeout(flushTimer); clearTimeout(popT);
   store.del('session');
   S.user=null; S.pin=null; S.pick=null; S.caseOpen=false; S.feedOpen=false; S.team=null; S.pw=null; closeModal();
-  go(()=>{ S.view='login'; S.step='group'; S.pinBuf=''; S.pin1=null; S.err=''; S.name=null; S.loginMiss=false; });
+  go(()=>{ S.view='login'; S.step='group'; S.lgOpen=false; S.pinBuf=''; S.pin1=null; S.err=''; S.name=null; S.loginMiss=false; });
 }
 async function syncMe(){
   const r = await api('login',{group:S.user.group, name:S.user.name, pin:S.pin});
