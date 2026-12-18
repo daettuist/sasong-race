@@ -992,6 +992,12 @@ body.in-read{touch-action:pan-y;overscroll-behavior-x:none}
 .ck-kbi{font-style:normal;font-size:.72rem;font-weight:800;color:var(--navy);background:#e8f0ea;border-radius:8px;padding:5px 8px;letter-spacing:.05em}
 .ck-sf.on{border-color:var(--navy)!important}
 .ck-kx{width:34px;height:34px;border:0;border-radius:50%;background:#e8f0ea;color:var(--navy);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.ck-tk.up{animation:ckUp .24s cubic-bezier(.2,.8,.25,1)}.ck-tk.down{animation:ckDn .19s ease-in forwards}
+@keyframes ckUp{from{transform:translateY(100%)}to{transform:none}}@keyframes ckDn{to{transform:translateY(100%)}}
+.ck-sf.on{box-shadow:0 0 0 4px rgba(51,80,62,.14)}
+.ck-caret{display:inline-block;width:2px;height:1.15em;background:var(--navy);vertical-align:-.2em;margin:0 3px 0 1px;animation:ckBl 1s steps(1) infinite;text-decoration:none}
+@keyframes ckBl{50%{opacity:0}}
+.tk:active{background:#dfe8e1;transform:scale(.96)}
 .ck-tk{position:fixed;left:0;right:0;bottom:0;z-index:62}
 .tk{height:52px;border:0;border-radius:10px;background:#fff;box-shadow:0 1px 0 #d3dbd5;font:inherit;font-size:1.45rem;font-weight:500;color:#2b332e;cursor:pointer}
 .tk:active{background:#dfe8e1}
@@ -2222,14 +2228,14 @@ function tocRender(first, keep){
 function ckSearchHTML(q){
   const P=S.pick;
   if(!P.ckKp) return `<button class="bsearch ck-sf" data-a="ckKb">${svg(ICON.search,20,2.4)}<span class="ck-sq"><i>초성으로 책 찾기 (예: ㅊㅇㄱ)</i></span><em class="ck-kbi">ㄱㄴㄷ</em></button>`;
-  return `<div class="bsearch ck-sf on">${svg(ICON.search,20,2.4)}<span class="ck-sq">${q?`<b>${esc(q)}</b>`:'<i>책 이름 초성을 눌러 주세요 (예: ㅊㅇㄱ)</i>'}</span>${q?`<button class="bq-x" data-a="ckKey" data-v="clr" aria-label="지우기">✕</button>`:''}<button class="ck-kx" data-a="ckKb" aria-label="키패드 닫기">${svg('M6 9l6 6 6-6',22,2.4)}</button></div>`;
+  return `<div class="bsearch ck-sf on">${svg(ICON.search,20,2.4)}<span class="ck-sq">${q?`<b>${esc(q)}</b><u class="ck-caret"></u>`:'<u class="ck-caret"></u><i>책 이름 초성을 눌러 주세요 (예: ㅊㅇㄱ)</i>'}</span>${q?`<button class="bq-x" data-a="ckKey" data-v="clr" aria-label="지우기">✕</button>`:''}<button class="ck-kx" data-a="ckKb" aria-label="키패드 닫기">${svg('M6 9l6 6 6-6',22,2.4)}</button></div>`;
 }
 function ckResHTML(q){
   const r = bookSearch(q);
   return r.length ? `<div class="ck-sub">찾은 책</div><div class="ck-list">${r.map(ckBookRow).join('')}</div>` : `<p class="muted" style="text-align:center;margin:26px 0">'${esc(q)}'(으)로 찾은 책이 없어요.<br>⌫를 눌러 다시 찾아보세요.</p>`;
 }
 function ckKeypad(){
-  return `<div class="tk-box ck-tk"><div class="tk-pad cho">${TOC_CHO.map(c=>`<button class="tk" data-a="ckKey" data-v="${c}">${c}</button>`).join('')}<button class="tk bs" data-a="ckKey" data-v="bs" aria-label="지우기">${svg('M21 5H9l-7 7 7 7h12zM18 9l-6 6M12 9l6 6',26,1.9)}</button></div></div>`;
+  return `<div class="tk-box ck-tk${S.pick.ckAnim?' up':''}"><div class="tk-pad cho">${TOC_CHO.map(c=>`<button class="tk" data-a="ckKey" data-v="${c}">${c}</button>`).join('')}<button class="tk bs" data-a="ckKey" data-v="bs" aria-label="지우기">${svg('M21 5H9l-7 7 7 7h12zM18 9l-6 6M12 9l6 6',26,1.9)}</button></div></div>`;
 }
 function viewPick(){
   const P = S.pick;
@@ -3172,7 +3178,12 @@ const A = {
     tocRender(false,{l:'top'});
   },
   // 다른 장 고르기: ① 책 → ② 장
-  ckKb(){ const P=S.pick; P.ckKp=!P.ckKp; if(!P.ckKp) P.q=''; render(); },
+  ckKb(){   // v10.3.2 · 키패드는 아래에서 부드럽게 올라오고 내려가요
+    const P=S.pick;
+    if(!P.ckKp){ P.ckKp=true; P.ckAnim=true; render(); P.ckAnim=false; return; }
+    const el=document.querySelector('.ck-tk'); if(el) el.classList.add('down');
+    setTimeout(()=>{ if(S.pick===P){ P.ckKp=false; P.q=''; render(); } }, el?190:0);
+  },
   ckKey(v){   // v10.3.2 · 읽은 성경 체크 초성 키패드 (장 입력은 없어요)
     const P=S.pick; P.q = P.q||'';
     if(v==='clr') P.q=''; else if(v==='bs') P.q=P.q.slice(0,-1); else P.q+=v;
