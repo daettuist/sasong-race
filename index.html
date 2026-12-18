@@ -2877,7 +2877,9 @@ document.addEventListener('toggle', e=>{
     if(d.dataset.auto){ delete d.dataset.auto; return; }   // 다른 질문을 펼쳐서 저절로 접힌 경우
     if(S.helpAt===d.dataset.id) S.helpAt = null;
     const r = d.getBoundingClientRect();
-    if(r.top < hqTop() + 8 || r.top > innerHeight*0.6) window.scrollTo({top: Math.max(0, r.top + scrollY - hqTop() - 96)});
+    const want = Math.max(0, r.top + scrollY - hqTop()), wrap = document.querySelector('.hq-wrap');
+    if(wrap){ wrap.style.removeProperty('padding-bottom'); const room = document.documentElement.scrollHeight - innerHeight; if(want > room) wrap.style.setProperty('padding-bottom', (parseFloat(getComputedStyle(wrap).paddingBottom) + want - room + 1) + 'px', 'important'); }   // 끝쪽 질문도 맨 위로 올라올 수 있게 아래 여백을 잠깐 더해요
+    window.scrollTo({top: want});   // 방금 본 질문이 목록 맨 위(제목줄 바로 아래)에 와요
     return;
   }
   document.documentElement.style.setProperty('--hq-top', hqTop()+'px');
