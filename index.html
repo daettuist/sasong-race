@@ -681,7 +681,15 @@ body{background:var(--bg)}
 @media (min-width:660px){.v6b{border:1px solid var(--line);border-radius:16px}.wrap.v6m{padding:12px 0 110px}}
 .v6-today{padding:18px 20px 18px}
 .v6-cap{font-size:.8rem;color:var(--muted)}
-.v6-last{margin:-4px 0 14px;font-size:.88rem;color:var(--muted)}
+.v6-tl{padding-left:24px}
+.v6-it{position:relative}
+.v6-it:before{content:'';position:absolute;left:-24px;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
+.v6-i1{font-size:.8rem;line-height:20px;color:var(--muted);margin-bottom:4px}
+.v6-i1:before{top:4px;border:2px solid #b9c7bd;background:#fff}
+.v6-i1:after{content:'';position:absolute;left:-19px;top:16px;width:2px;height:12px;background:#cfdcd2}
+.v6-i2 .v6-cap{line-height:20px}
+.v6-i2:before{top:4px;background:var(--navy)}
+.v6-i2 .v6-where{margin-top:2px}
 .v6-where{margin:4px 0 14px;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-family:"Noto Sans KR",sans-serif}
 .v6-today .td-bw{position:relative}
 .v6-today .plus,.rd-act .plus{right:14px;top:-16px;left:auto}
@@ -2107,11 +2115,13 @@ function viewHome(){
   const T = todayNum(), m = S.m, c = myCounts(), nx = nextUp();
   const dt = new Date(T*864e5);
   // v10.3.2: 내 통독은 날짜가 아니라 '마지막으로 읽은 장의 다음 장'이에요 (리딩지저스만 날짜 기준)
-  let h = `<section class="v6b v6-today"><div class="v6-cap">${nx!=null?'다음으로 읽을 장':'통독 완료'}</div>`;
+  let h = `<section class="v6b v6-today">${nx==null ? '<div class="v6-cap">통독 완료</div>' : ''}`;
   if(nx!=null){
     const w = whereOf(nx), L = lastPos(), lw = L>=0 ? whereOf(L) : null;
-    h += `<h2 class="v6-where">${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)}</h2>
-      <div class="v6-last">${lw ? `최근에 ${BOOKS[lw.b][0]} ${lw.c}${unitCh(lw.b)}까지 읽었어요` : '처음부터 시작해요'}</div>
+    // 최근에 읽은 장 → 다음으로 읽을 장 (점과 선으로 이어서 보여줘요)
+    h += `<div class="v6-tl"><div class="v6-it v6-i1">최근에 읽은 장: ${lw ? `${BOOKS[lw.b][0]} ${lw.c}${unitCh(lw.b)}` : '아직 없어요'}</div>
+      <div class="v6-it v6-i2"><div class="v6-cap">다음으로 읽을 장</div>
+      <h2 class="v6-where">${BOOKS[w.b][0]} ${w.c}${unitCh(w.b)}</h2></div></div>
       <div class="td-bw">${plusChip()}<button class="v6-go" data-a="readNext" data-v="${nx}">${svg(ICON.check,24,2.6)}읽었어요</button></div>`;
   } else {
     h += `<h2 class="v6-where">🎉 ${S.user.rounds+1}독을 마쳤어요!</h2>
@@ -2566,7 +2576,7 @@ const HELP = [
 <p><b>다른 폰이나 컴퓨터</b>에서도 같은 소속·이름·비밀번호로 로그인하면 기록이 그대로 이어져요. 기록은 폰이 아니라 교회 서버에 저장돼요.</p>`],
 ['읽은 장 체크하기', `
 <p><b>[읽었어요]</b>: 성경통독 화면(내 통독)의 '다음으로 읽을 장'을 읽었다면 누르세요. 그 장이 체크되고, 다음에 읽을 장으로 넘어가요.</p>
-<p class="hp-s">'다음으로 읽을 장'은 날짜와 상관없이, 마지막으로 체크한 장의 다음 장이에요. 이미 읽은 장은 건너뛰어요. 장 이름 아래에 '최근에 ~까지 읽었어요'가 같이 나와요. (날짜에 맞춰 읽는 것은 리딩지저스 화면이에요.)</p><figure class="hp-f"><img src="help/03_check.jpg" alt="" loading="lazy"><figcaption>다음으로 읽을 장을 읽었다면 [읽었어요] 한 번이면 끝이에요.</figcaption></figure>
+<p class="hp-s">'다음으로 읽을 장'은 날짜와 상관없이, 마지막으로 체크한 장의 다음 장이에요. 이미 읽은 장은 건너뛰어요. 장 이름 위에 '최근에 읽은 장: 마태복음 13장'처럼 어디까지 읽었는지도 같이 나와요. (날짜에 맞춰 읽는 것은 리딩지저스 화면이에요.)</p><figure class="hp-f"><img src="help/03_check.jpg" alt="" loading="lazy"><figcaption>다음으로 읽을 장을 읽었다면 [읽었어요] 한 번이면 끝이에요.</figcaption></figure>
 <p><b>[읽은 성경 체크]</b>: 종이 성경이나 다른 앱으로 읽은 장, 다른 책을 읽었거나 여러 장을 한꺼번에 체크할 때 써요. 이 화면에서는 본문이 열리지 않아요.</p>
 <figure class="hp-f"><img src="help/04_pickbtn.jpg" alt="" loading="lazy"><figcaption>① [읽은 성경 체크]를 눌러요.</figcaption></figure><figure class="hp-f"><img src="help/05_pickbook.jpg" alt="" loading="lazy"><figcaption>② 읽은 책을 골라요. 맨 위에 '최근 읽던 성경'이 있어요.</figcaption></figure><figure class="hp-f"><img src="help/05b_pickkey.jpg" alt="" loading="lazy"><figcaption>③ 책을 빨리 찾으려면 [초성으로 책 찾기]를 눌러요. 키패드에서 초성(예: ㅁㅌ)을 누르면 책이 줄어들고, 한 권만 남으면 바로 장 고르기로 넘어가요. ˅를 누르면 키패드가 접혀요.</figcaption></figure><figure class="hp-f"><img src="help/06_pickch.jpg" alt="" loading="lazy"><figcaption>④ 읽은 장을 누르고(여러 장도 돼요), 아래 [n장 체크하기]를 눌러요.</figcaption></figure>
 <p>책 한 권을 모두 읽었다면 장 고르기 아래 [이 책 모두 체크]를 눌러요.</p>
