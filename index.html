@@ -2870,6 +2870,8 @@ function helpFilter(v){
 document.addEventListener('input', e=>{ if(e.target && e.target.id==='hqIn') helpFilter(e.target.value); });
 // 질문 하나를 펼치면 다른 질문은 접혀요. 펼친 질문이 화면 위로 오게 맞춰요.
 // v10.4.1 · 펼친 질문 제목은 위에 붙어 있어요. 제목(접기 ˄)이나 답 끝 [다른 질문 보기]를 누르면 접히고, 그 질문 자리로 돌아와요.
+let hqPrev = null;   // 접기 직전의 화면 위치
+document.addEventListener('click', e=>{ const t = e.target.closest && e.target.closest('.hq summary, .hq-back'); if(!t) return; const d = t.closest('.hq'); if(d && d.open) hqPrev = {id:d.dataset.id, y:scrollY, top:d.getBoundingClientRect().top}; }, true);
 const hqTop = () => { const n = document.querySelector('.sheet[data-k=help] .navbar'); return n ? n.offsetHeight : 52; };
 document.addEventListener('toggle', e=>{
   const d = e.target; if(!d.matches || !d.matches('.hq')) return;
@@ -2877,9 +2879,12 @@ document.addEventListener('toggle', e=>{
     if(d.dataset.auto){ delete d.dataset.auto; return; }   // 다른 질문을 펼쳐서 저절로 접힌 경우
     if(S.helpAt===d.dataset.id) S.helpAt = null;
     const r = d.getBoundingClientRect();
-    const want = Math.max(0, r.top + scrollY - hqTop()), wrap = document.querySelector('.hq-wrap');
-    if(wrap){ wrap.style.removeProperty('padding-bottom'); const room = document.documentElement.scrollHeight - innerHeight; if(want > room) wrap.style.setProperty('padding-bottom', (parseFloat(getComputedStyle(wrap).paddingBottom) + want - room + 1) + 'px', 'important'); }   // 끝쪽 질문도 맨 위로 올라올 수 있게 아래 여백을 잠깐 더해요
-    window.scrollTo({top: want});   // 방금 본 질문이 목록 맨 위(제목줄 바로 아래)에 와요
+    const prev = hqPrev && hqPrev.id===d.dataset.id ? hqPrev : null; hqPrev = null;
+    const stuck = prev ? prev.top < hqTop() - 1 : r.top < hqTop() - 1;   // 접기 직전에 질문 제목이 위에 붙어 있었나요?
+    const want = stuck ? Math.max(0, r.top + scrollY - hqTop()) : (prev ? prev.y : scrollY);   // 붙어 있었으면 맨 위로, 아니면 보던 자리 그대로
+    const wrap = document.querySelector('.hq-wrap');
+    if(wrap){ wrap.style.removeProperty('padding-bottom'); const room = document.documentElement.scrollHeight - innerHeight; if(want > room) wrap.style.setProperty('padding-bottom', (parseFloat(getComputedStyle(wrap).paddingBottom) + want - room + 1) + 'px', 'important'); }   // 끝쪽에서 접어도 화면이 밀려 내려가지 않게 아래 여백을 잠깐 더해요
+    if(Math.abs(scrollY - want) > 0.5) window.scrollTo({top: want});
     return;
   }
   document.documentElement.style.setProperty('--hq-top', hqTop()+'px');
