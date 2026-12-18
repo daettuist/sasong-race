@@ -1101,6 +1101,18 @@ body.in-read .to-top{bottom:calc(20px + env(safe-area-inset-bottom))}
 .hp-f{margin:6px 0 14px;padding:0}
 .hp-f img{display:block;width:100%;max-width:420px;border-radius:14px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.06);background:#f4f4f1}
 .hp-f figcaption{margin-top:7px;font-size:.84rem;color:var(--muted);line-height:1.5}
+/* v10.3.2 · 본문 아래 한 줄 버튼: [‹] [읽었어요 / 읽은 장이에요] [›] */
+.rd3{display:grid;grid-template-columns:54px 1fr 54px;gap:8px}
+.rd-s{height:56px;border-radius:28px;border:2px solid #cfdcd2;background:#fff;color:var(--navy);font:inherit;font-weight:800;font-size:1.5rem;display:flex;align-items:center;justify-content:center;padding:0 0 7px 0;cursor:pointer}
+.rd-s.nx{background:var(--navy);border-color:var(--navy);color:#fff}
+.rd-s[disabled]{opacity:.35;cursor:default}
+.rd-m{height:56px;border-radius:28px;border:0;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:1.05rem;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 3px 2px 0}
+.rd-m.dn{background:#dfe8e1;color:var(--navy);cursor:default}
+/* v10.3.2 · 본문/소제목 시작 위치를 위로 */
+.rd-wrap{padding-top:10px!important}
+.rd-h{height:6px!important}
+.rd-st.first{margin-top:16px!important}
+.rd-t>.rd-v:first-child{margin-top:16px!important}
 /* 말씀 레이스 안내: 섹션마다 따로 떨어진 카드로 (펼친 카드만 초록 테두리) */
 .v6b.hp{background:transparent!important;box-shadow:none!important;border:0!important;padding:6px 12px 20px}
 .hp-d{background:#fff;border:1.5px solid #dfe6e1!important;border-radius:16px;margin:0 0 12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
@@ -2347,10 +2359,11 @@ function viewRead(){
   } else if(S.read.err){
     body = `<div class="empty">본문을 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.<br><button class="big navy" style="margin:12px auto 0;padding:0 22px" data-a="readRetry">다시 불러오기</button></div>`;
   } else body = `<div class="empty"><div class="spin"></div>본문을 불러오는 중이에요</div>`;
-  const nav = `<div class="rd-nav"><button ${first?'disabled':''} data-a="readGo" data-v="${i-1}">${svg(ICON.back,18,2.4)}이전 ${unit}</button><button ${last?'disabled':''} data-a="readGo" data-v="${i+1}">다음 ${unit}${svg(ICON.next,18,2.4)}</button></div>`;
-  const act = read
-    ? `<div class="rd-done">${svg(ICON.check,20,2.6)}읽은 ${unit}이에요</div>${last?'':`<button class="v6-go" data-a="readGo" data-v="${i+1}">다음 ${unit} 읽기 ›</button>`}`
-    : `<div class="td-bw">${plusChip()}<button class="v6-go" data-a="readMark" data-v="${i}">${svg(ICON.check,24,2.6)}${c}${unit} 읽었어요</button></div>`;
+  const nav = '';   // v10.3.2: 이전·다음은 아래 한 줄 버튼의 양옆으로 옮겼어요
+  const prevB = `<button class="rd-s" ${first?'disabled':''} data-a="readGo" data-v="${i-1}" aria-label="이전 ${unit}">‹</button>`;
+  const nextB = `<button class="rd-s${read?' nx':''}" ${last?'disabled':''} data-a="readGo" data-v="${i+1}" aria-label="다음 ${unit}">›</button>`;
+  const mid = read ? `<div class="rd-m dn">${svg(ICON.check,20,2.6)}읽은 ${unit}이에요</div>` : `<button class="rd-m" data-a="readMark" data-v="${i}">${svg(ICON.check,22,2.6)}${c}${unit} 읽었어요</button>`;
+  const act = `<div class="td-bw">${plusChip()}<div class="rd3">${prevB}${mid}${nextB}</div></div>`;
   return `<div class="sheet push read" data-k="read"><div class="navbar"><button class="nb-back" data-a="readClose" aria-label="뒤로">${svg(ICON.back,26,2.6)}</button>
       <div class="nb-t rd-tw"><button class="rd-title" data-a="readPick">${BOOKS[b][0]} <b>${c}</b>${unit} <small>▾</small></button><span class="rd-ver" title="성경전서 개역한글판">개역한글</span></div><button class="nb-r" data-a="readFont" aria-label="글자 크기">${svg(ICON.font,24,1.8)}</button></div>
     <div class="wrap rd-wrap"><div class="rd-h"></div>${body}
@@ -2573,8 +2586,8 @@ const HELP = [
 <ul><li>본문 맨 위 제목(예: 창세기 1장 ▾)을 누르면 성경 목차가 열려요.</li>
 <li>화면을 손가락으로 왼쪽으로 밀면 다음 장, 오른쪽으로 밀면 이전 장이에요.</li>
 <li>오른쪽 위 <b>가가</b> 버튼을 누를 때마다 글자 크기가 5단계로 바뀌어요. 고른 크기는 다음에도 그대로예요.</li>
-<li>본문 맨 아래에 [이전 장]·[다음 장]이 있어요.</li></ul><figure class="hp-f"><img src="help/08_readtop.jpg" alt="" loading="lazy"><figcaption>제목을 누르면 성경 목차가, 가가 버튼으로 글자 크기를 바꿔요.</figcaption></figure>
-<p><b>본문을 열거나 끝까지 내리는 것만으로는 체크되지 않아요.</b> 다 읽은 뒤 맨 아래 [n장 읽었어요]를 눌러 주세요. 누르면 [다음 장 읽기]가 나와요.</p><figure class="hp-f"><img src="help/09_readmark.jpg" alt="" loading="lazy"><figcaption>다 읽고 맨 아래 버튼을 눌러야 체크돼요.</figcaption></figure>
+<li>본문 맨 아래 양옆의 [‹] [›] 버튼을 누르면 체크하지 않고 이전 장·다음 장으로 가요.</li></ul><figure class="hp-f"><img src="help/08_readtop.jpg" alt="" loading="lazy"><figcaption>제목을 누르면 성경 목차가, 가가 버튼으로 글자 크기를 바꿔요.</figcaption></figure>
+<p><b>본문을 열거나 끝까지 내리는 것만으로는 체크되지 않아요.</b> 다 읽은 뒤 맨 아래 [n장 읽었어요]를 눌러 주세요. 누르면 '읽은 장이에요'로 바뀌고, 오른쪽 [›]가 진해져요. [›]를 누르면 다음 장으로 가요.</p><figure class="hp-f"><img src="help/09_readmark.jpg" alt="" loading="lazy"><figcaption>다 읽고 가운데 버튼을 눌러야 체크돼요. 양옆 화살표로는 체크 없이 장만 넘겨요.</figcaption></figure>
 <p>꼭 이 앱으로 읽지 않아도 돼요. 종이 성경이나 다른 앱으로 읽고 [읽었어요]나 [읽은 성경 체크]로 체크해도 똑같이 기록돼요.</p>
 <p class="hp-s">본문은 성경전서 개역한글판(1961, 대한성서공회)이에요. 한 글자도 고치지 않고 그대로 실었어요.</p>`],
 ['이번 주 목표와 연속 기록', `
