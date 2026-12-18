@@ -1015,7 +1015,17 @@ body.in-read{touch-action:pan-y;overscroll-behavior-x:none}
 
 .tk.go{background:#e3e9e4;color:#a5b0a8;font-weight:800;font-size:1.25rem;box-shadow:none;height:auto}
 .tk.go.on{background:var(--navy);color:#fff}
-.toc-bar{padding-top:8px!important}.toc-bar p{margin:0;text-align:center;color:#8b948d;font-size:.74rem}
+.toc-bar{padding-top:8px!important}
+/* v10.3.2 · 세로 가운데 보정: 한글·숫자는 글자 모양이 위쪽 칸에 치우쳐 보여서, 칸 안에서 살짝 위로 올려요 */
+.tk{padding:0 0 3.5px}
+.tk.bs{padding:0}
+.tk.go{padding-bottom:2.5px}
+.tk-field{padding:0 0 2px}
+.tk-x{padding:0 0 1px}
+.toc-g{padding:7px 12px 9px}
+.ck-hero>div{transform:translateY(-1.75px)}
+.ck-sq{position:relative;top:-1px}
+.toc-bar p{margin:0;text-align:center;color:#8b948d;font-size:.74rem}
 .rd-v.rd-flash{background:#e3ede6;border-radius:6px;transition:background 1.2s}
 .rd-dc{float:left;font-family:"Noto Serif KR",serif;font-weight:700;color:var(--ink);font-size:3.25em;line-height:1;margin:.12em .16em 0 0}
 
