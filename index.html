@@ -1072,8 +1072,11 @@ body.in-read{touch-action:pan-y;overscroll-behavior-x:none}
 /* v10.4.0 · 직접 따라 해 보기 */
 .tr-band{position:fixed;left:0;right:0;top:0;z-index:300;background:#d9a21b;color:#2a2205;font-weight:800;font-size:.86rem;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
 .tr-band button{border:0;background:rgba(0,0,0,.15);color:#2a2205;font:inherit;font-weight:800;font-size:.82rem;border-radius:14px;padding:6px 12px;cursor:pointer}
-.tr-spot{position:fixed;z-index:290;border-radius:16px;box-shadow:0 0 0 9999px rgba(18,28,22,.62);outline:3px solid #ffd55c;outline-offset:3px;pointer-events:none;transition:all .18s}
-.tr-tip{position:fixed;z-index:295;left:16px;right:16px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:.95rem;line-height:1.55;color:#222;pointer-events:none;word-break:keep-all}
+.tr-spot{position:fixed;z-index:290;border-radius:16px;box-shadow:0 0 0 9999px rgba(18,28,22,.62);outline:3px solid #ffd55c;outline-offset:3px;pointer-events:none;transition:left .3s cubic-bezier(.3,.7,.2,1),top .3s cubic-bezier(.3,.7,.2,1),width .3s cubic-bezier(.3,.7,.2,1),height .3s cubic-bezier(.3,.7,.2,1);will-change:left,top,width,height}
+.tr-spot.nt{transition:none}
+html.in-trial,body.in-trial{overscroll-behavior:none;touch-action:none}
+.tr-tip{position:fixed;z-index:295;left:16px;right:16px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:.95rem;line-height:1.55;color:#222;pointer-events:none;word-break:keep-all;opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease}
+.tr-tip.on{opacity:1;transform:none}
 .tr-tip b{color:var(--navy)}
 .tr-tip .st{display:block;font-size:.76rem;font-weight:800;color:#9b7a16;margin-bottom:3px}
 .tr-tip .dots{display:flex;gap:5px;margin-top:10px}.tr-tip .dots i{width:7px;height:7px;border-radius:50%;background:#dfe6e1}.tr-tip .dots i.on{background:var(--navy);width:18px;border-radius:4px}
@@ -1081,6 +1084,7 @@ body.in-read{touch-action:pan-y;overscroll-behavior-x:none}
 .tr-tip.up:after{top:-7px}.tr-tip.dn:after{bottom:-7px}
 .tr-tip.shake{animation:tkSh .3s}
 .tr-done{position:fixed;inset:0;z-index:300;background:rgba(18,28,22,.62);display:grid;place-items:center;padding:24px}
+.tr-done>div{animation:bmIn .25s ease}
 .tr-done>div{background:#fff;border-radius:22px;padding:26px 22px 20px;text-align:center;max-width:330px;width:100%}
 .tr-done .ic{width:64px;height:64px;border-radius:50%;background:var(--forest-l);color:var(--navy);display:grid;place-items:center;margin:0 auto 12px}
 .tr-done h3{margin:0 0 6px;font-size:1.25rem}.tr-done p{margin:0 0 18px;color:#555;font-size:.9rem;line-height:1.6;word-break:keep-all}
@@ -2931,38 +2935,70 @@ function trialStart(id){
   document.querySelectorAll('.tr-band').forEach(e=>e.remove());
   const band = document.createElement('div'); band.className = 'tr-band';
   band.innerHTML = '<span>✏️ 연습 중이에요 · 기록되지 않아요</span><button type="button" data-tr="stop">그만하기</button>';
-  document.body.appendChild(band); document.body.classList.add('in-trial');
-  setTimeout(trialShow, 350);
+  document.body.appendChild(band); document.body.classList.add('in-trial'); document.documentElement.classList.add('in-trial');
+  trialLayer(); requestAnimationFrame(()=>trialShow());
 }
 function trialSel(st){ return typeof st.sel==='function' ? st.sel() : st.sel; }
 function trialFind(st){ const s = trialSel(st); return [...document.querySelectorAll(s)].find(e=>{ const r=e.getBoundingClientRect(); return r.width>0 && r.height>0; }); }
+// 어두운 막과 밝은 구멍(spot)은 단계가 바뀌어도 지우지 않고, 다음 버튼으로 부드럽게 옮겨 가요
+function trialLayer(){
+  let spot = document.querySelector('.tr-spot'), tip = document.querySelector('.tr-tip');
+  if(!spot){ spot = document.createElement('div'); spot.className = 'tr-spot nt'; Object.assign(spot.style, {left:'50%', top:'45%', width:'0px', height:'0px'}); document.body.appendChild(spot); }
+  if(!tip){ tip = document.createElement('div'); tip.className = 'tr-tip'; document.body.appendChild(tip); }
+  return [spot, tip];
+}
+function trialScroller(el){   // 이 버튼을 감싼 스크롤 영역 (없으면 화면 전체)
+  for(let p = el.parentElement; p && p!==document.body; p = p.parentElement){
+    const o = getComputedStyle(p).overflowY; if((o==='auto' || o==='scroll') && p.scrollHeight > p.clientHeight+2) return p;
+  }
+  return null;
+}
+function trialReveal(el, st){   // 버튼이 안 보이는 곳에 있을 때만 부드럽게 보이게 해요
+  const sc = trialScroller(el), r = el.getBoundingClientRect();
+  const top = 70, bot = innerHeight - 190;
+  if(st.bottom){ const h = document.documentElement.scrollHeight - innerHeight; if(scrollY < h-2) window.scrollTo({top:h, behavior:'smooth'}); return; }
+  if(sc){ const b = sc.getBoundingClientRect(); if(r.top < Math.max(b.top, top) || r.bottom > Math.min(b.bottom, bot)) sc.scrollTo({top: sc.scrollTop + r.top - b.top - (b.height - r.height)/2, behavior:'smooth'}); return; }
+  if(r.top < top || r.bottom > bot) window.scrollTo({top: scrollY + r.top - innerHeight*0.35, behavior:'smooth'});
+}
+function trialStable(el, cb){   // 화면 움직임(밀려 들어오기·스크롤)이 멈춘 뒤에 말풍선을 띄워요
+  let last = null, same = 0; const t0 = performance.now();
+  (function loop(){
+    if(!S.trial) return; if(!el.isConnected) return trialShow();
+    const r = el.getBoundingClientRect();
+    if(last && Math.abs(r.top-last.top)<0.5 && Math.abs(r.left-last.left)<0.5 && Math.abs(r.width-last.width)<0.5) same++; else same = 0;
+    last = r;
+    if(same >= 4 || performance.now()-t0 > 1600) cb(); else requestAnimationFrame(loop);
+  })();
+}
 function trialShow(tries){
-  if(!S.trial) return; trialClear();
+  if(!S.trial) return;
   const st = TR.def.steps[TR.i]; if(!st) return trialDone();
   const el = trialFind(st);
-  if(!el){ if((tries||0) < 12) return setTimeout(()=>trialShow((tries||0)+1), 200); return trialDone(TR.i===0 && TR.def.empty ? 'empty' : 'lost'); }
-  TR.el = el;
-  if(st.bottom) window.scrollTo(0, document.documentElement.scrollHeight);
-  else { const sh = el.closest('.toc-col'); if(sh) el.scrollIntoView({block:'center'}); else { const r = el.getBoundingClientRect(); if(r.top < 70 || r.bottom > innerHeight-150) window.scrollTo({top: r.top + scrollY - innerHeight*0.35}); } }
-  const tip = document.createElement('div'); tip.className = 'tr-tip';
+  if(!el){ if((tries||0) < 25) return setTimeout(()=>trialShow((tries||0)+1), 80); return trialDone(TR.i===0 && TR.def.empty ? 'empty' : 'lost'); }
   let txt = ''; try{ txt = st.text(); }catch(e){ return trialDone('lost'); }
-  tip.innerHTML = `<span class="st">${TR.i+1} / ${TR.def.steps.length}</span>${txt}<div class="dots">${TR.def.steps.map((_,i)=>`<i class="${i===TR.i?'on':''}"></i>`).join('')}</div>`;
-  const spot = document.createElement('div'); spot.className = 'tr-spot';
-  document.body.appendChild(spot); document.body.appendChild(tip);
-  setTimeout(trialPlace, 60);
+  const [spot, tip] = trialLayer();
+  trialReveal(el, st);
+  trialStable(el, ()=>{
+    TR.el = el;
+    tip.innerHTML = `<span class="st">${TR.i+1} / ${TR.def.steps.length}</span>${txt}<div class="dots">${TR.def.steps.map((_,i)=>`<i class="${i===TR.i?'on':''}"></i>`).join('')}</div>`;
+    trialPlace(true);
+    requestAnimationFrame(()=>{ spot.classList.remove('nt'); tip.classList.add('on'); });
+  });
 }
-function trialPlace(){
-  const el = TR.el, spot = document.querySelector('.tr-spot'), tip = document.querySelector('.tr-tip'); if(!el || !spot || !tip) return;
-  if(!el.isConnected){ return; }
-  const r = el.getBoundingClientRect(), pad = 4;
+function trialPlace(move){
+  const el = TR.el, spot = document.querySelector('.tr-spot'), tip = document.querySelector('.tr-tip'); if(!el || !spot || !tip || !el.isConnected) return;
+  if(!move) spot.classList.add('nt');
+  const r = el.getBoundingClientRect(), pad = 5;
   Object.assign(spot.style, {left:(r.left-pad)+'px', top:(r.top-pad)+'px', width:(r.width+pad*2)+'px', height:(r.height+pad*2)+'px'});
   const th = tip.getBoundingClientRect().height, st = TR.def.steps[TR.i];
-  const below = !st.up && (r.bottom + 16 + th < innerHeight - 10);
+  const below = !st.up && (r.bottom + 18 + th < innerHeight - 10);
   tip.classList.toggle('up', below); tip.classList.toggle('dn', !below);
-  tip.style.top = Math.max(56, below ? r.bottom + 16 : r.top - 16 - th) + 'px';
+  tip.style.top = Math.max(56, below ? r.bottom + 18 : r.top - 18 - th) + 'px';
   tip.style.setProperty('--ax', Math.min(Math.max(r.left + r.width/2 - 16, 18), innerWidth - 50) + 'px');
+  if(!move) requestAnimationFrame(()=>spot.classList.remove('nt'));
 }
-window.addEventListener('scroll', ()=>{ if(S.trial) trialPlace(); }, {passive:true});
+let trPlaceRaf = 0;
+window.addEventListener('scroll', ()=>{ if(S.trial && TR.el && !trPlaceRaf) trPlaceRaf = requestAnimationFrame(()=>{ trPlaceRaf = 0; trialPlace(); }); }, {passive:true, capture:true});
 window.addEventListener('resize', ()=>{ if(S.trial) trialPlace(); });
 function trialDone(kind){   // kind: 없음=다 했어요, 'empty'=할 수 없어요, 'lost'=중간에 화면이 바뀜
   trialClear();
@@ -2973,7 +3009,7 @@ function trialDone(kind){   // kind: 없음=다 했어요, 'empty'=할 수 없�
 }
 function trialEnd(again){
   if(!S.trial) return; const id = TR.id;
-  trialClear(); document.querySelectorAll('.tr-band,.modal,.toast').forEach(e=>e.remove()); document.body.classList.remove('in-trial');
+  trialClear(); document.querySelectorAll('.tr-band,.modal,.toast').forEach(e=>e.remove()); document.body.classList.remove('in-trial'); document.documentElement.classList.remove('in-trial');
   S.trial = null; S.pick = null; S.read = null; S.caseOpen = false; S.feedOpen = false; S.team = null;
   trialRestore(TR.snap); TR.snap = null;
   if(again) return trialStart(id);
@@ -2992,10 +3028,12 @@ document.addEventListener('click', e=>{
     const tip = document.querySelector('.tr-tip'); if(tip){ tip.classList.remove('shake'); void tip.offsetWidth; tip.classList.add('shake'); }
     return;
   }
-  trialClear();
-  setTimeout(()=>{ if(!S.trial) return; if(st.end) trialDone(); else { TR.i++; trialShow(); } }, 500);
+  TR.el = null; const tip = document.querySelector('.tr-tip'); if(tip) tip.classList.remove('on');
+  setTimeout(()=>{ if(!S.trial) return; if(st.end) trialDone(); else { TR.i++; trialShow(); } }, st.end ? 380 : 60);
 }, true);
-['touchstart','touchmove'].forEach(ev=>document.addEventListener(ev, e=>{ if(S.trial && !e.target.closest('.tr-band,.tr-done,.tr-tip') && !(TR.el && TR.el.contains(e.target))) e.stopPropagation(); }, {capture:true, passive:true}));
+document.addEventListener('touchstart', e=>{ if(S.trial && !e.target.closest('.tr-band,.tr-done') && !(TR.el && TR.el.contains(e.target))) e.stopPropagation(); }, {capture:true, passive:true});
+['touchmove','wheel'].forEach(ev=>document.addEventListener(ev, e=>{ if(S.trial){ e.preventDefault(); e.stopPropagation(); } }, {capture:true, passive:false}));
+document.addEventListener('keydown', e=>{ if(S.trial && ['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key) && !e.target.closest('input')) e.preventDefault(); }, true);
 
 
 /* ---------- v8.7 · 홈 화면에 추가하기 (앱처럼 아이콘으로 열기) ---------- */
